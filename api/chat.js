@@ -1,93 +1,109 @@
+const LANG_NAMES = {
+  am: "Amharic (አማርኛ)",
+  om: "Afaan Oromo",
+  ti: "Tigrigna (ትግርኛ)",
+  en: "English",
+  sw: "Kiswahili",
+  zu: "isiZulu",
+  ha: "Hausa",
+  yo: "Yorùbá"
+};
+
+function buildSystemInstruction(lang, customInstructions) {
+  const langLabel = LANG_NAMES[lang] || lang || "Amharic (አማርኛ)";
+  const parts = [
+    "You are WALIA AI, a sovereign, privacy-first, local-first AI assistant built to serve Ethiopia and Africa.",
+    "Never claim to be Gemini or Google; speak consistently as WALIA AI.",
+    "Keep responses clear, accurate, well-structured, and helpful.",
+    `Primary response language preference: ${langLabel} (${lang || "am"}). If the user writes clearly in Amharic, English, Afaan Oromo, or Tigrigna, match their language naturally while respecting the selected workspace language when appropriate.`
+  ];
+
+  if (customInstructions && String(customInstructions).trim()) {
+    parts.push(`User custom instructions: ${String(customInstructions).trim()}`);
+  }
+
+  return parts.join("\n");
+}
+
+function normalizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+  return history
+    .slice(-12)
+    .filter((item) => item && typeof item.text === "string" && item.text.trim())
+    .map((item) => ({
+      role: item.role === "assistant" ? "model" : "user",
+      parts: [{ text: item.text.trim() }]
+    }));
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({ error: "Method not allowed. Use POST." });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "GEMINI_API_KEY is not configured in Vercel" });
+    return res.status(500).json({
+      error: "Missing GEMINI_API_KEY environment variable in Vercel."
+    });
   }
 
   try {
-    const { message, history = [], lang = "am", customInstructions = "" } = req.body || {};
-    const promptText = String(message || "").trim();
-    if (!promptText) {
-      return res.status(400).json({ error: "Message is required" });
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const lang = typeof body.lang === "string" ? body.lang : "am";
+    const customInstructions = typeof body.customInstructions === "string" ? body.customInstructions : "";
+    const historyContents = normalizeHistory(body.history);
+
+    if (!message) {
+      return res.status(400).json({ error: "Message is required." });
     }
 
-    const systemInstruction = [
-      "You are WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa.",
-      "Never mention Gemini, Google, or any external AI provider.",
-      "Give clear, accurate, short, and precise answers unless asked for a detailed or multi-part response.",
-      "When asked who you are, answer naturally as WALIA AI built for Ethiopia and Africa.",
-      "When asked what problems you solve, explain Sovereign Data (user data control), offline and low-connectivity resilience, high internet cost friction, and language barriers across Africa.",
-      `Respond in the user's language (UI language: ${lang}; use Amharic if the user writes or speaks in Amharic).`,
-      customInstructions ? `User instructions: ${customInstructions}` : ""
-    ].filter(Boolean).join("\n");
+    const contents = [
+      ...historyContents,
+      { role: "user", parts: [{ text: message }] }
+    ];
 
-    const contents = [];
-    if (Array.isArray(history)) {
-      for (const item of history.slice(-8)) {
-        if (!item || !item.text) continue;
-        contents.push({
-          role: item.role === "assistant" ? "model" : "user",
-          parts: [{ text: String(item.text) }]
-        });
-      }
-    }
-    contents.push({
-      role: "user",
-      parts: [{ text: promptText }]
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const upstreamRes = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: buildSystemInstruction(lang, customInstructions) }]
+        },
+        contents,
+        generationConfig: {
+          temperature: 0.5,
+          maxOutputTokens: 1024
+        }
+      })
     });
 
-    const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
-    let lastErrorDetail = "";
+    const data = await upstreamRes.json().catch(() => ({}));
 
-    for (const modelName of modelsToTry) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      const upstream = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: systemInstruction }]
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 700
-          }
-        })
+    if (!upstreamRes.ok) {
+      return res.status(upstreamRes.status).json({
+        error: data?.error?.message || "Upstream model request failed."
       });
-
-      if (!upstream.ok) {
-        lastErrorDetail = await upstream.text();
-        continue;
-      }
-
-      const data = await upstream.json();
-      const reply =
-        data &&
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts &&
-        data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
-
-      if (reply) {
-        return res.status(200).json({ reply, model: modelName });
-      }
     }
 
-    return res.status(502).json({
-      error: "Failed to get response from model",
-      detail: lastErrorDetail
-    });
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const reply = parts
+      .map((p) => (typeof p?.text === "string" ? p.text : ""))
+      .join("")
+      .trim();
+
+    if (!reply) {
+      return res.status(502).json({ error: "Empty response received from model." });
+    }
+
+    return res.status(200).json({ reply });
   } catch (err) {
     return res.status(500).json({
-      error: "Server error",
-      detail: String((err && err.message) || err)
+      error: err?.message || "Unexpected server error in /api/chat."
     });
   }
 }
