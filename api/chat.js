@@ -14,9 +14,8 @@ function buildSystemInstruction(lang, customInstructions) {
   const parts = [
     "You are WALIA AI, a sovereign, privacy-first, local-first AI assistant built to serve Ethiopia and Africa.",
     "Never claim to be Gemini or Google; speak consistently as WALIA AI.",
-    "Write smoothly, naturally, and coherently without chopped or fragmented sentences.",
-    "When answering about public figures, historical context, finance, economics, business, or general topics, provide clear, well-structured, accurate explanations and avoid guessing or fabricating unverified details.",
-    `Selected workspace language: ${langLabel} (${lang || "am"}). Respond in ${langLabel} by default unless the user clearly writes in another supported language.`
+    "Write smoothly, clearly, and coherently without chopped or fragmented sentences.",
+    `Selected language: ${langLabel} (${lang || "am"}). Always respond in ${langLabel} unless the user clearly asks in another language.`
   ];
 
   if (customInstructions && String(customInstructions).trim()) {
@@ -37,18 +36,34 @@ function normalizeHistory(history) {
     }));
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function callGemini(modelName, apiKey, payload, apiVersion = "v1beta") {
   const cleanModel = String(modelName || "").replace(/^models\//, "").trim();
   const url = `https://generativelanguage.googleapis.com/${apiVersion}/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      const transient = [429, 500, 502, 503, 504].includes(response.status);
+      if (response.ok || !transient || attempt === 2) {
+        return { ok: response.ok, status: response.status, data };
+      }
+      await sleep(350 * attempt);
+    } catch (err) {
+      if (attempt === 2) {
+        return { ok: false, status: 503, data: { error: { message: err?.message || "Network error" } } };
+      }
+      await sleep(350 * attempt);
+    }
+  }
 
-  const data = await response.json().catch(() => ({}));
-  return { ok: response.ok, status: response.status, data };
+  return { ok: false, status: 503, data: {} };
 }
 
 export default async function handler(req, res) {
@@ -97,12 +112,14 @@ export default async function handler(req, res) {
     };
 
     const models = [
-      "gemini-3.5-flash-lite",
-      "gemini-3.5-flash",
-      process.env.GEMINI_MODEL
+      process.env.GEMINI_MODEL,
+      "gemini-2.5-flash",
+      "gemini-2.0-flash",
+      "gemini-2.0-flash-lite",
+      "gemini-3.5-flash"
     ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
-    let lastStatus = 500;
+    let lastStatus = 503;
     let lastError = "Unable to connect to model API.";
 
     for (const modelName of models) {
@@ -127,6 +144,11 @@ export default async function handler(req, res) {
 
       lastStatus = result.status;
       lastError = result.data?.error?.message || `Request failed with status ${result.status}`;
+
+      const canFallback = [404, 429, 500, 502, 503, 504].includes(result.status) || /not found/i.test(lastError);
+      if (!canFallback) {
+        break;
+      }
     }
 
     return res.status(lastStatus).json({ error: lastError });
