@@ -111,47 +111,27 @@ export default async function handler(req, res) {
       }
     };
 
-    const models = [
-      process.env.GEMINI_MODEL,
-      "gemini-2.5-flash",
-      "gemini-2.0-flash",
-      "gemini-2.0-flash-lite",
-      "gemini-3.5-flash"
-    ].filter((m, idx, arr) => m && arr.indexOf(m) === idx);
+    const modelName = "gemini-3.5-flash";
 
-    let lastStatus = 503;
-    let lastError = "Unable to connect to model API.";
-
-    for (const modelName of models) {
-      let result = await callGemini(modelName, apiKey, payload, "v1beta");
-      if (!result.ok && result.status === 404) {
-        result = await callGemini(modelName, apiKey, payload, "v1");
-      }
-
-      if (result.ok) {
-        const reply = (result.data?.candidates?.[0]?.content?.parts || [])
-          .map((p) => (typeof p?.text === "string" ? p.text : ""))
-          .join("")
-          .trim();
-
-        if (reply) {
-          return res.status(200).json({ reply, model: modelName });
-        }
-        lastStatus = 502;
-        lastError = "Empty reply from model.";
-        continue;
-      }
-
-      lastStatus = result.status;
-      lastError = result.data?.error?.message || `Request failed with status ${result.status}`;
-
-      const canFallback = [404, 429, 500, 502, 503, 504].includes(result.status) || /not found/i.test(lastError);
-      if (!canFallback) {
-        break;
-      }
+    let result = await callGemini(modelName, apiKey, payload, "v1beta");
+    if (!result.ok && result.status === 404) {
+      result = await callGemini(modelName, apiKey, payload, "v1");
     }
 
-    return res.status(lastStatus).json({ error: lastError });
+    if (result.ok) {
+      const reply = (result.data?.candidates?.[0]?.content?.parts || [])
+        .map((p) => (typeof p?.text === "string" ? p.text : ""))
+        .join("")
+        .trim();
+
+      if (reply) {
+        return res.status(200).json({ reply, model: modelName });
+      }
+      return res.status(502).json({ error: "Empty reply from gemini-3.5-flash." });
+    }
+
+    const errorMsg = result.data?.error?.message || `Request failed with status ${result.status}`;
+    return res.status(result.status).json({ error: errorMsg });
   } catch (error) {
     return res.status(500).json({
       error: error?.message || "Server error in /api/chat."
