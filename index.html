@@ -2,7 +2,7 @@
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f294a" />
   <link rel="manifest" href="./manifest.json" />
   <title>WALIA AI</title>
@@ -33,7 +33,8 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
       background: var(--bg-page);
       color: var(--text-primary);
-      height: 100vh;
+      height: 100dvh;
+      min-height: 100dvh;
       overflow: hidden;
       line-height: 1.6;
     }
@@ -54,9 +55,21 @@
 
     .app-shell {
       display: flex;
-      height: 100vh;
+      height: 100dvh;
+      min-height: 100dvh;
       width: 100%;
+      overflow: hidden;
     }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      z-index: 35;
+    }
+
+    .sidebar-backdrop.open { display: block; }
 
     .sidebar {
       width: 268px;
@@ -65,6 +78,7 @@
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      height: 100dvh;
       transition: width 0.2s ease, transform 0.22s ease;
       z-index: 40;
     }
@@ -81,6 +95,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand-group {
@@ -128,10 +143,12 @@
     .sidebar-scroll {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-height: 0;
     }
 
     .nav-btn {
@@ -271,8 +288,9 @@
     .sidebar-foot {
       position: relative;
       border-top: 1px solid var(--border);
-      padding: 10px;
+      padding: 10px calc(10px + env(safe-area-inset-bottom));
       background: var(--bg-surface);
+      flex-shrink: 0;
     }
 
     .profile-btn {
@@ -344,18 +362,21 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      height: 100vh;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
     }
 
     .top-header {
       height: 58px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 0 20px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -384,7 +405,7 @@
 
     .lang-picker {
       width: auto;
-      min-width: 132px;
+      min-width: 120px;
       font-weight: 600;
       border-radius: 9px;
       cursor: pointer;
@@ -395,6 +416,7 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow: hidden;
     }
 
     .chat-area.hidden { display: none; }
@@ -402,10 +424,12 @@
     .messages-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 28px 18px;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
+      min-height: 0;
     }
 
     .welcome-box {
@@ -413,7 +437,7 @@
       width: 100%;
       margin: auto;
       text-align: center;
-      padding: 24px 12px;
+      padding: 18px 10px;
     }
 
     .welcome-logo {
@@ -431,7 +455,7 @@
     }
 
     .welcome-box h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       color: var(--navy);
       font-weight: 700;
       margin-bottom: 6px;
@@ -446,7 +470,7 @@
     }
 
     .bubble {
-      padding: 13px 17px;
+      padding: 12px 15px;
       border-radius: 16px;
       font-size: 0.94rem;
       word-break: break-word;
@@ -534,11 +558,31 @@
       color: var(--navy);
     }
 
+    .inline-wave-track {
+      flex: 1;
+      min-width: 90px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(8, 145, 178, 0.3);
+      font-size: 0.76rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .inline-wave-track.active { display: flex; }
+
     .wave-bars {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      height: 20px;
+      height: 18px;
+      flex: 1;
+      max-width: 240px;
     }
 
     .wave-bars span {
@@ -547,14 +591,16 @@
       height: 8px;
       background: var(--cyan);
       border-radius: 99px;
-      animation: wavePulse 0.9s ease-in-out infinite;
+      animation: wavePulse 0.85s ease-in-out infinite;
     }
 
-    .wave-bars span:nth-child(2) { animation-delay: 0.12s; height: 15px; }
-    .wave-bars span:nth-child(3) { animation-delay: 0.24s; height: 20px; }
-    .wave-bars span:nth-child(4) { animation-delay: 0.36s; height: 11px; }
-    .wave-bars span:nth-child(5) { animation-delay: 0.48s; height: 18px; }
-    .wave-bars span:nth-child(6) { animation-delay: 0.6s; height: 9px; }
+    .wave-bars span:nth-child(2) { animation-delay: 0.1s; height: 14px; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.2s; height: 18px; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.3s; height: 11px; }
+    .wave-bars span:nth-child(5) { animation-delay: 0.4s; height: 16px; }
+    .wave-bars span:nth-child(6) { animation-delay: 0.5s; height: 10px; }
+    .wave-bars span:nth-child(7) { animation-delay: 0.6s; height: 15px; }
+    .wave-bars span:nth-child(8) { animation-delay: 0.7s; height: 9px; }
 
     @keyframes wavePulse {
       0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
@@ -562,15 +608,17 @@
     }
 
     .composer-wrap {
-      padding: 10px 18px 18px;
+      padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
       background: var(--bg-page);
       flex-shrink: 0;
+      width: 100%;
     }
 
     .composer-container {
       position: relative;
       max-width: 780px;
       margin: 0 auto;
+      width: 100%;
     }
 
     .attachment-popover {
@@ -637,14 +685,15 @@
 
     .composer-card {
       display: flex;
-      align-items: flex-end;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 8px 10px;
+      border-radius: 26px;
+      padding: 6px 8px;
       box-shadow: var(--shadow-md);
-      flex-wrap: wrap;
+      width: 100%;
+      min-width: 0;
     }
 
     .composer-card:focus-within {
@@ -652,32 +701,14 @@
       box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12), var(--shadow-md);
     }
 
-    .voice-inline-bar {
-      display: none;
-      width: 100%;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 6px 12px;
-      margin-bottom: 4px;
-      border-radius: 14px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(8, 145, 178, 0.35);
-      font-size: 0.8rem;
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    .voice-inline-bar.active { display: flex; }
-
     .plus-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--navy);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 600;
       display: grid;
       place-items: center;
@@ -689,23 +720,24 @@
 
     #messageInput {
       flex: 1;
-      min-width: 120px;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text-primary);
-      font-size: 0.95rem;
-      line-height: 1.45;
-      max-height: 160px;
-      min-height: 36px;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      max-height: 140px;
+      min-height: 34px;
       resize: none;
-      padding: 7px 6px;
+      padding: 6px 4px;
     }
 
+    #messageInput.hidden-for-wave { display: none; }
     #messageInput:focus { outline: none; box-shadow: none; }
 
     .circle-tool-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg-surface);
@@ -725,8 +757,8 @@
     }
 
     .wave-action-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: none;
       background: var(--navy);
@@ -775,13 +807,13 @@
     }
 
     .send-pill-btn {
-      height: 36px;
-      padding: 0 15px;
+      height: 34px;
+      padding: 0 13px;
       border-radius: 999px;
       border: none;
       background: var(--navy);
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
@@ -815,7 +847,8 @@
     .sub-page {
       flex: 1;
       overflow-y: auto;
-      padding: 22px 16px;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 14px calc(24px + env(safe-area-inset-bottom));
       display: none;
     }
 
@@ -827,7 +860,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -848,6 +881,7 @@
       gap: 12px;
       padding: 13px 0;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .account-row:last-child { border-bottom: none; }
@@ -915,7 +949,7 @@
 
     .toast-note {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       right: 20px;
       background: var(--navy);
       color: #ffffff;
@@ -929,20 +963,34 @@
 
     @media (max-width: 768px) {
       .mobile-only { display: inline-grid; }
+      #collapseSidebarBtn { display: none; }
       .sidebar {
         position: fixed;
         top: 0;
         bottom: 0;
         left: 0;
+        width: 270px;
+        max-width: 82vw;
         transform: translateX(-100%);
+        box-shadow: var(--shadow-md);
       }
       .sidebar.mobile-open { transform: translateX(0); }
-      .bubble.user { max-width: 90%; }
-      .bubble.assistant { max-width: 96%; }
+      .top-header { padding: 0 12px; }
+      .header-brand { font-size: 0.92rem; }
+      .lang-picker { min-width: 104px; font-size: 0.8rem; padding: 6px 8px; }
+      .welcome-box h1 { font-size: 1.24rem; }
+      .bubble.user { max-width: 90%; font-size: 0.9rem; }
+      .bubble.assistant { max-width: 96%; font-size: 0.9rem; }
+      .composer-card { padding: 5px 6px; gap: 4px; border-radius: 22px; }
+      .plus-btn, .circle-tool-btn, .wave-action-btn { width: 32px; height: 32px; }
+      .send-pill-btn { height: 32px; padding: 0 11px; font-size: 0.78rem; }
+      #messageInput { font-size: 0.9rem; padding: 6px 3px; }
     }
   </style>
 </head>
 <body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
   <div class="app-shell">
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-top">
@@ -951,6 +999,7 @@
           <span class="brand-title">WALIA AI</span>
         </div>
         <button id="collapseSidebarBtn" class="icon-btn" type="button" title="Toggle sidebar">◧</button>
+        <button id="closeMobileSidebarBtn" class="icon-btn mobile-only" type="button" title="Close menu">✕</button>
       </div>
 
       <div class="sidebar-scroll">
@@ -1003,7 +1052,7 @@
     <div class="main-col">
       <header class="top-header">
         <div class="header-left">
-          <button id="mobileSidebarBtn" class="icon-btn mobile-only" type="button">☰</button>
+          <button id="mobileSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
           <div class="header-brand">WALIA AI</div>
         </div>
 
@@ -1039,21 +1088,19 @@
             <div id="previewStrip" class="preview-strip"></div>
 
             <form id="composerForm" class="composer-card">
-              <div id="voiceInlineBar" class="voice-inline-bar">
-                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                  <div class="wave-bars" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span><span></span>
-                  </div>
-                  <span id="voiceInlineLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Listening...</span>
+              <button id="plusMenuBtn" class="plus-btn" type="button" title="More options">+</button>
+
+              <div id="inlineWaveTrack" class="inline-wave-track">
+                <div class="wave-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
-                <button id="stopVoiceBtn" class="btn btn-danger" type="button" style="padding:3px 9px; font-size:0.74rem;">Stop</button>
+                <span id="inlineWaveStatus" style="white-space:nowrap;">Listening</span>
               </div>
 
-              <button id="plusMenuBtn" class="plus-btn" type="button" title="More options">+</button>
               <textarea id="messageInput" rows="1" placeholder="Ask Walia"></textarea>
 
               <button id="micInputBtn" class="circle-tool-btn" type="button" title="Voice dictation" aria-label="Voice dictation">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="2" width="6" height="12" rx="3"></rect>
                   <path d="M5 10a7 7 0 0 0 14 0"></path>
                   <line x1="12" y1="19" x2="12" y2="22"></line>
@@ -1061,8 +1108,8 @@
                 </svg>
               </button>
 
-              <button id="waveModeBtn" class="wave-action-btn" type="button" title="Live voice conversation" aria-label="Live voice conversation">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <button id="waveModeBtn" class="wave-action-btn" type="button" title="Voice & Live Conversation" aria-label="Voice & Live Conversation">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <line x1="4" y1="10" x2="4" y2="14"></line>
                   <line x1="8" y1="7" x2="8" y2="17"></line>
                   <line x1="12" y1="4" x2="12" y2="20"></line>
@@ -1126,7 +1173,7 @@
           <div class="list-row">
             <div>
               <strong>Help and Support</strong>
-              <p style="font-size:0.82rem; color:var(--text-secondary);">Guidance on asking questions, voice dictation, and managing conversations.</p>
+              <p style="font-size:0.82rem; color:var(--text-secondary);">Guidance on asking questions, voice input, and managing conversations.</p>
             </div>
           </div>
           <div class="list-row">
@@ -1326,7 +1373,7 @@
     import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
     // =========================================================================
-    // 1. LOCALIZATION (Dynamic Welcome Screen Across All Supported Languages)
+    // 1. LOCALIZATION (Amharic, English, Afaan Oromo, Tigrigna + African UI)
     // =========================================================================
     const LOCALES = {
       am: {
@@ -1340,7 +1387,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "ዛሬ እንዴት ልረዳህ እችላለሁ?"
+        welcome: "ዛሬ እንዴት ልረዳህ እችላለሁ?",
+        listening: "Listening"
       },
       om: {
         speech: "om-ET",
@@ -1353,7 +1401,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "Har'a akkamittan si gargaaruu danda'a?"
+        welcome: "Har'a akkamittan si gargaaruu danda'a?",
+        listening: "Listening"
       },
       ti: {
         speech: "ti-ET",
@@ -1366,7 +1415,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "ሎሚ ብኸመይ ክሕግዘካ ይኽእል?"
+        welcome: "ሎሚ ብኸመይ ክሕግዘካ ይኽእል?",
+        listening: "Listening"
       },
       en: {
         speech: "en-US",
@@ -1379,7 +1429,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "How can I help you today?"
+        welcome: "How can I help you today?",
+        listening: "Listening"
       },
       sw: {
         speech: "sw-KE",
@@ -1392,7 +1443,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "Ninawezaje kukusaidia leo?"
+        welcome: "Ninawezaje kukusaidia leo?",
+        listening: "Listening"
       },
       zu: {
         speech: "zu-ZA",
@@ -1405,7 +1457,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "Ngingakusiza kanjani namuhla?"
+        welcome: "Ngingakusiza kanjani namuhla?",
+        listening: "Listening"
       },
       ha: {
         speech: "ha-NG",
@@ -1418,7 +1471,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "Ta yaya zan iya taimaka maka yau?"
+        welcome: "Ta yaya zan iya taimaka maka yau?",
+        listening: "Listening"
       },
       yo: {
         speech: "yo-NG",
@@ -1431,7 +1485,8 @@
         recent: "Recent Conversations",
         placeholder: "Ask Walia",
         send: "Send",
-        welcome: "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́ lónìí?"
+        welcome: "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́ lónìí?",
+        listening: "Listening"
       }
     };
 
@@ -1460,73 +1515,63 @@
       const lower = q.toLowerCase();
       const useAm = detectAmharicScript(q) || lang === "am" || lang === "ti";
 
-      // 1. Greetings
       if (/^(hi|hello|hey|selam|salam|good morning|good afternoon|good evening)$/i.test(lower) || /^(ሰላም|ሃይ|ታዲያስ|ሰላምታ)/.test(q)) {
         return useAm
-          ? "ሰላም! እኔ WALIA AI ነኝ። ዛሬ በምን ልረዳህ እችላለሁ?"
+          ? "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?"
           : "Hello! I am WALIA AI. How can I help you today?";
       }
 
-      // 2. Identity ("Who are you?")
       if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን)/.test(q)) {
         return useAm
           ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት (Sovereign Data) ረዳት ነኝ። በጥያቄዎች፣ በፋይናንስና በንግድ ሃሳቦች፣ በታሪክና በጽሑፍ እረዳለሁ።"
-          : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I provide clear answers across topics while keeping user data control and supporting local languages.";
+          : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I provide clear, accurate answers while keeping local data control and supporting African languages.";
       }
 
-      // 3. Problems Solved ("What problem do you solve?")
       if (/\b(what problem|problem do you solve|why walia|sovereign|language barrier)\b/i.test(lower) || /(ምን ችግር|ችግር ትፈታለህ|ለምን ዋልያ|ቋንቋ)/.test(q)) {
         return useAm
-          ? "WALIA AI በአፍሪካ የሚታዩ ዋና ዋና ችግሮችን ለመቅረፍ የተሰራ ነው፦ የዳታ ሉዓላዊነት (Sovereign Data — መረጃ በተጠቃሚው እጅ መቆየት)፣ የአነስተኛ ኔትወርክ/ኦፍላይን ፍላጎት፣ ከፍተኛ የኢንተርኔት ወጪ እና የቋንቋ እንቅፋት (Language Barrier)።"
-          : "WALIA AI addresses four core challenges across Africa: Sovereign Data (keeping user data under local control), offline and low-connectivity resilience, high internet cost friction, and local language barriers.";
+          ? "WALIA AI የዳታ ሉዓላዊነትን (Sovereign Data)፣ የኦፍላይን/ዝቅተኛ ኔትወርክ ጥንካሬን፣ የኢንተርኔት ወጪ ቅነሳን እና የቋንቋ እንቅፋትን ለመፍታት የተሰራ ነው።"
+          : "WALIA AI addresses Sovereign Data control, offline and low-connectivity resilience, internet cost friction, and language barriers across Africa.";
       }
 
-      // 4. Common Knowledge: History of Ethiopia
       if (/\b(ethiopia|history of ethiopia|aksum|axum|lalibela|adwa|gondar|harar)\b/i.test(lower) || /(ኢትዮጵያ|ታሪክ|አክሱም|ላሊበላ|አድዋ|ጎንደር|ሐረር)/.test(q)) {
         return useAm
-          ? "ኢትዮጵያ ጥንታዊ የመንግሥትነት ታሪክ፣ የራሷ ፊደልና ቀን አቆጣጠር ያላት ሀገር ናት። ከቅድመ-አክሱምና ከአክሱም ሥልጣኔ፣ ከላሊበላ ውቅር አብያተ ክርስቲያናትና ከጎንደር/ሐረር ታሪክ እስከ የካቲት 23 1888 የአድዋ ድል ድረስ የነፃነትና የባህል ቅርስ አላት።"
-          : "Ethiopia has a long continuous history shaped by ancient statecraft, its own script and calendar, Aksumite trade, Lalibela's rock-hewn churches, Gondar and Harar heritage, and the 1896 Battle of Adwa preserving sovereignty.";
+          ? "ኢትዮጵያ ጥንታዊ የመንግሥትነት ታሪክ፣ የራሷ ፊደልና ቀን አቆጣጠር ያላት ሀገር ናት፤ ከአክሱም፣ ላሊበላ፣ ጎንደርና ሐረር ቅርሶች እስከ የአድዋ ድል ድረስ የነፃነት ታሪክ አላት።"
+          : "Ethiopia has a long history shaped by ancient statecraft, its own script and calendar, Aksum, Lalibela, Gondar, Harar, and the 1896 Battle of Adwa.";
       }
 
-      // 5. Common Knowledge: Africa
       if (/\b(africa|african union|au)\b/i.test(lower) || /(አፍሪካ|አፍሪካ ኅብረት)/.test(q)) {
         return useAm
-          ? "አፍሪካ በ54 ሀገራት፣ በበለጸገ የተፈጥሮ ሀብት፣ በወጣት ህዝብና በሺህዎች በሚቆጠሩ ቋንቋዎች የምትታወቅ ሁለተኛዋ ትልቅ አህጉር ናት፤ በዲጂታል ኢኮኖሚ፣ በንግድና በራስ አገዝ ልማት ላይ ትገኛለች።"
-          : "Africa is the world's second-largest continent with 54 countries, rich natural and human resources, vast linguistic diversity, and growing digital and economic integration.";
+          ? "አፍሪካ በ54 ሀገራት፣ በበለጸገ የተፈጥሮና የሰው ሀብት፣ በብዙ ቋንቋዎችና በዲጂታል እድገት የምትታወቅ አህጉር ናት።"
+          : "Africa spans 54 countries with rich natural and human resources, linguistic diversity, and growing digital transformation.";
       }
 
-      // 6. Common Knowledge: America (USA / Americas)
       if (/\b(america|united states|usa|north america|south america)\b/i.test(lower) || /(አሜሪካ|ዩኤስኤ)/.test(q)) {
         return useAm
-          ? "አሜሪካ በሰሜንና በደቡብ አሜሪካ የተከፋፈለች ሲሆን፣ ዩናይትድ ስቴትስ (USA) በቴክኖሎጂ፣ በፋይናንስና በዓለም አቀፍ ንግድ ትልቅ ሚና ያላት የፌደራል ሪፐብሊክ ሀገር ናት።"
-          : "America spans North and South America, with the United States being a federal republic playing a major role in global technology, finance, trade, and higher education.";
+          ? "አሜሪካ ሰሜንና ደቡብ አሜሪካን ያጠቃልላል፤ ዩናይትድ ስቴትስ (USA) በቴክኖሎጂ፣ በፋይናንስና በንግድ ትልቅ ሚና ያላት ሀገር ናት።"
+          : "America spans North and South America, with the United States playing a major role in global technology, finance, and trade.";
       }
 
-      // 7. Common Knowledge: Europe
       if (/\b(europe|european union|eu)\b/i.test(lower) || /(አውሮፓ|አውሮፓ ኅብረት)/.test(q)) {
         return useAm
-          ? "አውሮፓ በምዕራብ ዩራሺያ የምትገኝ አህጉር ሲሆን በታሪካዊ ከተሞች፣ በኢንዱስትሪ፣ በሳይንስና በአውሮፓ ኅብረት (EU) የኢኮኖሚ ትብብር ትታወቃለች።"
-          : "Europe is a continent in western Eurasia known for diverse nations, industrial and scientific innovation, cultural heritage, and economic integration through the European Union.";
+          ? "አውሮፓ በምዕራብ ዩራሺያ የምትገኝ አህጉር ሲሆን በታሪካዊ ቅርሶች፣ በኢንዱስትሪ፣ በሳይንስና በአውሮፓ ኅብረት ትብብር ትታወቃለች።"
+          : "Europe is a continent in western Eurasia known for cultural heritage, industrial and scientific innovation, and European Union integration.";
       }
 
-      // 8. Common Knowledge: Finance & Economy
       if (/\b(finance|economy|economic|bank|banking|microfinance|loan|inflation|trade)\b/i.test(lower) || /(ፋይናንስ|ኢኮኖሚ|ባንክ|ማይክሮ|ብድር|ንግድ|ዋጋ ግሽበት)/.test(q)) {
         return useAm
-          ? "ፋይናንስና ኢኮኖሚ የሀብት አስተዳደርን፣ የቁጠባና የብድር ፍሰትን፣ የንግድ እንቅስቃሴንና የሥራ ማስኬጃ ካፒታልን ይመለከታሉ። ለአነስተኛ ንግዶች የተረጋጋ የገንዘብ ፍሰት (cash flow) እና ተመጣጣኝ የፋይናንስ ተደራሽነት እድገትን ያፋጥናሉ።"
-          : "Finance and economics focus on capital allocation, saving and credit, trade, and cash-flow management. Reliable financial access and disciplined cash flow are key drivers of small business growth.";
+          ? "ፋይናንስና ኢኮኖሚ የሀብት አስተዳደርን፣ የቁጠባና የብድር ፍሰትን፣ የንግድ እንቅስቃሴንና የገንዘብ ፍሰት (cash flow) ጥንካሬን ይመለከታሉ።"
+          : "Finance and economics center on capital allocation, savings and credit, trade, and healthy business cash flow.";
       }
 
-      // 9. Unknown / Unindexed Offline Prompt (Calm, honest, non-repetitive)
       return useAm
         ? "ይህ ጥያቄ በአሁኑ የአካባቢ መዝገብ ውስጥ በቀጥታ አልተካተተም። WALIA AI የቋንቋ እንቅፋትን፣ የዳታ ሉዓላዊነትን እና ዝቅተኛ የኔትወርክ ጥገኝነትን ለመቅረፍ እየተገነባ ያለ ረዳት ነው።"
-        : "This query is not directly in the current local fallback entries. WALIA AI is being built around sovereign data control, local language access, and low-connectivity resilience.";
+        : "This query is not directly in the current local fallback entries. WALIA AI focuses on sovereign data, local language access, and low-connectivity resilience.";
     }
 
     async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
       const promptText = (userText || "").trim() || (attachments && attachments.length ? attachments.map((a) => a.name).join(", ") : "");
       const useAm = detectAmharicScript(promptText) || lang === "am" || lang === "ti";
 
-      // 1. Live Server Endpoint (/api/chat)
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -1544,12 +1589,11 @@
           return data.reply.trim();
         }
 
-        // Network reached server, but API key / model returned an error
         return useAm
-          ? `የ API ግንኙነት ችግር አጋጥሞታል (${res.status})። እባክህ GEMINI_API_KEY በ Vercel ላይ በትክክል መግባቱን አረጋግጥ።`
-          : `API request failed (${res.status}). Please verify GEMINI_API_KEY in Vercel environment variables.`;
+          ? `የ API ምላሽ ችግር አጋጥሞታል (${res.status})። እባክህ GEMINI_API_KEY በ Vercel ላይ መግባቱን አረጋግጥ።`
+          : `API request returned status ${res.status}. Please check GEMINI_API_KEY in Vercel environment variables.`;
       } catch {
-        // Truly offline / no network connection -> use local / WebLLM fallback
+        // Offline -> use local / WebLLM fallback
       }
 
       if (mlcEngine) {
@@ -1624,7 +1668,7 @@
     const DB_NAME = "WaliaSovereignStore";
     const STORE_NAME = "vault";
     const RECORD_ID = "walia_main_record";
-    const LS_KEY = "walia_vault_backup_v7";
+    const LS_KEY = "walia_vault_backup_v9";
 
     function openDb() {
       return new Promise((resolve, reject) => {
@@ -1761,11 +1805,18 @@
     async function saveAll() {
       const pass = document.getElementById("vaultKeyField").value;
       if (!pass) {
-        try { localStorage.setItem("walia_plain_session_v7", JSON.stringify(appState)); } catch {}
+        try { localStorage.setItem("walia_plain_session_v9", JSON.stringify(appState)); } catch {}
         return;
       }
       const rec = await encryptData(appState, pass);
       await saveVault(rec);
+    }
+
+    function setMobileSidebarOpen(open) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebarBackdrop");
+      sb.classList.toggle("mobile-open", Boolean(open));
+      bd.classList.toggle("open", Boolean(open));
     }
 
     function openPage(pageOrNull) {
@@ -1774,7 +1825,7 @@
       document.querySelectorAll(".nav-btn[data-page]").forEach((b) => b.classList.remove("active"));
       document.getElementById("profileMenu").classList.remove("open");
       document.getElementById("attachmentPopover").classList.remove("open");
-      document.getElementById("sidebar").classList.remove("mobile-open");
+      setMobileSidebarOpen(false);
 
       if (!pageOrNull) {
         chatWs.classList.remove("hidden");
@@ -1833,7 +1884,7 @@
     function autoExpandTextarea() {
       const ta = document.getElementById("messageInput");
       ta.style.height = "auto";
-      ta.style.height = Math.min(ta.scrollHeight, 160) + "px";
+      ta.style.height = Math.min(ta.scrollHeight, 140) + "px";
     }
 
     function renderUI() {
@@ -2063,17 +2114,19 @@
       }
     }
 
-    function speakReply(text, spokenText) {
+    function speakReply(text) {
       if (!("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const clean = (spokenText || text || "")
+        const clean = (text || "")
           .replace(/[#*_`>-]/g, " ")
           .replace(/\s+/g, " ")
           .trim();
         if (!clean) return;
         const utter = new SpeechSynthesisUtterance(clean);
-        const targetLang = detectAmharicScript(clean) ? "am-ET" : ((LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "en-US");
+        const targetLang = detectAmharicScript(clean)
+          ? "am-ET"
+          : ((LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "en-US");
         utter.lang = targetLang;
         const voices = window.speechSynthesis.getVoices() || [];
         const prefix = targetLang.split("-")[0].toLowerCase();
@@ -2102,7 +2155,7 @@
       isThinkingNow = true;
       renderUI();
 
-      const minDelay = new Promise((r) => setTimeout(r, 1200));
+      const minDelay = new Promise((r) => setTimeout(r, 1100));
       const [replyText] = await Promise.all([
         generateAssistantReply(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions),
         minDelay
@@ -2120,7 +2173,7 @@
       renderUI();
 
       if (shouldSpeak) {
-        speakReply(replyText, replyText);
+        speakReply(replyText);
       }
     }
 
@@ -2137,7 +2190,7 @@
 
       const priorMsgs = conv.messages.slice(0, assistantIndex);
       try {
-        const minDelay = new Promise((r) => setTimeout(r, 1000));
+        const minDelay = new Promise((r) => setTimeout(r, 950));
         const [nextText] = await Promise.all([
           generateAssistantReply(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions),
           minDelay
@@ -2160,7 +2213,15 @@
     });
 
     document.getElementById("mobileSidebarBtn").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("mobile-open");
+      setMobileSidebarOpen(true);
+    });
+
+    document.getElementById("closeMobileSidebarBtn").addEventListener("click", () => {
+      setMobileSidebarOpen(false);
+    });
+
+    document.getElementById("sidebarBackdrop").addEventListener("click", () => {
+      setMobileSidebarOpen(false);
     });
 
     document.getElementById("searchToggleBtn").addEventListener("click", () => {
@@ -2316,19 +2377,17 @@
     let baseTextBeforeSpeech = "";
     let liveTurnTimer = null;
 
-    function updateVoiceBar() {
-      const bar = document.getElementById("voiceInlineBar");
+    function syncWaveVisualState() {
+      const track = document.getElementById("inlineWaveTrack");
+      const statusEl = document.getElementById("inlineWaveStatus");
+      const ta = document.getElementById("messageInput");
       const micBtn = document.getElementById("micInputBtn");
       const waveBtn = document.getElementById("waveModeBtn");
-      const label = document.getElementById("voiceInlineLabel");
 
-      if (isDictating || isLiveWaveMode) {
-        bar.classList.add("active");
-        label.textContent = isLiveWaveMode ? "Live Voice Conversation — Listening..." : "Voice recording — speaking...";
-      } else {
-        bar.classList.remove("active");
-      }
-
+      const activeAny = isDictating || isLiveWaveMode;
+      track.classList.toggle("active", activeAny);
+      ta.classList.toggle("hidden-for-wave", isLiveWaveMode);
+      statusEl.textContent = isLiveWaveMode ? "Listening" : "Recording";
       micBtn.classList.toggle("recording", isDictating);
       waveBtn.classList.toggle("active", isLiveWaveMode);
     }
@@ -2337,12 +2396,28 @@
       clearTimeout(liveTurnTimer);
       isDictating = false;
       isLiveWaveMode = false;
-      updateVoiceBar();
+      syncWaveVisualState();
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch {}
       }
       if (recognizer) {
         try { recognizer.stop(); } catch {}
+      }
+    }
+
+    async function flushLiveUtterance(spokenText) {
+      const clean = (spokenText || "").trim();
+      if (!clean || isSubmittingMsg) return;
+      document.getElementById("messageInput").value = "";
+      baseTextBeforeSpeech = "";
+      autoExpandTextarea();
+      isSubmittingMsg = true;
+      document.getElementById("sendMsgBtn").disabled = true;
+      try {
+        await runPromptFlow(clean, [], true);
+      } finally {
+        isSubmittingMsg = false;
+        document.getElementById("sendMsgBtn").disabled = false;
       }
     }
 
@@ -2365,28 +2440,20 @@
         if (finalized) {
           baseTextBeforeSpeech = (baseTextBeforeSpeech ? baseTextBeforeSpeech + " " : "") + finalized.trim();
         }
+        const combined = [baseTextBeforeSpeech, interim.trim()].filter(Boolean).join(" ");
         const ta = document.getElementById("messageInput");
-        ta.value = [baseTextBeforeSpeech, interim.trim()].filter(Boolean).join(" ");
+        ta.value = combined;
         autoExpandTextarea();
 
-        if (isLiveWaveMode && ta.value.trim()) {
+        if (detectAmharicScript(combined) && recognizer.lang !== "am-ET") {
+          recognizer.lang = "am-ET";
+        }
+
+        if (isLiveWaveMode && combined.trim()) {
           clearTimeout(liveTurnTimer);
-          liveTurnTimer = setTimeout(async () => {
-            const spoken = ta.value.trim();
-            if (!spoken || isSubmittingMsg) return;
-            ta.value = "";
-            baseTextBeforeSpeech = "";
-            autoExpandTextarea();
-            try { recognizer.stop(); } catch {}
-            isSubmittingMsg = true;
-            document.getElementById("sendMsgBtn").disabled = true;
-            try {
-              await runPromptFlow(spoken, [], true);
-            } finally {
-              isSubmittingMsg = false;
-              document.getElementById("sendMsgBtn").disabled = false;
-            }
-          }, 950);
+          liveTurnTimer = setTimeout(() => {
+            flushLiveUtterance(document.getElementById("messageInput").value);
+          }, 1100);
         }
       };
 
@@ -2396,11 +2463,16 @@
 
       recognizer.onend = () => {
         if (isLiveWaveMode && !isSubmittingMsg) {
+          const pending = document.getElementById("messageInput").value.trim();
+          if (pending) {
+            flushLiveUtterance(pending);
+            return;
+          }
           try { recognizer.start(); } catch {}
         } else if (isDictating) {
           try { recognizer.start(); } catch { stopAllVoice(); }
         } else {
-          updateVoiceBar();
+          syncWaveVisualState();
         }
       };
     }
@@ -2418,7 +2490,7 @@
       baseTextBeforeSpeech = document.getElementById("messageInput").value.trim();
       isDictating = !liveConversation;
       isLiveWaveMode = Boolean(liveConversation);
-      updateVoiceBar();
+      syncWaveVisualState();
       recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
       try { recognizer.start(); } catch {}
     }
@@ -2426,7 +2498,6 @@
     document.getElementById("micInputBtn").addEventListener("click", () => startVoiceCapture(false));
     document.getElementById("waveModeBtn").addEventListener("click", () => startVoiceCapture(true));
     document.getElementById("optLiveVoice").addEventListener("click", () => startVoiceCapture(true));
-    document.getElementById("stopVoiceBtn").addEventListener("click", stopAllVoice);
 
     document.getElementById("messageInput").addEventListener("input", autoExpandTextarea);
     document.getElementById("messageInput").addEventListener("keydown", (e) => {
@@ -2445,7 +2516,7 @@
         clearTimeout(liveTurnTimer);
         isDictating = false;
         isLiveWaveMode = false;
-        updateVoiceBar();
+        syncWaveVisualState();
         if (recognizer) { try { recognizer.stop(); } catch {} }
       }
 
@@ -2515,7 +2586,7 @@
 
     document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
       await clearVault();
-      try { localStorage.removeItem("walia_plain_session_v7"); } catch {}
+      try { localStorage.removeItem("walia_plain_session_v9"); } catch {}
       const fresh = newBlankConv();
       appState.conversations = [fresh];
       appState.activeConvId = fresh.id;
@@ -2593,7 +2664,7 @@
 
     document.getElementById("clearLocalBtn").addEventListener("click", async () => {
       await clearVault();
-      try { localStorage.removeItem("walia_plain_session_v7"); } catch {}
+      try { localStorage.removeItem("walia_plain_session_v9"); } catch {}
       const fresh = newBlankConv();
       appState.conversations = [fresh];
       appState.activeConvId = fresh.id;
@@ -2613,7 +2684,7 @@
       const existing = await loadVault();
       if (!existing) {
         try {
-          const plainRaw = localStorage.getItem("walia_plain_session_v7");
+          const plainRaw = localStorage.getItem("walia_plain_session_v9");
           if (plainRaw) {
             const parsed = JSON.parse(plainRaw);
             appState = { ...appState, ...parsed };
