@@ -1524,8 +1524,9 @@
 
     async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
       const promptText = (userText || "").trim() || (attachments && attachments.length ? attachments.map((a) => a.name).join(", ") : "");
+      const useAm = detectAmharicScript(promptText) || lang === "am" || lang === "ti";
 
-      // 1. Live Server Endpoint (/api/chat -> Gemini API via Vercel Env)
+      // 1. Live Server Endpoint (/api/chat)
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -1538,22 +1539,24 @@
           })
         });
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data.reply === "string" && data.reply.trim()) {
-            return data.reply.trim();
-          }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && typeof data.reply === "string" && data.reply.trim()) {
+          return data.reply.trim();
         }
+
+        // Network reached server, but API key / model returned an error
+        return useAm
+          ? `የ API ግንኙነት ችግር አጋጥሞታል (${res.status})። እባክህ GEMINI_API_KEY በ Vercel ላይ በትክክል መግባቱን አረጋግጥ።`
+          : `API request failed (${res.status}). Please verify GEMINI_API_KEY in Vercel environment variables.`;
       } catch {
-        // Offline or network error -> proceed to local / WebLLM fallback
+        // Truly offline / no network connection -> use local / WebLLM fallback
       }
 
-      // 2. Browser WebLLM if available
       if (mlcEngine) {
         try {
           const langName = (LOCALES[lang] && LOCALES[lang].label) || lang;
           const sys = [
-            "You are WALIA AI, a sovereign, local-first AI assistant for Ethiopia and Africa.",
+            "You are WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa.",
             "Never mention Gemini or Google.",
             "Keep answers clear, accurate, short, and precise.",
             `Respond in ${langName} (${lang}).`,
@@ -1574,7 +1577,6 @@
         } catch {}
       }
 
-      // 3. Local Short & Precise Fallback
       return buildShortPreciseFallback(promptText, lang);
     }
 
