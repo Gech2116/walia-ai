@@ -560,16 +560,16 @@
 
     .inline-wave-track {
       flex: 1;
-      min-width: 90px;
+      min-width: 110px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 5px 10px;
+      gap: 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--cyan-soft);
-      border: 1px solid rgba(8, 145, 178, 0.3);
-      font-size: 0.76rem;
+      border: 1px solid rgba(8, 145, 178, 0.35);
+      font-size: 0.78rem;
       color: var(--navy);
       font-weight: 600;
     }
@@ -580,26 +580,32 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      height: 16px;
+      height: 18px;
       flex: 1;
-      max-width: 220px;
+      max-width: 240px;
     }
 
     .wave-bars span {
       display: block;
       width: 3px;
-      height: 9px;
+      height: 7px;
       background: var(--cyan);
       border-radius: 99px;
+      animation: wavePulse 0.9s ease-in-out infinite;
     }
 
-    .wave-bars span:nth-child(2) { height: 13px; }
-    .wave-bars span:nth-child(3) { height: 16px; }
-    .wave-bars span:nth-child(4) { height: 10px; }
-    .wave-bars span:nth-child(5) { height: 14px; }
-    .wave-bars span:nth-child(6) { height: 9px; }
-    .wave-bars span:nth-child(7) { height: 13px; }
-    .wave-bars span:nth-child(8) { height: 8px; }
+    .wave-bars span:nth-child(2) { animation-delay: 0.1s; height: 12px; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.2s; height: 16px; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.3s; height: 10px; }
+    .wave-bars span:nth-child(5) { animation-delay: 0.4s; height: 15px; }
+    .wave-bars span:nth-child(6) { animation-delay: 0.5s; height: 11px; }
+    .wave-bars span:nth-child(7) { animation-delay: 0.6s; height: 14px; }
+    .wave-bars span:nth-child(8) { animation-delay: 0.7s; height: 8px; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
 
     .composer-wrap {
       padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
@@ -1088,7 +1094,7 @@
                 <div class="wave-bars" aria-hidden="true">
                   <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
-                <span id="inlineWaveStatus" style="white-space:nowrap;">Audio recording ready</span>
+                <span id="inlineWaveStatus" style="white-space:nowrap;">Recording</span>
               </div>
 
               <textarea id="messageInput" rows="1" placeholder="Ask Walia"></textarea>
@@ -1378,23 +1384,32 @@
     function buildShortPreciseFallback(userText, lang) {
       const q = (userText || "").trim();
       const lower = q.toLowerCase();
-      const useAm = lang === "am" || lang === "ti" || (/[\u1200-\u137F]/.test(q) && lang !== "en");
 
-      if (/^(hi|hello|hey|selam|salam|good morning|good afternoon|good evening)$/i.test(lower) || /^(ሰላም|ሃይ|ታዲያስ|ሰላምታ)/.test(q)) {
-        return useAm
-          ? "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?"
-          : "Hello! I am WALIA AI. How can I help you today?";
+      if (lang === "en") {
+        if (/^(hi|hello|hey|selam|salam|good morning|good afternoon|good evening)$/i.test(lower)) {
+          return "Hello! I am WALIA AI. How can I help you today?";
+        }
+        if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower)) {
+          return "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa.";
+        }
+        return "WALİA AI is ready. Please ask your question in English.";
       }
 
-      if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን)/.test(q)) {
-        return useAm
-          ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት ረዳት ነኝ። በጥያቄዎች፣ በሃሳቦች፣ በንግድና በፋይናንስ፣ በታሪክና በጽሑፍ እረዳለሁ።"
-          : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I help with questions, ideas, business, finance, history, and writing.";
+      if (lang === "om") {
+        if (/^(hi|hello|hey|selam|salam|akkam|nagaa)$/i.test(lower)) {
+          return "Nagaa! Ani WALIA AI dha. Har'a akkamittan si gargaaruu danda'a?";
+        }
+        return "WALİA AI qophiidha. Gaaffii keessan Afaan Oromootiin gaafadhaa.";
       }
 
-      return useAm
-        ? "እኔ WALIA AI ነኝ። እባክህ ጥያቄህን እንደገና ጻፍ ወይም ጠይቅ።"
-        : "I am WALIA AI. Please ask your question again.";
+      if (lang === "ti") {
+        return "ሰላም! ኣነ WALIA AI እየ። ሎሚ ብኸመይ ክሕግዘካ ይኽእል?";
+      }
+
+      if (/^(hi|hello|hey|selam|salam|ሰላም|ሃይ|ታዲያስ)/i.test(lower)) {
+        return "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?";
+      }
+      return "እኔ WALIA AI ነኝ። ዛሬ በምን ልረዳህ እችላለሁ?";
     }
 
     async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
@@ -1403,7 +1418,7 @@
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 16000);
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
 
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -1423,7 +1438,7 @@
           return data.reply.trim();
         }
       } catch {
-        // Silent local fallback without exposing technical errors to the user
+        // Fallback when request cannot complete
       }
 
       return buildShortPreciseFallback(promptText, selectedLang);
@@ -1685,6 +1700,7 @@
 
     function renderUI() {
       const loc = LOCALES[appState.lang] || LOCALES.am;
+      document.documentElement.lang = appState.lang || "am";
       document.getElementById("topLangSelect").value = appState.lang;
       document.getElementById("settingsLangField").value = appState.lang;
 
@@ -2026,6 +2042,9 @@
 
     document.getElementById("topLangSelect").addEventListener("change", async (e) => {
       appState.lang = e.target.value;
+      if (recognizer) {
+        recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
+      }
       await saveAll();
       renderUI();
     });
@@ -2225,7 +2244,7 @@
       ta.classList.toggle("hidden-for-wave", activeAny);
       statusEl.textContent = isLiveWaveMode
         ? (isBotSpeaking ? "Speaking" : "Listening")
-        : "Audio recording ready";
+        : "Recording";
       micBtn.classList.toggle("recording", isDictating);
       waveBtn.classList.toggle("active", isLiveWaveMode);
     }
@@ -2413,13 +2432,13 @@
         stopAudioClipRecorder();
         syncWaveVisualState();
         if (recognizer) { try { recognizer.stop(); } catch {} }
-        await new Promise((r) => setTimeout(r, 220));
+        await new Promise((r) => setTimeout(r, 250));
         text = (ta.value || capturedVoiceText || text || "").trim();
         capturedVoiceText = "";
       }
 
       if (!text && !pendingAttachments.length) {
-        notify(appState.lang === "en" ? "No speech detected. Please speak or type." : "ድምጽ አልተሰማም። እባክህ እንደገና ሞክር ወይም ጻፍ።");
+        notify(appState.lang === "en" ? "No speech detected. Please speak clearly or type." : "ድምጽ አልተያዘም። እባክህ ግልጽ አድርገህ ተናገር ወይም ጻፍ።");
         return;
       }
 
@@ -2509,6 +2528,9 @@
 
     document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
       appState.lang = document.getElementById("settingsLangField").value;
+      if (recognizer) {
+        recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
+      }
       await saveAll();
       renderUI();
       notify("Settings saved");
@@ -2593,6 +2615,9 @@
         const fresh = newBlankConv();
         appState.conversations = [fresh];
         appState.activeConvId = fresh.id;
+      }
+      if (recognizer) {
+        recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
       }
       renderUI();
     })();
