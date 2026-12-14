@@ -1378,23 +1378,23 @@
     function buildShortPreciseFallback(userText, lang) {
       const q = (userText || "").trim();
       const lower = q.toLowerCase();
-      const isEnglish = lang === "en" || (!/[\u1200-\u137F]/.test(q) && lang !== "am" && lang !== "ti");
+      const useAm = lang === "am" || lang === "ti" || (/[\u1200-\u137F]/.test(q) && lang !== "en");
 
       if (/^(hi|hello|hey|selam|salam|good morning|good afternoon|good evening)$/i.test(lower) || /^(ሰላም|ሃይ|ታዲያስ|ሰላምታ)/.test(q)) {
-        return isEnglish
-          ? "Hello! I am WALIA AI. How can I help you today?"
-          : "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?";
+        return useAm
+          ? "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?"
+          : "Hello! I am WALIA AI. How can I help you today?";
       }
 
       if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን)/.test(q)) {
-        return isEnglish
-          ? "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I help with questions, ideas, business, finance, history, and writing."
-          : "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት ረዳት ነኝ። በጥያቄዎች፣ በሃሳቦች፣ በንግድና በፋይናንስ፣ በታሪክና በጽሑፍ እረዳለሁ።";
+        return useAm
+          ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት ረዳት ነኝ። በጥያቄዎች፣ በሃሳቦች፣ በንግድና በፋይናንስ፣ በታሪክና በጽሑፍ እረዳለሁ።"
+          : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I help with questions, ideas, business, finance, history, and writing.";
       }
 
-      return isEnglish
-        ? "WALİA AI is ready. Ask your question in English, Amharic, or another supported language."
-        : "WALİA AI ዝግጁ ነው። ጥያቄህን በአማርኛ፣ በእንግሊዝኛ ወይም በሌላ ቋንቋ ጠይቅ።";
+      return useAm
+        ? "እኔ WALIA AI ነኝ። እባክህ ጥያቄህን እንደገና ጻፍ ወይም ጠይቅ።"
+        : "I am WALIA AI. Please ask your question again.";
     }
 
     async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
@@ -1403,7 +1403,7 @@
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 14000);
+        const timeoutId = setTimeout(() => controller.abort(), 16000);
 
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -2160,9 +2160,7 @@
         }
 
         const utter = new SpeechSynthesisUtterance(clean);
-        const targetLang = /[\u1200-\u137F]/.test(clean) && appState.lang === "am"
-          ? "am-ET"
-          : ((LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "en-US");
+        const targetLang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
         utter.lang = targetLang;
 
         const voices = window.speechSynthesis.getVoices() || [];
@@ -2322,6 +2320,10 @@
           if (t) combined += (combined ? " " : "") + t;
         }
         capturedVoiceText = combined.trim();
+        if (capturedVoiceText) {
+          document.getElementById("messageInput").value = capturedVoiceText;
+          autoExpandTextarea();
+        }
 
         if (isLiveWaveMode && capturedVoiceText) {
           clearTimeout(liveTurnTimer);
@@ -2348,8 +2350,9 @@
       recognizer.onend = () => {
         if (isBotSpeaking || isSubmittingMsg) return;
         if (isLiveWaveMode) {
-          if (capturedVoiceText) {
-            flushLiveUtterance(capturedVoiceText);
+          const pending = (capturedVoiceText || document.getElementById("messageInput").value || "").trim();
+          if (pending) {
+            flushLiveUtterance(pending);
           } else {
             setTimeout(() => safeStartRecognizer(), 350);
           }
@@ -2401,28 +2404,24 @@
 
       const speakAfter = isLiveWaveMode;
       const ta = document.getElementById("messageInput");
-      let text = ta.value.trim();
+      let text = (ta.value || capturedVoiceText || "").trim();
 
-      if (isDictating || capturedVoiceText) {
-        text = (text || capturedVoiceText || "").trim();
+      if (isDictating || isLiveWaveMode) {
         clearTimeout(liveTurnTimer);
         isDictating = false;
         isLiveWaveMode = false;
-        capturedVoiceText = "";
         stopAudioClipRecorder();
         syncWaveVisualState();
-        if (recognizer) { try { recognizer.abort(); } catch {} }
-        if (!text) {
-          text = appState.lang === "en" ? "Voice message" : "የድምጽ መልዕክት";
-        }
-      } else if (isLiveWaveMode) {
-        clearTimeout(liveTurnTimer);
-        isLiveWaveMode = false;
-        syncWaveVisualState();
-        if (recognizer) { try { recognizer.abort(); } catch {} }
+        if (recognizer) { try { recognizer.stop(); } catch {} }
+        await new Promise((r) => setTimeout(r, 220));
+        text = (ta.value || capturedVoiceText || text || "").trim();
+        capturedVoiceText = "";
       }
 
-      if (!text && !pendingAttachments.length) return;
+      if (!text && !pendingAttachments.length) {
+        notify(appState.lang === "en" ? "No speech detected. Please speak or type." : "ድምጽ አልተሰማም። እባክህ እንደገና ሞክር ወይም ጻፍ።");
+        return;
+      }
 
       isSubmittingMsg = true;
       document.getElementById("sendMsgBtn").disabled = true;
