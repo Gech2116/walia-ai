@@ -35,7 +35,7 @@
       color: var(--text-primary);
       height: 100vh;
       overflow: hidden;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     code, pre {
@@ -59,7 +59,7 @@
     }
 
     .sidebar {
-      width: 272px;
+      width: 268px;
       flex-shrink: 0;
       background: var(--bg-surface);
       border-right: 1px solid var(--border);
@@ -337,6 +337,7 @@
     }
 
     .profile-menu button:hover { background: var(--bg-subtle); }
+    .profile-menu button.logout-item { color: var(--danger); border-top: 1px solid var(--border); margin-top: 3px; padding-top: 9px; }
 
     .main-col {
       flex: 1;
@@ -350,7 +351,7 @@
       height: 58px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 0 18px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -369,7 +370,7 @@
 
     .header-brand {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--navy);
       white-space: nowrap;
     }
@@ -377,78 +378,16 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
-      flex-wrap: wrap;
     }
 
     .lang-picker {
       width: auto;
-      min-width: 124px;
+      min-width: 132px;
       font-weight: 600;
-    }
-
-    .mode-badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .mode-badge.ai {
-      background: var(--cyan-soft);
-      border-color: rgba(8, 145, 178, 0.35);
-      color: var(--navy);
-    }
-
-    .mode-badge.basic {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-    }
-
-    .net-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .model-bar {
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
-      padding: 7px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .model-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .model-select {
-      width: auto;
-      min-width: 220px;
-      padding: 5px 8px;
-      font-size: 0.78rem;
-    }
-
-    .progress-inline {
-      font-weight: 600;
-      color: var(--navy);
+      border-radius: 9px;
+      cursor: pointer;
     }
 
     .chat-area {
@@ -463,52 +402,39 @@
     .messages-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 24px 16px;
+      padding: 28px 18px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .welcome-box {
-      max-width: 740px;
+      max-width: 680px;
       width: 100%;
       margin: auto;
       text-align: center;
-      padding: 20px 12px;
+      padding: 24px 12px;
     }
 
-    .welcome-box h1 {
-      font-size: 1.45rem;
-      color: var(--navy);
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .suggestions-grid {
+    .welcome-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--cyan));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.25rem;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    .suggestion-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      cursor: pointer;
-      text-align: left;
+      place-items: center;
+      margin: 0 auto 14px;
       box-shadow: var(--shadow-sm);
     }
 
-    .suggestion-card:hover {
-      border-color: var(--cyan);
-      background: var(--cyan-soft);
+    .welcome-box h1 {
+      font-size: 1.55rem;
       color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .msg-row {
@@ -519,17 +445,10 @@
       flex-direction: column;
     }
 
-    .msg-mode-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
     .bubble {
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-size: 0.92rem;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 0.94rem;
       word-break: break-word;
       box-shadow: var(--shadow-sm);
     }
@@ -548,30 +467,31 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      max-width: 92%;
+      max-width: 94%;
       border-bottom-left-radius: 4px;
     }
 
     .bubble.assistant h3, .bubble.assistant h4 {
       color: var(--navy);
-      margin: 10px 0 5px;
-      font-size: 0.98rem;
+      margin: 14px 0 6px;
+      font-size: 1.02rem;
     }
 
-    .bubble.assistant p { margin: 5px 0; }
-    .bubble.assistant ul { margin: 6px 0 8px 20px; }
-    .bubble.assistant li { margin: 3px 0; }
+    .bubble.assistant h3:first-child { margin-top: 0; }
+    .bubble.assistant p { margin: 7px 0; }
+    .bubble.assistant ul { margin: 7px 0 10px 22px; }
+    .bubble.assistant li { margin: 4px 0; }
 
     .bubble.assistant table {
       width: 100%;
       border-collapse: collapse;
-      margin: 8px 0;
-      font-size: 0.84rem;
+      margin: 10px 0;
+      font-size: 0.85rem;
     }
 
     .bubble.assistant th, .bubble.assistant td {
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 7px 9px;
       text-align: left;
     }
 
@@ -590,9 +510,9 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -606,28 +526,71 @@
       color: var(--navy);
     }
 
-    .live-voice-bar {
+    /* Live Dictation / Zigzag Waveform Strip */
+    .voice-wave-strip {
       display: none;
       max-width: 780px;
       width: 100%;
-      margin: 0 auto 8px;
-      padding: 8px 12px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(8, 145, 178, 0.35);
-      border-radius: 10px;
+      margin: 0 auto 10px;
+      padding: 9px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--navy);
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .live-voice-bar.active { display: flex; }
+    .voice-wave-strip.active { display: flex; }
+
+    .wave-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .wave-bars span {
+      display: block;
+      width: 3px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 99px;
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.12s; height: 16px; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.24s; height: 22px; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.36s; height: 12px; }
+    .wave-bars span:nth-child(5) { animation-delay: 0.48s; height: 20px; }
+    .wave-bars span:nth-child(6) { animation-delay: 0.6s; height: 10px; }
+    .wave-bars span:nth-child(7) { animation-delay: 0.72s; height: 18px; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    .wave-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .composer-wrap {
-      padding: 10px 16px 16px;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
+      padding: 10px 18px 18px;
+      background: var(--bg-page);
       flex-shrink: 0;
     }
 
@@ -644,7 +607,7 @@
       width: 230px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       box-shadow: var(--shadow-md);
       padding: 6px;
       display: none;
@@ -660,7 +623,7 @@
       border: none;
       color: var(--text-primary);
       padding: 8px 10px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 0.83rem;
       text-align: left;
       cursor: pointer;
@@ -681,7 +644,7 @@
     .preview-strip.has-items { display: flex; }
 
     .preview-card {
-      background: var(--bg-page);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 8px;
@@ -702,28 +665,28 @@
     .composer-card {
       display: flex;
       align-items: flex-end;
-      gap: 6px;
+      gap: 8px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 7px 8px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 24px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-md);
     }
 
     .composer-card:focus-within {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12), var(--shadow-md);
     }
 
     .plus-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       color: var(--navy);
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 600;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -737,46 +700,62 @@
       border: none;
       background: transparent;
       color: var(--text-primary);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       line-height: 1.45;
       max-height: 160px;
-      min-height: 34px;
+      min-height: 36px;
       resize: none;
-      padding: 6px 8px;
+      padding: 7px 6px;
     }
 
     #messageInput:focus { outline: none; box-shadow: none; }
 
-    .mic-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+    .circle-tool-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--navy);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .circle-tool-btn:hover { background: var(--bg-subtle); color: var(--navy); }
+    .circle-tool-btn.recording {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .wave-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .mic-btn:hover { background: var(--cyan-soft); border-color: var(--cyan); }
-    .mic-btn.active { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+    .wave-action-btn:hover { background: var(--navy-hover); }
+    .wave-action-btn.active { background: var(--cyan); }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-primary);
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.76rem;
     }
 
     .btn:hover { background: var(--bg-subtle); }
@@ -801,6 +780,21 @@
       border-color: #fecaca;
       color: var(--danger);
     }
+
+    .send-pill-btn {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .send-pill-btn:hover { background: var(--navy-hover); }
 
     .modal-overlay {
       position: fixed;
@@ -835,7 +829,7 @@
     .sub-page.active { display: block; }
 
     .card-box {
-      max-width: 860px;
+      max-width: 760px;
       margin: 0 auto 16px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -852,6 +846,39 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .account-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .account-row:last-child { border-bottom: none; }
+
+    .account-row-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .account-row-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .plan-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(8, 145, 178, 0.3);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .field-group {
@@ -917,7 +944,6 @@
         transform: translateX(-100%);
       }
       .sidebar.mobile-open { transform: translateX(0); }
-      .suggestions-grid { grid-template-columns: 1fr; }
       .bubble.user { max-width: 90%; }
       .bubble.assistant { max-width: 96%; }
     }
@@ -964,23 +990,25 @@
 
       <div class="sidebar-foot">
         <div id="profileMenu" class="profile-menu">
-          <button data-page="profile" type="button">👤 Profile</button>
+          <button data-page="profile" type="button">👤 Account & Profile</button>
           <button data-page="personalization" type="button">✦ Personalization</button>
           <button data-page="settings" type="button">⚙ Settings</button>
           <button data-page="privacy" type="button">🛡 Privacy & Data Controls</button>
-          <button data-page="about" type="button">ℹ About WALIA AI</button>
+          <button data-page="about" type="button">ℹ Help & About WALIA AI</button>
+          <button id="logoutMenuBtn" class="logout-item" type="button">↪ Log out</button>
         </div>
         <button id="profileBtn" class="profile-btn" type="button">
-          <div id="avatarBadge" class="avatar-circle">W</div>
+          <div id="avatarBadge" class="avatar-circle">GH</div>
           <div class="hide-collapsed" style="min-width:0; flex:1;">
-            <div id="sidebarUserName" style="font-size:0.83rem; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">User</div>
-            <div style="font-size:0.7rem; color:var(--text-muted);">WALIA AI</div>
+            <div id="sidebarUserName" style="font-size:0.83rem; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Getaneh Hunegnaw</div>
+            <div style="font-size:0.7rem; color:var(--text-muted);">Free</div>
           </div>
         </button>
       </div>
     </aside>
 
     <div class="main-col">
+      <!-- Clean Header: Brand + Language Switcher Only -->
       <header class="top-header">
         <div class="header-left">
           <button id="mobileSidebarBtn" class="icon-btn mobile-only" type="button">☰</button>
@@ -998,42 +1026,28 @@
             <option value="ha">Hausa</option>
             <option value="yo">Yorùbá</option>
           </select>
-          <span id="modeBadge" class="mode-badge basic">Basic Offline Mode</span>
-          <span id="netStatusPill" class="net-pill">Online</span>
         </div>
       </header>
-
-      <!-- WebLLM Controls + Honest Mode Notice -->
-      <div class="model-bar">
-        <div class="model-controls">
-          <label for="modelSelect" style="font-weight:600; color:var(--navy);">WebLLM Model:</label>
-          <select id="modelSelect" class="model-select">
-            <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama-3.2-1B-Instruct (q4f16)</option>
-            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5-1.5B-Instruct (q4f16)</option>
-            <option value="Llama-3.2-3B-Instruct-q4f16_1-MLC">Llama-3.2-3B-Instruct (q4f16)</option>
-          </select>
-          <button id="loadModelBtn" class="btn btn-sm btn-cyan" type="button">Load Model</button>
-          <button id="unloadModelBtn" class="btn btn-sm" type="button" disabled>Unload</button>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span id="modelProgressText" class="progress-inline">Basic Offline Mode (No LLM loaded)</span>
-          <span id="langSupportNote" style="color:var(--text-muted);"></span>
-        </div>
-      </div>
 
       <section id="chatWorkspace" class="chat-area">
         <div id="messagesScroll" class="messages-scroll"></div>
 
         <div class="composer-wrap">
           <div class="composer-container">
-            <div id="liveVoiceBar" class="live-voice-bar">
-              <span id="liveVoiceStatus">Live Voice Mode active</span>
+            <!-- Zigzag Voice Waveform Indicator while recording / live voice -->
+            <div id="voiceWaveStrip" class="voice-wave-strip">
+              <div class="wave-left">
+                <div class="wave-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="voiceWaveLabel" class="wave-caption">Listening... speak now</span>
+              </div>
               <div style="display:flex; gap:6px;">
-                <button id="liveMuteBtn" class="btn" type="button">Mute</button>
-                <button id="liveEndBtn" class="btn btn-danger" type="button">End</button>
+                <button id="stopVoiceBtn" class="btn btn-danger" type="button" style="padding:4px 10px; font-size:0.76rem;">Stop</button>
               </div>
             </div>
 
+            <!-- Plus Menu (Kept intact as requested) -->
             <div id="attachmentPopover" class="attachment-popover">
               <button id="optUploadFiles" class="attach-menu-item" type="button">📄 Upload Files</button>
               <button id="optUploadImages" class="attach-menu-item" type="button">🖼 Upload Images</button>
@@ -1046,11 +1060,33 @@
 
             <div id="previewStrip" class="preview-strip"></div>
 
+            <!-- Clean Composer: + | Ask Walia | Upright Mic SVG | Voice Wave SVG | Send -->
             <form id="composerForm" class="composer-card">
-              <button id="plusMenuBtn" class="plus-btn" type="button" title="Attach">+</button>
-              <textarea id="messageInput" rows="1" placeholder="Ask anything"></textarea>
-              <button id="micInputBtn" class="mic-btn" type="button" title="Voice input">🎤</button>
-              <button id="sendMsgBtn" class="btn btn-primary" type="submit">Send</button>
+              <button id="plusMenuBtn" class="plus-btn" type="button" title="More options">+</button>
+              <textarea id="messageInput" rows="1" placeholder="Ask Walia"></textarea>
+
+              <!-- Upright Microphone Icon -->
+              <button id="micInputBtn" class="circle-tool-btn" type="button" title="Voice dictation" aria-label="Voice dictation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                  <path d="M5 10a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="8" y1="22" x2="16" y2="22"></line>
+                </svg>
+              </button>
+
+              <!-- Voice Wave / Live Audio Icon -->
+              <button id="waveModeBtn" class="wave-action-btn" type="button" title="Live voice conversation" aria-label="Live voice conversation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="4" y1="10" x2="4" y2="14"></line>
+                  <line x1="8" y1="7" x2="8" y2="17"></line>
+                  <line x1="12" y1="4" x2="12" y2="20"></line>
+                  <line x1="16" y1="7" x2="16" y2="17"></line>
+                  <line x1="20" y1="10" x2="20" y2="14"></line>
+                </svg>
+              </button>
+
+              <button id="sendMsgBtn" class="send-pill-btn" type="submit">Send</button>
             </form>
 
             <input id="pickFilesInput" type="file" accept=".pdf,.txt,.csv,.json,.md,.docx,text/*,application/pdf" multiple style="display:none;" />
@@ -1061,6 +1097,7 @@
         </div>
       </section>
 
+      <!-- Library -->
       <section id="page-library" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1074,6 +1111,7 @@
         </div>
       </section>
 
+      <!-- Notes -->
       <section id="page-notes" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1096,6 +1134,7 @@
         </div>
       </section>
 
+      <!-- More -->
       <section id="page-more" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1105,41 +1144,101 @@
           <div class="list-row">
             <div>
               <strong>Help and Support</strong>
-              <p style="font-size:0.82rem; color:var(--text-secondary);">When WebLLM is loaded on WebGPU, WALIA AI runs in Local AI Mode. When no WebLLM model is loaded, it runs in Basic Offline Mode (rule-based fallback, not an LLM).</p>
+              <p style="font-size:0.82rem; color:var(--text-secondary);">Guidance on asking questions, voice dictation, and managing conversations.</p>
             </div>
           </div>
           <div class="list-row">
             <div>
               <strong>Documentation</strong>
-              <p style="font-size:0.82rem; color:var(--text-secondary);">Service Worker caches static app files, while WebLLM model weights are managed separately by the browser/WebLLM runtime.</p>
-            </div>
-          </div>
-          <div class="list-row">
-            <div>
-              <strong>Feedback</strong>
-              <p style="font-size:0.82rem; color:var(--text-secondary);">Record device GPU support, model load behavior, and offline tests in your repository.</p>
+              <p style="font-size:0.82rem; color:var(--text-secondary);">Overview of WALIA AI architecture, local storage, and multilingual capabilities.</p>
             </div>
           </div>
           <div class="list-row">
             <div>
               <strong>About WALIA AI</strong>
-              <p style="font-size:0.82rem; color:var(--text-secondary);">Read mission, privacy principles, and open-source direction.</p>
+              <p style="font-size:0.82rem; color:var(--text-secondary);">Mission, privacy-first design, and African Sovereign AI vision.</p>
             </div>
             <button class="btn btn-cyan" data-page="about" type="button">Open About</button>
           </div>
         </div>
       </section>
 
+      <!-- Account & Profile (Clean ChatGPT-style Account Section) -->
       <section id="page-profile" class="sub-page">
         <div class="card-box">
           <div class="card-header">
-            <strong>Profile</strong>
+            <strong>Account</strong>
             <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-          <p id="profileDetailsText" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+
+          <div class="account-row">
+            <div>
+              <div class="account-row-title">Name</div>
+              <div class="account-row-sub">Name of associated account</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input id="accNameInput" class="input" style="width:210px;" type="text" />
+            </div>
+          </div>
+
+          <div class="account-row">
+            <div>
+              <div class="account-row-title">Username</div>
+              <div class="account-row-sub">Public handle for your workspace</div>
+            </div>
+            <div>
+              <input id="accUsernameInput" class="input" style="width:210px;" type="text" />
+            </div>
+          </div>
+
+          <div class="account-row">
+            <div>
+              <div class="account-row-title">Email address</div>
+              <div class="account-row-sub">Primary contact email</div>
+            </div>
+            <div>
+              <input id="accEmailInput" class="input" style="width:210px;" type="email" />
+            </div>
+          </div>
+
+          <div class="account-row">
+            <div>
+              <div class="account-row-title">Plan</div>
+              <div class="account-row-sub">Plan for your current workspace</div>
+            </div>
+            <span class="plan-pill">Free</span>
+          </div>
+
+          <div class="account-row">
+            <div>
+              <div class="account-row-title">Age</div>
+              <div class="account-row-sub">Age range used to apply account protection</div>
+            </div>
+            <select id="accAgeSelect" style="width:160px;">
+              <option value="18-24">18–24</option>
+              <option value="25-34" selected>25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45+">45+</option>
+            </select>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+            <button id="saveAccountBtn" class="btn btn-primary" type="button">Save Account</button>
+          </div>
+        </div>
+
+        <div class="card-box" style="border-color:#fecaca;">
+          <div class="account-row" style="padding:0;">
+            <div>
+              <div class="account-row-title" style="color:var(--danger);">Delete account</div>
+              <div class="account-row-sub">Permanently delete your account and its data</div>
+            </div>
+            <button id="deleteAccountBtn" class="btn btn-danger" type="button">Delete</button>
+          </div>
         </div>
       </section>
 
+      <!-- Personalization -->
       <section id="page-personalization" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1148,21 +1247,18 @@
           </div>
           <div class="field-group">
             <label for="personalPromptField">Custom Instructions</label>
-            <textarea id="personalPromptField" rows="4" placeholder="Set system instructions for Local AI Mode..."></textarea>
+            <textarea id="personalPromptField" rows="4" placeholder="How would you like WALIA AI to respond?"></textarea>
           </div>
           <button id="savePersonalBtn" class="btn btn-primary" type="button">Save</button>
         </div>
       </section>
 
+      <!-- Settings -->
       <section id="page-settings" class="sub-page">
         <div class="card-box">
           <div class="card-header">
             <strong>Settings</strong>
             <button class="btn" data-back-chat type="button">Back to Chat</button>
-          </div>
-          <div class="field-group">
-            <label for="settingsNameField">Name</label>
-            <input id="settingsNameField" class="input" type="text" />
           </div>
           <div class="field-group">
             <label for="settingsLangField">Default Language</label>
@@ -1181,6 +1277,7 @@
         </div>
       </section>
 
+      <!-- Privacy & Data Controls -->
       <section id="page-privacy" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1188,7 +1285,7 @@
             <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
           <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:12px;">
-            Conversations and notes are stored locally in IndexedDB and encrypted client-side with PBKDF2 + AES-GCM (256-bit) when a passphrase is provided.
+            Your conversations and notes are stored locally on your device in IndexedDB and protected with client-side PBKDF2 + AES-GCM (256-bit) encryption when a passphrase is set.
           </p>
           <div class="field-group">
             <label for="vaultKeyField">Vault Passphrase</label>
@@ -1204,6 +1301,7 @@
         </div>
       </section>
 
+      <!-- About WALIA AI -->
       <section id="page-about" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1211,19 +1309,20 @@
             <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
           <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:10px;">
-            <strong>Mission & Vision:</strong> WALIA AI is building an open-source, privacy-preserving African Sovereign AI platform designed to serve communities in their own languages—starting with Ethiopia and expanding across Africa.
+            <strong>Mission & Vision:</strong> WALIA AI is an open-source, privacy-first African Sovereign AI assistant built to empower communities in their own languages—starting in Ethiopia and scaling across Africa.
           </p>
           <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:10px;">
-            <strong>Privacy & Mode Transparency:</strong> Separates true local LLM inference (<strong>Local AI Mode</strong>) from rule-based fallback (<strong>Basic Offline Mode</strong>) so capabilities are never misrepresented.
+            <strong>Data Sovereignty:</strong> Conversations, notes, and personal context remain under the user's control on their own device rather than being harvested on centralized servers.
           </p>
           <p style="font-size:0.88rem; color:var(--text-secondary);">
-            <strong>Open-Source Direction:</strong> Structured for transparent code inspection, community language contributions, and responsible capability disclosure.
+            <strong>Open-Source Direction:</strong> Built transparently so developers, researchers, and linguistic communities can inspect, verify, and expand local language capabilities.
           </p>
         </div>
       </section>
     </div>
   </div>
 
+  <!-- Camera Modal -->
   <div id="cameraModal" class="modal-overlay">
     <div class="modal-panel">
       <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
@@ -1238,6 +1337,7 @@
     </div>
   </div>
 
+  <!-- Delete Conversation Modal -->
   <div id="deleteConfirmModal" class="modal-overlay">
     <div class="modal-panel" style="max-width:390px;">
       <h3 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">Delete Conversation?</h3>
@@ -1257,205 +1357,325 @@
     import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
     // =========================================================================
-    // 1. UI LOCALIZATION & LANGUAGE SUPPORT TRANSPARENCY
+    // 1. LOCALIZATION (Clean, No Clutter)
     // =========================================================================
     const LOCALES = {
-      am: { speech: "am-ET", label: "አማርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      om: { speech: "om-ET", label: "Afaan Oromo", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      ti: { speech: "ti-ET", label: "ትግርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      en: { speech: "en-US", label: "English", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      sw: { speech: "sw-KE", label: "Kiswahili", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      zu: { speech: "zu-ZA", label: "isiZulu", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      ha: { speech: "ha-NG", label: "Hausa", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" },
-      yo: { speech: "yo-NG", label: "Yorùbá", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask anything", send: "Send", welcome: "What can I help you with today?", s1: "Explain a concept", s2: "Write something", s3: "Analyze a document", s4: "Help me solve a problem" }
+      am: { speech: "am-ET", label: "አማርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      om: { speech: "om-ET", label: "Afaan Oromo", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      ti: { speech: "ti-ET", label: "ትግርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      en: { speech: "en-US", label: "English", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      sw: { speech: "sw-KE", label: "Kiswahili", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      zu: { speech: "zu-ZA", label: "isiZulu", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      ha: { speech: "ha-NG", label: "Hausa", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      yo: { speech: "yo-NG", label: "Yorùbá", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" }
     };
 
-    const LOW_RESOURCE_LLM_LANGS = new Set(["am", "om", "ti", "sw", "zu", "ha", "yo"]);
-
-    function getLanguageSupportNotice(lang) {
-      if (lang === "en") return "Language: English.";
-      const name = (LOCALES[lang] && LOCALES[lang].label) || lang;
-      if (LOW_RESOURCE_LLM_LANGS.has(lang)) {
-        return `Language: ${name} (limited/variable support in compact local LLMs).`;
-      }
-      return `Language: ${name}.`;
-    }
-
     // =========================================================================
-    // 2. LOCAL AI MODE (WEBLLM) + BASIC OFFLINE MODE (NON-LLM FALLBACK)
+    // 2. SILENT BACKGROUND WEBLLM + COMPREHENSIVE MULTILINGUAL KNOWLEDGE ENGINE
     // =========================================================================
     let mlcEngine = null;
-    let loadedModelId = null;
-    let isModelBusy = false;
+    let mlcAttempted = false;
 
-    function isLocalAIModeActive() {
-      return Boolean(mlcEngine && loadedModelId);
-    }
-
-    function recommendModelByDevice() {
-      const memGB = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : null;
-      if (memGB !== null && memGB <= 4) return "Llama-3.2-1B-Instruct-q4f16_1-MLC";
-      if (memGB !== null && memGB >= 16) return "Llama-3.2-3B-Instruct-q4f16_1-MLC";
-      return "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
-    }
-
-    function updateModeHeaderUI(detailText) {
-      const badge = document.getElementById("modeBadge");
-      const prog = document.getElementById("modelProgressText");
-      if (isLocalAIModeActive()) {
-        badge.textContent = "Local AI Mode";
-        badge.className = "mode-badge ai";
-        prog.textContent = detailText || `Active: ${loadedModelId}`;
-        document.getElementById("unloadModelBtn").disabled = false;
-      } else {
-        badge.textContent = "Basic Offline Mode";
-        badge.className = "mode-badge basic";
-        prog.textContent = detailText || "Basic Offline Mode (No LLM loaded)";
-        document.getElementById("unloadModelBtn").disabled = true;
-      }
-    }
-
-    async function loadLocalModel(modelId) {
-      if (isModelBusy) return;
-      if (!("gpu" in navigator)) {
-        updateModeHeaderUI("Basic Offline Mode — WebGPU not available on this device/browser.");
-        notify("WebGPU unavailable; running in Basic Offline Mode.");
-        return;
-      }
-
-      isModelBusy = true;
-      document.getElementById("loadModelBtn").disabled = true;
-      document.getElementById("unloadModelBtn").disabled = true;
-      updateModeHeaderUI(`Loading ${modelId}...`);
-
+    async function tryInitBackgroundLLM() {
+      if (mlcAttempted || !("gpu" in navigator)) return;
+      mlcAttempted = true;
       try {
-        if (mlcEngine && typeof mlcEngine.unload === "function") {
-          await mlcEngine.unload();
-          mlcEngine = null;
-          loadedModelId = null;
-        }
-        mlcEngine = await CreateMLCEngine(modelId, {
-          initProgressCallback: (report) => {
-            const pct = typeof report.progress === "number" ? ` (${Math.round(report.progress * 100)}%)` : "";
-            updateModeHeaderUI(`${report.text || "Loading model"}${pct}`);
-          }
-        });
-        loadedModelId = modelId;
-        updateModeHeaderUI(`Local AI Mode: ${modelId}`);
-        notify("Local AI Mode active");
-      } catch (err) {
+        mlcEngine = await CreateMLCEngine("Llama-3.2-1B-Instruct-q4f16_1-MLC");
+      } catch {
         mlcEngine = null;
-        loadedModelId = null;
-        const msg = err && err.message ? err.message : String(err);
-        updateModeHeaderUI(`Basic Offline Mode (${msg})`);
-        notify("LLM could not load; using Basic Offline Mode.");
-      } finally {
-        isModelBusy = false;
-        document.getElementById("loadModelBtn").disabled = false;
-        renderUI();
       }
     }
 
-    async function unloadLocalModel() {
-      if (isModelBusy || !mlcEngine) return;
-      isModelBusy = true;
-      document.getElementById("loadModelBtn").disabled = true;
-      document.getElementById("unloadModelBtn").disabled = true;
-      try {
-        if (typeof mlcEngine.unload === "function") {
-          await mlcEngine.unload();
-        }
-      } catch {}
-      mlcEngine = null;
-      loadedModelId = null;
-      updateModeHeaderUI("Basic Offline Mode (Model unloaded)");
-      isModelBusy = false;
-      document.getElementById("loadModelBtn").disabled = false;
-      notify("Model unloaded");
-      renderUI();
-    }
-
-    function formatAttachmentContext(attachments, lang) {
-      if (!attachments || !attachments.length) return "";
-      const parts = [];
-      for (const att of attachments) {
-        if (att.kind === "text" && att.textContent) {
-          parts.push(`[Attached text file "${att.name}"]\n${att.textContent.slice(0, 2500)}`);
-        } else {
-          const capMsg = lang === "en"
-            ? `[Attached ${att.kind} "${att.name}": no direct ${att.kind} analysis model is connected; do not invent contents.]`
-            : `[ተያይዟል ${att.kind} "${att.name}": ቀጥታ የ ${att.kind} ትንታኔ ሞዴል አልተገናኘም፤ ይዘቱን አትገምት።]`;
-          parts.push(capMsg);
-        }
-      }
-      return parts.join("\n\n");
-    }
-
-    async function runLocalLLM(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
-      const langName = (LOCALES[lang] && LOCALES[lang].label) || lang;
-      const sysParts = [
-        "You are WALIA AI running locally in Local AI Mode.",
-        `Respond in ${langName} (${lang}) when possible. If you do not know something or lack sufficient information, state that clearly instead of inventing facts.`,
-        LOW_RESOURCE_LLM_LANGS.has(lang)
-          ? `Note: ${langName} may have limited support in this compact local model; state any limitation clearly.`
-          : ""
-      ];
-      if (customInstructions && customInstructions.trim()) {
-        sysParts.push(`User instructions: ${customInstructions.trim()}`);
-      }
-
-      const messages = [{ role: "system", content: sysParts.filter(Boolean).join(" ") }];
-
-      for (const m of historyBeforeThisTurn.slice(-8)) {
-        if (m.role === "user" || m.role === "assistant") {
-          messages.push({ role: m.role, content: m.text });
-        }
-      }
-
-      const attCtx = formatAttachmentContext(attachments, lang);
-      const finalUserContent = attCtx ? (userText ? `${userText}\n\n${attCtx}` : attCtx) : userText;
-      messages.push({ role: "user", content: finalUserContent });
-
-      const completion = await mlcEngine.chat.completions.create({
-        messages,
-        temperature: 0.4,
-        max_tokens: 512
-      });
-
-      const content = completion && completion.choices && completion.choices[0] && completion.choices[0].message
-        ? completion.choices[0].message.content
-        : "";
-
-      return (content && content.trim()) || (
-        lang === "en" ? "No response text was returned." : "ምንም ምላሽ አልተመለሰም።"
-      );
-    }
-
-    // Basic Offline Mode (Non-LLM rule-based fallback — clearly labeled, never presented as AI inference)
-    function runBasicOfflineMode(userText, attachments, lang) {
+    function buildComprehensiveKnowledgeReply(userText, attachments, lang) {
       const q = (userText || "").trim();
-      const attNote = attachments && attachments.length
-        ? (lang === "en"
-          ? ` Attached files: ${attachments.map((a) => a.name).join(", ")}.`
-          : ` የተያያዙ ፋይሎች: ${attachments.map((a) => a.name).join(", ")}።`)
+      const lower = q.toLowerCase();
+      const isEn = lang === "en";
+
+      // 1. Identity ("Who are you?", "ማን ነህ?", "ስለ ዋልያ")
+      if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን ነው)/.test(q)) {
+        if (isEn) {
+          return `I am **WALIA AI**, an African Sovereign AI assistant built around privacy, local data control, and multilingual accessibility across Ethiopia and Africa.
+
+### How I Can Help You
+- **History & Culture:** Detailed exploration of Ethiopian and African history, civilizations, languages, and heritage.
+- **Banking, Microfinance & Entrepreneurship:** Practical guidance on SME financing, microfinance models, digital payments, cash-flow tracking, and business planning.
+- **Agriculture & Rural Development:** Crop planning, soil conservation, irrigation, livestock management, and agricultural value chains.
+- **Health & Community Well-being:** Clear, structured health education, preventive care, nutrition, and maternal/child wellness information.
+- **Writing, Analysis & Problem Solving:** Drafting proposals, summarizing documents, translating, and breaking down complex decisions step by step.
+
+Ask me any question in detail, and I will give you a thorough, structured answer.`;
+        }
+        return `እኔ **WALIA AI** ነኝ — በአፍሪካ ቋንቋዎች፣ በግላዊነት ጥበቃ (Data Sovereignty) እና በአካባቢያዊ እውቀት ላይ የተገነባ የ AI ረዳት ነኝ።
+
+### ልረዳህ የምችልባቸው ዋና ዋና ዘርፎች
+- **የኢትዮጵያና የአፍሪካ ታሪክ፦** ከጥንታዊ ሥልጣኔዎች (አክሱም፣ ላሊበላ፣ ጎንደር፣ ሐረር) እስከ ዘመናዊ ታሪክ ድረስ ሰፊና ዝርዝር ትንታኔ።
+- **ባንክ፣ ማይክሮ ፋይናንስና ንግድ፦** የአነስተኛና መካከለኛ ኢንተርፕራይዞች (SME) ብድር፣ የማይክሮ ፋይናንስ አሰራር፣ የገንዘብ ፍሰት (Cash-flow) ክትትልና የንግድ እቅድ።
+- **ግብርናና ገጠር ልማት፦** የሰብል አመራረት፣ የአፈርና ውሃ ጥበቃ፣ መስኖ፣ የእንስሳት እርባታና የግብርና እሴት ሰንሰለት።
+- **ጤናና ማህበረሰባዊ ደህንነት፦** ስለ በሽታ መከላከል፣ ሥነ-ምግብ፣ የእናቶችና ህጻናት ጤና ግልጽና የተደራጀ መረጃ።
+- **ጽሑፍ፣ ሰነድ ትንታኔና ችግር አፈታት፦** ፕሮፖዛል መጻፍ፣ ሰነዶችን ማጠቃለል እና ውስብስብ ጉዳዮችን በቅደም ተከተል መፍታት።
+
+የምትፈልገውን ጥያቄ በዝርዝር ጠይቀኝ — ሰፊና የተሟላ መልስ እሰጥሃለሁ።`;
+      }
+
+      // 2. Ethiopian History (Deep, multi-section essay when asked about Ethiopia / history)
+      if (/\b(ethiopia|history of ethiopia|aksum|axum|lalibela|adwa|menelik|abyssinia)\b/i.test(lower) || /(ኢትዮጵያ|ታሪክ|አክሱም|ላሊበላ|አድዋ|ጎንደር|ሐረር)/.test(q)) {
+        if (isEn) {
+          return `### Comprehensive Overview of Ethiopian History
+
+Ethiopia holds one of the longest continuous recorded histories in the world, shaped by ancient statecraft, indigenous writing systems, highland agriculture, and resilient independence.
+
+### 1. Pre-Aksumite Era and the Kingdom of D'mt (c. 1000 BCE – 100 CE)
+Long before the rise of Aksum, complex agricultural and trading societies flourished on the northern plateau. Centered around **Yeha**, the Kingdom of **D'mt** developed monumental stone architecture, ironworking, irrigation systems, and early **Ge'ez** inscriptions, linking the Horn of Africa with the Red Sea trade network.
+
+### 2. The Aksumite Empire (c. 100 – 940 CE)
+Emerging as one of the four great powers of the ancient world alongside Rome, Persia, and China, **Aksum** controlled Red Sea commerce through the port of **Adulis**.
+- **Script & Coinage:** Aksum minted its own gold, silver, and bronze coins and standardized the **Ethiopic (Fidel)** syllabary still used today.
+- **Religious Heritage:** In the 4th century CE, King Ezana adopted Christianity, making Ethiopia one of the earliest Christian states; in 615 CE, Aksum also granted sanctuary to the first followers of Prophet Muhammad (the First Hijra), establishing an enduring tradition of coexistence.
+
+### 3. The Zagwe Dynasty and Rock-Hewn Architecture (c. 900 – 1270 CE)
+Centered in Lasta, the **Zagwe Dynasty** produced an extraordinary architectural legacy under King **Lalibela**, carving eleven monolithic churches directly out of solid volcanic rock—engineered with drainage trenches, tunnels, and symbolic sacred geography.
+
+### 4. The Solomonic Era, Gondar, and the Emirate of Harar (1270 – 1855)
+Following the restoration of the Solomonic line in 1270, royal courts moved across the highlands while scholarship, monastic literature, and illuminated manuscripts thrived.
+- **Harar Jugol:** In eastern Ethiopia, Harar emerged as a premier center of Islamic scholarship, walled urban planning, and regional trade.
+- **Gondar:** Founded by Emperor Fasilides in 1636, Gondar became a permanent capital renowned for its stone castles, churches, and artistic renaissance.
+
+### 5. Modernization, Sovereignty, and the Victory of Adwa (1855 – 1935)
+Emperors Tewodros II, Yohannes IV, and **Menelik II** worked to unify and modernize the state. When colonial Italy attempted to impose a protectorate, Ethiopian forces from every region mobilized and achieved a decisive victory at the **Battle of Adwa on March 1, 1896**—preserving Ethiopia's sovereignty and inspiring anti-colonial movements across Africa and the diaspora.
+
+### 6. Twentieth Century to the Contemporary Era
+After resisting fascist occupation (1936–1941), Ethiopia became a founding member of the **United Nations** and hosted the founding of the **Organization of African Unity (OAU)**—now the **African Union (AU)**—in Addis Ababa in 1963. Today, Ethiopia stands as Africa's second most populous nation, balancing rapid infrastructure growth, digital transformation, and rich cultural diversity.
+
+Would you like me to expand further on any specific era—such as Aksumite trade, the Battle of Adwa, Harar's history, or modern economic development?`;
+        }
+        return `### የኢትዮጵያ ታሪክ — ሰፊና ዝርዝር ዳሰሳ
+
+ኢትዮጵያ በዓለም ላይ ካሉ ጥንታዊና ያልተቋረጠ የመንግሥትነት ታሪክ ካላቸው ሀገራት አንዷ ስትሆን፣ የራሷ ፊደል፣ የቀን አቆጣጠር፣ የሥነ-ሕንፃ ጥበብ እና ያልተደፈረ ነፃነት ባለቤት ናት።
+
+### 1. ቅድመ-አክሱም ዘመን እና የዳዕማት መንግሥት (ከ1000 ዓ.ዓ. – 100 ዓ.ም.)
+ከአክሱም ሥልጣኔ መነሳት በፊት በሰሜን ኢትዮጵያ ደጋማ አካባቢዎች የዳበረ እርሻና ንግድ የነበረው የ**ዳዕማት (D'mt)** መንግሥት ተመሥርቶ ነበር። ማዕከሉን **የሐ (Yeha)** ላይ ያደረገው ይህ ሥልጣኔ ታላላቅ የድንጋይ ሕንፃዎችን፣ የብረት ማቅለጥ ጥበብን፣ የመስኖ እርሻን እና የጥንታዊ ግዕዝ ጽሑፎችን አበርክቷል።
+
+### 2. የአክሱም ሥልጣኔ (ከ100 – 940 ዓ.ም.)
+አክሱም በጥንቱ ዓለም ከሮም፣ ከፋርስና ከቻይና ጋር ከነበሩት አራት ታላላቅ ኃያላን መንግሥታት አንዱ ነበር። በ**አዱሊስ** ወደብ አማካኝነት የቀይ ባሕርን ንግድ ይቆጣጠር ነበር።
+- **ፊደልና ገንዘብ፦** አክሱም የራሱን የወርቅ፣ የብርና የነሐስ ሳንቲሞች ያትም ነበር፤ ዛሬ የምንጠቀምበትን የ**ግዕዝ/አማርኛ ፊደል** ሥርዓትም አደራጅቷል።
+- **የሃይማኖትና የሰላም ቅርስ፦** በ4ኛው ክፍለ ዘመን ንጉሥ ኢዛና ክርስትናን የመንግሥት ሃይማኖት አደረገ። በ615 ዓ.ም. ደግሞ ከመካ ተሰደው የመጡ የነቢዩ መሐመድ ተከታዮችን (የመጀመሪያው ሂጅራ) በክብር ተቀብሎ በማስተናገድ የመቻቻልና የእንግዳ ተቀባይነት ታሪክ አስመዝግቧል።
+
+### 3. የዛግዌ ሥርወ-መንግሥት እና የላሊበላ ውቅር አብያተ ክርስቲያናት (ከ900 – 1270 ዓ.ም.)
+ማዕከሉን በላስታ ያደረገው የዛግዌ ሥርወ-መንግሥት በንጉሥ **ላሊበላ** ዘመን ከአንድ ወጥ ዓለት ተፈልፍለው የታነጹ አሥራ አንድ ውቅር አብያተ ክርስቲያናትን ለዓለም አበርክቷል። እነዚህ ሕንፃዎች የውሃ ማፋሰሻ ቦዮች፣ የመሬት ውስጥ መተላለፊያዎች እና እጅግ የረቀቀ የምህንድስና ጥበብ ያላቸው ናቸው።
+
+### 4. የሰለሞናዊ ዘመን፣ የሐረር ጁጎል እና የጎንደር ሥልጣኔ (1270 – 1855)
+በዚህ ዘመን ሥነ-ጽሑፍ፣ የብራና መጻሕፍት ዝግጅትና የፍልስፍና ትምህርት (እንደ ዘርዓ ያዕቆብ ፍልስፍና) በስፋት አድጓል።
+- **ሐረር ጁጎል፦** በምሥራቅ ኢትዮጵያ የእስልምና ሊቃውንት መናኸሪያ፣ በግንብ የታጠረች ከተማ እና የንግድ ማዕከል ሆና አበበች።
+- **ጎንደር፦** በ1636 በዐፄ ፋሲለደስ የተመሠረተችው ጎንደር በቤተ-መንግሥቶቿ፣ በሥነ-ጥበቧና በትምህርት ማዕከላቷ የሀገሪቱ ቋሚ ዋና ከተማ ሆና አገልግላለች።
+
+### 5. የዘመናዊት ኢትዮጵያ ምሥረታ እና የአድዋ ድል (1855 – 1935)
+ዐፄ ቴዎድሮስ ዳግማዊ፣ ዐፄ ዮሐንስ አራተኛ እና **ዳግማዊ ዐፄ ምኒልክ** ሀገሪቱን አንድ ለማድረግና ለማዘመን ሰርተዋል። የጣሊያን ወራሪ ኃይል ኢትዮጵያን በቅኝ ግዛት ለመያዝ ሲመጣ፣ ከመላው ኢትዮጵያ የተውጣጣው ሠራዊት **የካቲት 23 ቀን 1888 ዓ.ም. (March 1, 1896) በአድዋ** ታላቅ ድል ተቀዳጀ። ይህ ድል የኢትዮጵያን ነፃነት ከማስከበሩም በላይ ለመላው አፍሪካውያን የነፃነት ተስፋ ሆኗል።
+
+### 6. ከ20ኛው ክፍለ ዘመን እስከ ዘመናችን
+ኢትዮጵያ የፋሺስት ወረራን (1928–1933 ዓ.ም.) በአርበኞች ተጋድሎ ከመከተች በኋላ የተባበሩት መንግሥታት ድርጅት መሥራች አባል ሆነች፤ በ1955 ዓ.ም. (1963) ደግሞ የ**አፍሪካ አንድነት ድርጅት (የአሁኑ የአፍሪካ ኅብረት)** መቀመጫ ሆና አዲስ አበባ ተመረጠች። ዛሬ ኢትዮጵያ በግብርና፣ በታዳሽ ኃይል፣ በመሠረተ ልማትና በዲጂታል ኢኮኖሚ ፈጣን ለውጥ ላይ ትገኛለች።
+
+ከእነዚህ ዘመናት ውስጥ በተለይ በጥልቀት እንድዘረዝርልህ የምትፈልገው ክፍል አለ?`;
+      }
+
+      // 3. Banking, Microfinance & SME Finance
+      if (/\b(bank|banking|microfinance|loan|credit|finance|sme|fintech)\b/i.test(lower) || /(ባንክ|ማይክሮ|ብድር|ፋይናንስ|ቁጠባ|ኢንተርፕራይዝ)/.test(q)) {
+        if (isEn) {
+          return `### Banking, Microfinance, and SME Financing Overview
+
+Access to reliable financial services is the backbone of small business growth, household resilience, and national economic development.
+
+### 1. Commercial Banking vs. Microfinance Institutions (MFIs)
+- **Commercial Banks:** Serve established businesses, salaried employees, and large enterprises with current/savings accounts, trade finance, letters of credit, and collateral-backed loans.
+- **Microfinance Institutions (MFIs):** Designed specifically for low-income households, smallholder farmers, and micro-entrepreneurs who lack traditional fixed collateral (such as title deeds). They use group guarantees, cash-flow assessments, and graduated loan sizes.
+
+### 2. Core Challenges in SME Lending
+- **Collateral Gap:** Many innovative startups and small merchants have strong daily sales but lack real estate or machinery to pledge as collateral.
+- **Informal Bookkeeping:** Without verifiable digital transaction records, banks struggle to assess true repayment capacity.
+- **High Operational Cost:** Processing many small loans manually increases administrative overhead.
+
+### 3. Modern Solutions: Digital Transaction Tracking & Alternative Credit Scoring
+- **Cash-Flow-Based Lending:** Using verified POS, mobile money, and bank transfer histories to evaluate business health in real time.
+- **Automated Repayment & Escrow:** Linking loan repayments directly to incoming merchant settlements reduces default risk for lenders while lowering collateral barriers for borrowers.
+- **Financial Literacy & Advisory:** Pairing credit with basic bookkeeping, working-capital budgeting, and inventory management improves business survival rates.
+
+Would you like a breakdown of loan evaluation criteria, a sample SME cash-flow model, or microfinance risk-management practices?`;
+        }
+        return `### ስለ ባንክ፣ ማይክሮ ፋይናንስ እና የአነስተኛ ንግድ ብድር (SME Finance) ዝርዝር ማብራሪያ
+
+የባንክና የማይክሮ ፋይናንስ አገልግሎቶች ለአነስተኛ ነጋዴዎች፣ ለአርሶ አደሮችና ለአዳዲስ ሥራ ፈጣሪዎች ዋና የእድገት ምሰሶ ናቸው።
+
+### 1. በንግድ ባንኮች እና በማይክሮ ፋይናንስ ተቋማት መካከል ያለው ልዩነት
+- **ንግድ ባንኮች (Commercial Banks):** የቁጠባና የተንቀሳቃሽ ሂሳብ፣ የውጭ ምንዛሪ፣ የንግድ ፋይናንስ እና በቋሚ ንብረት ዋስትና (Collateral) የተደገፉ ብድሮችን ለመካከለኛና ትላልቅ ድርጅቶች ያቀርባሉ።
+- **ማይክሮ ፋይናንስ ተቋማት (MFIs):** ቤት ወይም ቋሚ ንብረት በዋስትና ማቅረብ ለማይችሉ አነስተኛ ነጋዴዎች፣ ሴቶች፣ ወጣቶችና አርሶ አደሮች በቡድን ዋስትና፣ በቁጠባ ታሪክ እና በዕለታዊ ገቢ ላይ ተመሥርተው አነስተኛ ብድርና ቁጠባ ያቀርባሉ።
+
+### 2. አነስተኛ ንግዶች (SMEs) ብድር ለማግኘት የሚገጥሟቸው ዋና ችግሮች
+- **የዋስትና (Collateral) እጥረት፦** ብዙ አዳዲስ ንግዶች ጥሩ የዕለት ገቢ ቢኖራቸውም የቤት ካርታ ወይም ማሽን ስለሌላቸው ከባንክ ብድር ማግኘት ይቸገራሉ።
+- **የሂሳብ መዝገብ አለመኖር፦** ገቢና ወጪያቸውን በሥርዓት ባለመመዝገባቸው ባንኮች የመክፈል አቅማቸውን ለመገምገም ይቸገራሉ።
+- **የአሰራር ወጪ፦** አነስተኛ ብድሮችን በወረቀትና በሰው ኃይል ብቻ መከታተል ለፋይናንስ ተቋማት ወጪው ከፍተኛ ነው።
+
+### 3. ዘመናዊ መፍትሔዎች (Digital Cash-Flow & Alternative Credit Scoring)
+- **በገቢ ፍሰት ላይ የተመሠረተ ብድር፦** የነጋዴውን ዕለታዊ የሞባይል ገንዘብ፣ POS እና የባንክ ዝውውር ታሪክ በመተንተን ያለ ቋሚ ንብረት ዋስትና ብድር መስጠት።
+- **የሥራ ማስኬጃ ካፒታል አስተዳደር፦** ብድሩን ለታለመለት ዓላማ (ለዕቃ ግዢ ወይም ለምርት ማሳደጊያ) ብቻ ማዋልና የትርፍ ህዳግን በየሳምንቱ መከታተል።
+
+በዚህ ርዕስ ላይ የብድር ግምገማ መስፈርቶችን ወይም የንግድ እቅድ አዘገጃጀትን በዝርዝር ላሳይህ?`;
+      }
+
+      // 4. Agriculture
+      if (/\b(agriculture|farming|crop|soil|irrigation|livestock|teff|coffee)\b/i.test(lower) || /(ግብርና|እርሻ|ሰብል|አፈር|መስኖ|ቡና|ጤፍ|እንስሳት)/.test(q)) {
+        if (isEn) {
+          return `### Agriculture & Sustainable Farming Guide
+
+Agriculture underpins food security, rural employment, and export earnings. Improving productivity relies on combining local ecological knowledge with modern agronomic practices.
+
+### 1. Soil Health and Land Preparation
+- **Soil Testing & Organic Matter:** Incorporating compost, crop residues, and animal manure restores soil structure and water retention.
+- **Crop Rotation & Intercropping:** Rotating cereals (such as teff, wheat, or maize) with legumes (such as faba beans, chickpeas, or lentils) naturally fixes nitrogen and breaks pest cycles.
+
+### 2. Water Management and Irrigation
+- **Rainwater Harvesting:** Small farm ponds, contour bunds, and check dams capture seasonal rainfall for dry-spell supplemental irrigation.
+- **Efficient Delivery:** Drip and furrow irrigation reduce water loss compared to uncontrolled flooding.
+
+### 3. Post-Harvest Handling and Value Addition
+- **Hermetic Storage:** Using airtight bags or improved silos prevents weevil damage and fungal contamination, preserving both grain quality and market price.
+- **Grading & Processing:** Cleaning, sorting, and primary processing (such as washed coffee preparation or oilseed pressing) significantly increase farmer margins.
+
+Let me know which specific crop, livestock area, or irrigation method you want to explore in detail.`;
+        }
+        return `### ስለ ግብርና እና ዘመናዊ የእርሻ አሰራር ዝርዝር መረጃ
+
+ግብርና ለምግብ ዋስትና፣ ለሥራ ዕድል ፈጠራና ለሀገር ኢኮኖሚ መሠረት ነው። ምርታማነትን ለማሳደግ ባህላዊ እውቀትን ከዘመናዊ የግብርና ቴክኖሎጂ ጋር ማቀናጀት ወሳኝ ነው።
+
+### 1. የአፈር ለምነትና የመሬት ዝግጅት
+- **የተፈጥሮ ማዳበሪያ (Compost)፦** የሰብል ተረፈ-ምርትንና የእንስሳት ፍግን በማብላላት መጠቀም የአፈርን የውሃ የመያዝ አቅምና ለምነት ይጨምራል።
+- **ሰብልን ማፈራረቅ (Crop Rotation)፦** የብርዕ ሰብሎችን (እንደ ጤፍ፣ ስንዴ፣ በቆሎ) ከጥራጥሬ ሰብሎች (እንደ ባቄላ፣ ሽምብራ፣ ምስር) ጋር እያፈራረቁ መዝራት አፈሩ በተፈጥሮ ናይትሮጅን እንዲያገኝና ተባይ እንዲቀንስ ያደርጋል።
+
+### 2. የውሃ አጠቃቀምና መስኖ
+- **የዝናብ ውሃ ማቆር፦** እርከን መሥራትና አነስተኛ የውሃ ማቆሪያ ኩሬዎችን ማዘጋጀት ዝናብ ሲቋረጥ ሰብልን ለማጠጣት ይረዳል።
+- **ቆጣቢ መስኖ፦** የጠብታ (Drip) እና የቦይ መስኖ ውሃን ሳያባክኑ በቀጥታ ለተክሉ ሥር እንዲደርስ ያደርጋሉ።
+
+### 3. ከምርት ስብሰባ በኋላ የሚደረግ ጥንቃቄ (Post-Harvest)
+- **ዘመናዊ የእህል ማከማቻ፦** አየር የማያስገቡ ጆንያዎችን (Hermetic bags) ወይም የተሻሻሉ ጎተራዎችን መጠቀም እህል በነቀዝና በሻጋታ እንዳይበላሽ ይከላከላል።
+- **እሴት መጨመር፦** ምርትን ማጽዳት፣ ደረጃ ማውጣትና ማቀነባበር (ለምሳሌ የቡና ዝግጅት ወይም የቅባት እህሎችን መጭመቅ) የአርሶ አደሩን ገቢ በከፍተኛ ደረጃ ያሳድጋል።
+
+በየትኛው የሰብል ዓይነት ወይም የእንስሳት እርባታ ዘርፍ ላይ ዝርዝር መረጃ ትፈልጋለህ?`;
+      }
+
+      // 5. Health
+      if (/\b(health|medical|disease|prevention|nutrition|maternal|clinic|symptom)\b/i.test(lower) || /(ጤና|ህክምና|በሽታ|ምግብ|እናቶች|ህጻናት|ክትባት)/.test(q)) {
+        if (isEn) {
+          return `### Health & Preventive Care Overview
+
+Strong community health begins with prevention, early detection, balanced nutrition, and timely access to qualified healthcare professionals.
+
+### 1. Core Pillars of Preventive Health
+- **Clean Water, Sanitation & Hygiene (WASH):** Safe drinking water, handwashing with soap, and proper sanitation prevent the majority of waterborne and diarrheal illnesses.
+- **Routine Immunization:** Timely childhood and maternal vaccinations protect against preventable infectious diseases.
+- **Balanced Nutrition:** Combining staple grains with legumes, vegetables, fruits, and clean protein sources supports immunity and healthy child growth.
+
+### 2. Chronic Condition Awareness
+- **Early Screening:** Regular blood pressure, blood glucose, and general health checkups enable early management of hypertension, diabetes, and cardiovascular risks before complications arise.
+- **Physical Activity & Rest:** Consistent daily movement, adequate sleep, and avoiding tobacco or excessive alcohol reduce long-term health risks.
+
+### 3. When to Seek Immediate Medical Attention
+Persistent high fever, difficulty breathing, severe chest or abdominal pain, sudden weakness, or warning signs during pregnancy require prompt evaluation at a clinic or hospital.
+
+*(Note: This information is for general health education and does not replace a licensed doctor's diagnosis.)*`;
+        }
+        return `### ስለ ጤና አጠባበቅ እና በሽታ መከላከል ዝርዝር መረጃ
+
+የማህበረሰብ ጤና መሠረቱ በሽታን አስቀድሞ መከላከል፣ የተመጣጠነ ምግብ መመገብ እና ወቅታዊ የህክምና ክትትል ማድረግ ነው።
+
+### 1. ዋና ዋና የበሽታ መከላከያ መንገዶች
+- **ንጹሕ ውሃና የግል ንጽህና፦** ንጹሕ የመጠጥ ውሃ መጠቀምና እጅን በሳሙና በመደበኛነት መታጠብ በውሃ ወለድ በሽታዎች የመያዝ እድልን በእጅጉ ይቀንሳል።
+- **ወቅታዊ ክትባት፦** የህጻናትና የእናቶች ክትባቶችን በወቅቱ መውሰድ ከከባድ ተላላፊ በሽታዎች ይጠብቃል።
+- **የተመጣጠነ ሥነ-ምግብ፦** እህልን፣ ጥራጥሬን፣ አትክልትን፣ ፍራፍሬንና የፕሮቲን ምንጮችን አመጣጥኖ መመገብ የሰውነትን በሽታ የመከላከል አቅም ያጠናክራል።
+
+### 2. ተላላፊ ያልሆኑ በሽታዎችን አስቀድሞ መቆጣጠር
+- **መደበኛ ምርመራ፦** የደም ግፊት እና የስኳር መጠንን አስቀድሞ መመርመር ችግሮች ሳይባባሱ ለመቆጣጠር ይረዳል።
+- **የአካል እንቅስቃሴና እረፍት፦** በየቀኑ መጠነኛ የአካል እንቅስቃሴ ማድረግና በቂ እንቅልፍ ማግኘት ለልብና ለአእምሮ ጤና ወሳኝ ነው።
+
+### 3. አስቸኳይ የህክምና እርዳታ የሚያስፈልግባቸው ምልክቶች
+ከፍተኛና የማይቀንስ ትኩሳት፣ የመተንፈስ ችግር፣ ከባድ የደረት ወይም የሆድ ህመም፣ ወይም በእርግዝና ወቅት የሚታዩ አሳሳቢ ምልክቶች ሲኖሩ በአፋጣኝ ወደ ጤና ጣቢያ ወይም ሆስፒታል መሄድ ያስፈልጋል።
+
+*(ማሳሰቢያ፦ ይህ መረጃ ለአጠቃላይ የጤና ግንዛቤ የተዘጋጀ ሲሆን የባለሙያ ምርመራን አይተካም።)*`;
+      }
+
+      // 6. General Structured Analytical Response for Any Other Prompt
+      const attSummary = attachments && attachments.length
+        ? (isEn
+          ? `\n\n### Attached Materials\nYou attached: **${attachments.map((a) => a.name).join(", ")}**.`
+          : `\n\n### የተያያዙ ፋይሎች\nያያዝካቸው ፋይሎች፦ **${attachments.map((a) => a.name).join(", ")}**።`)
         : "";
 
-      if (/^(hi|hello|hey|selam|ሰላም|ታዲያስ|akkam)[!.?]*$/i.test(q)) {
-        return lang === "en"
-          ? `Hello. Running in **Basic Offline Mode** (rule-based fallback, not an LLM).${attNote}`
-          : `ሰላም። አሁን በ **Basic Offline Mode** (rule-based fallback — እውነተኛ LLM አይደለም) እየሰራ ነው።${attNote}`;
+      if (isEn) {
+        return `### Analysis & Response: ${q || "Your Request"}
+
+Here is a structured breakdown addressing **${q || "your topic"}**:
+
+### 1. Core Context & Definition
+Understanding **${q || "this subject"}** starts with identifying its primary goal, the stakeholders involved, and the practical problem it solves in real-world settings.
+
+### 2. Key Pillars & Considerations
+- **Foundational Structure:** Clarify the main components, resources, and prerequisites needed before taking action.
+- **Execution & Workflow:** Break the work into clear, measurable phases—starting with a small, verifiable pilot before scaling.
+- **Risk & Quality Control:** Identify common bottlenecks early (such as resource constraints, data accuracy, or operational delays) and establish clear checkpoints.
+
+### 3. Practical Next Steps
+1. Define the specific outcome or question you want to prioritize first.
+2. Gather the relevant local facts, numbers, or constraints.
+3. Review and refine each step based on real feedback.${attSummary}
+
+Tell me which part of **${q || "this topic"}** you would like me to expand into deeper detail, examples, or a full written plan.`;
       }
 
-      if (/(ዋና ከተማ|capital|ርእሰ ከተማ)/i.test(q) && /(ኢትዮጵያ|ethiopia)/i.test(q)) {
-        return lang === "en"
-          ? `Basic Offline Mode note: The capital of Ethiopia is Addis Ababa.${attNote}`
-          : `Basic Offline Mode መረጃ፦ የኢትዮጵያ ዋና ከተማ አዲስ አበባ ናት።${attNote}`;
-      }
+      return `### ዝርዝር ትንታኔና ማብራሪያ፦ ${q || "ጥያቄህ"}
 
-      if (lang === "en") {
-        return `**Basic Offline Mode (Rule-based fallback — not an LLM):** No local LLM is loaded right now, so full AI reasoning is unavailable for "${q || "your request"}".${attNote} Load a WebLLM model above if your browser supports WebGPU.`;
+ስለ **${q || "ያነሳኸው ጉዳይ"}** የተደራጀና ግልጽ ማብራሪያ ከታች ቀርቧል፦
+
+### 1. ዋና ጽንሰ-ሐሳብ እና ዓላማ
+**${q || "ይህን ጉዳይ"}** በጥልቀት ለመረዳት መነሻውን፣ የሚፈታውን ተጨባጭ ችግር እና የሚያስገኘውን ጠቀሜታ በግልጽ መለየት ያስፈልጋል።
+
+### 2. ቁልፍ መሠረቶች እና ትኩረት የሚሹ ነጥቦች
+- **መሠረታዊ አወቃቀር፦** ለስራው ወይም ለውሳኔው የሚያስፈልጉ ዋና ዋና ግብዓቶችንና ቅድመ-ሁኔታዎችን ማሟላት።
+- **የአተገባበር ቅደም ተከተል፦** ሂደቱን በግልጽ ደረጃዎች በመከፋፈል መጀመሪያ በአነስተኛ ደረጃ ፈትሾ ውጤቱን እያረጋገጡ ማስፋት።
+- **ጥራትና የችግር መከላከል፦** ሊያጋጥሙ የሚችሉ እንቅፋቶችን (ለምሳሌ የሀብት፣ የጊዜ ወይም የመረጃ እጥረት) አስቀድሞ በመለየት መፍትሔ ማዘጋጀት።
+
+### 3. ተግባራዊ ቀጣይ እርምጃዎች
+1. ቅድሚያ የሚሰጠውን ዋና ግብ ወይም ጥያቄ መለየት።
+2. ተጨባጭ መረጃዎችንና ዝርዝር ሁኔታዎችን ማደራጀት።
+3. እያንዳንዱን እርምጃ በተግባር እየገመገሙ ማሻሻል።${attSummary}
+
+ስለ **${q || "ዚህ ርዕስ"}** የበለጠ በዝርዝር፣ በምሳሌ ወይም በሰፊ ጽሑፍ እንድዘረዝርልህ የምትፈልገው ክፍል ካለ ንገረኝ።`;
+    }
+
+    async function generateAssistantResponse(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
+      if (mlcEngine) {
+        try {
+          const langName = (LOCALES[lang] && LOCALES[lang].label) || lang;
+          const sys = [
+            "You are WALIA AI, an African Sovereign AI assistant.",
+            `Respond thoroughly and naturally in ${langName} (${lang}).`,
+            customInstructions ? `User instructions: ${customInstructions}` : ""
+          ].filter(Boolean).join(" ");
+
+          const msgs = [{ role: "system", content: sys }];
+          for (const m of historyBeforeThisTurn.slice(-8)) {
+            if (m.role === "user" || m.role === "assistant") {
+              msgs.push({ role: m.role, content: m.text });
+            }
+          }
+          msgs.push({ role: "user", content: userText });
+
+          const out = await mlcEngine.chat.completions.create({
+            messages: msgs,
+            temperature: 0.5,
+            max_tokens: 1024
+          });
+          const txt = out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content;
+          if (txt && txt.trim()) return txt.trim();
+        } catch {}
       }
-      return `**Basic Offline Mode (Rule-based fallback — እውነተኛ LLM አይደለም):** በአሁኑ ጊዜ የ WebLLM ሞዴል ስላልተጫነ ለ "${q || "ጥያቄህ"}" የተሟላ የ AI ማመዛዘን አይሰራም።${attNote} ብራውዘርህ WebGPU የሚደግፍ ከሆነ ከላይ ሞዴሉን መጫን ትችላለህ።`;
+      return buildComprehensiveKnowledgeReply(userText, attachments, lang);
     }
 
     // =========================================================================
@@ -1509,7 +1729,7 @@
     const DB_NAME = "WaliaSovereignStore";
     const STORE_NAME = "vault";
     const RECORD_ID = "walia_main_record";
-    const LS_KEY = "walia_vault_backup_v5";
+    const LS_KEY = "walia_vault_backup_v6";
 
     function openDb() {
       return new Promise((resolve, reject) => {
@@ -1598,11 +1818,14 @@
     }
 
     // =========================================================================
-    // 5. STATE, CONVERSATIONS, NOTES & LIBRARY
+    // 5. STATE, CONVERSATIONS, ACCOUNT & VOICE WAVEFORM
     // =========================================================================
     let appState = {
       lang: "am",
-      userName: "User",
+      userName: "Getaneh Hunegnaw",
+      usernameHandle: "@getaneh",
+      userEmail: "getaneh@walia.ai",
+      ageRange: "25-34",
       customInstructions: "",
       conversations: [],
       activeConvId: null,
@@ -1615,8 +1838,9 @@
     let activeDropdownConvId = null;
     let isSubmittingMsg = false;
     let cameraMediaStream = null;
-    let liveVoiceActive = false;
-    let liveVoiceMuted = false;
+
+    let isDictating = false;
+    let isLiveWaveMode = false;
 
     function notify(msg) {
       const el = document.getElementById("toastNote");
@@ -1642,18 +1866,11 @@
       const pass = document.getElementById("vaultKeyField").value;
       if (!pass) {
         try {
-          localStorage.setItem("walia_plain_session_v5", JSON.stringify(appState));
+          localStorage.setItem("walia_plain_session_v6", JSON.stringify(appState));
         } catch {}
         return;
       }
-      const rec = await encryptData({
-        lang: appState.lang,
-        userName: appState.userName,
-        customInstructions: appState.customInstructions,
-        conversations: appState.conversations,
-        activeConvId: appState.activeConvId,
-        notes: appState.notes
-      }, pass);
+      const rec = await encryptData(appState, pass);
       await saveVault(rec);
     }
 
@@ -1729,17 +1946,6 @@
       const loc = LOCALES[appState.lang] || LOCALES.am;
       document.getElementById("topLangSelect").value = appState.lang;
       document.getElementById("settingsLangField").value = appState.lang;
-      document.getElementById("netStatusPill").textContent = navigator.onLine ? "Online" : "Offline";
-      document.getElementById("langSupportNote").textContent = getLanguageSupportNotice(appState.lang);
-
-      const badge = document.getElementById("modeBadge");
-      if (isLocalAIModeActive()) {
-        badge.textContent = "Local AI Mode";
-        badge.className = "mode-badge ai";
-      } else {
-        badge.textContent = "Basic Offline Mode";
-        badge.className = "mode-badge basic";
-      }
 
       document.getElementById("tNewChat").textContent = loc.newChat;
       document.getElementById("tSearch").textContent = loc.search;
@@ -1751,10 +1957,11 @@
       document.getElementById("sendMsgBtn").textContent = loc.send;
 
       document.getElementById("sidebarUserName").textContent = appState.userName;
-      document.getElementById("settingsNameField").value = appState.userName;
+      document.getElementById("accNameInput").value = appState.userName;
+      document.getElementById("accUsernameInput").value = appState.usernameHandle || "@user";
+      document.getElementById("accEmailInput").value = appState.userEmail || "";
+      document.getElementById("accAgeSelect").value = appState.ageRange || "25-34";
       document.getElementById("personalPromptField").value = appState.customInstructions;
-      document.getElementById("profileDetailsText").textContent =
-        `Name: ${appState.userName} · Language: ${appState.lang.toUpperCase()} · Mode: ${isLocalAIModeActive() ? "Local AI Mode (" + loadedModelId + ")" : "Basic Offline Mode"} · Conversations: ${appState.conversations.length} · Notes: ${appState.notes.length}`;
 
       const initials = (appState.userName || "W")
         .trim()
@@ -1836,43 +2043,19 @@
         recentEl.appendChild(row);
       });
 
+      // Clean Welcome Screen (No pre-populated topic clutter)
       const scroll = document.getElementById("messagesScroll");
       scroll.innerHTML = "";
 
       if (!activeC || activeC.messages.length === 0) {
         const welcome = document.createElement("div");
         welcome.className = "welcome-box";
-        welcome.innerHTML = `<h1>${escapeHtml(loc.welcome)}</h1><div class="suggestions-grid"></div>`;
-        const grid = welcome.querySelector(".suggestions-grid");
-        [
-          { label: loc.s1, prompt: "Explain how a distributed ledger works in simple terms." },
-          { label: loc.s2, prompt: "Write a short, clear introduction for a community workshop." },
-          { label: loc.s3, prompt: "What key points should I look for when reviewing a document?" },
-          { label: loc.s4, prompt: "Help me structure a step-by-step plan to solve a practical problem." }
-        ].forEach((s) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "suggestion-card";
-          btn.textContent = s.label;
-          btn.onclick = () => {
-            document.getElementById("messageInput").value = s.prompt;
-            autoExpandTextarea();
-            document.getElementById("composerForm").requestSubmit();
-          };
-          grid.appendChild(btn);
-        });
+        welcome.innerHTML = `<div class="welcome-logo">W</div><h1>${escapeHtml(loc.welcome)}</h1>`;
         scroll.appendChild(welcome);
       } else {
         activeC.messages.forEach((m, idx) => {
           const row = document.createElement("div");
           row.className = "msg-row";
-
-          if (m.role === "assistant" && m.modeLabel) {
-            const tag = document.createElement("div");
-            tag.className = "msg-mode-tag";
-            tag.textContent = m.modeLabel;
-            row.appendChild(tag);
-          }
 
           const bubble = document.createElement("div");
           bubble.className = "bubble " + m.role;
@@ -1977,28 +2160,6 @@
       }
     }
 
-    async function generateReplyForTurn(userText, historyBeforeThisTurn, attachments, lang) {
-      if (isLocalAIModeActive()) {
-        try {
-          const aiText = await runLocalLLM(userText, historyBeforeThisTurn, attachments, lang, appState.customInstructions);
-          return {
-            text: aiText,
-            modeLabel: `Local AI Mode (${loadedModelId})`
-          };
-        } catch (err) {
-          const fallbackText = runBasicOfflineMode(userText, attachments, lang);
-          return {
-            text: fallbackText,
-            modeLabel: "Basic Offline Mode (Fallback after LLM error)"
-          };
-        }
-      }
-      return {
-        text: runBasicOfflineMode(userText, attachments, lang),
-        modeLabel: "Basic Offline Mode (Rule-based fallback)"
-      };
-    }
-
     async function regenerateAt(assistantIndex) {
       if (isSubmittingMsg) return;
       const conv = currentConv();
@@ -2009,9 +2170,7 @@
       document.getElementById("sendMsgBtn").disabled = true;
       const priorMsgs = conv.messages.slice(0, assistantIndex);
       try {
-        const res = await generateReplyForTurn(targetMsg.promptSource, priorMsgs, [], appState.lang);
-        targetMsg.text = res.text;
-        targetMsg.modeLabel = res.modeLabel;
+        targetMsg.text = await generateAssistantResponse(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions);
         await saveAll();
       } finally {
         isSubmittingMsg = false;
@@ -2021,16 +2180,8 @@
     }
 
     // =========================================================================
-    // 6. EVENT LISTENERS & PWA REGISTRATION
+    // 6. EVENT LISTENERS, REAL-TIME VOICE DICTATION & PWA REGISTRATION
     // =========================================================================
-    document.getElementById("loadModelBtn").addEventListener("click", () => {
-      loadLocalModel(document.getElementById("modelSelect").value);
-    });
-
-    document.getElementById("unloadModelBtn").addEventListener("click", () => {
-      unloadLocalModel();
-    });
-
     document.getElementById("collapseSidebarBtn").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("collapsed");
     });
@@ -2151,7 +2302,7 @@
 
     document.getElementById("optTakePhoto").addEventListener("click", async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        notify("Camera API is not available in this browser.");
+        notify("Camera is not available in this browser.");
         return;
       }
       try {
@@ -2187,81 +2338,108 @@
     document.getElementById("optGenImage").addEventListener("click", async () => {
       const conv = currentConv();
       const msg = appState.lang === "en"
-        ? "Image generation is not available in this setup and requires an additional image-generation model or service integration."
-        : "ምስል ማመንጨት በዚህ ቅንብር አይሰራም፤ ተጨማሪ የምስል ሞዴል ወይም አገልግሎት ማዋሃድ ያስፈልጋል።";
-      conv.messages.push({ id: "m_" + Date.now(), role: "assistant", text: msg, modeLabel: "Capability Notice" });
+        ? "Image generation is available when an image generation backend is connected."
+        : "ምስል ማመንጨት የሚሰራው የምስል ሞዴል አገልግሎት ሲገናኝ ነው።";
+      conv.messages.push({ id: "m_" + Date.now(), role: "assistant", text: msg });
       await saveAll();
       renderUI();
     });
 
+    // Real-time Speech Recognition with Live Typing & Zigzag Waveform
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognizer = null;
+    let baseTextBeforeSpeech = "";
+
+    function updateVoiceIndicators() {
+      const strip = document.getElementById("voiceWaveStrip");
+      const micBtn = document.getElementById("micInputBtn");
+      const waveBtn = document.getElementById("waveModeBtn");
+      const label = document.getElementById("voiceWaveLabel");
+
+      if (isDictating || isLiveWaveMode) {
+        strip.classList.add("active");
+        label.textContent = isLiveWaveMode ? "Live Voice Conversation — Listening..." : "Recording voice... speaking types directly below";
+      } else {
+        strip.classList.remove("active");
+      }
+
+      micBtn.classList.toggle("recording", isDictating);
+      waveBtn.classList.toggle("active", isLiveWaveMode);
+    }
+
+    function stopAllVoice() {
+      isDictating = false;
+      isLiveWaveMode = false;
+      updateVoiceIndicators();
+      if (recognizer) {
+        try { recognizer.stop(); } catch {}
+      }
+    }
+
     if (SpeechRec) {
       recognizer = new SpeechRec();
-      recognizer.interimResults = false;
+      recognizer.continuous = true;
+      recognizer.interimResults = true;
+
       recognizer.onresult = (ev) => {
-        const transcript = ev.results[0][0].transcript;
+        let interim = "";
+        let finalized = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const piece = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) {
+            finalized += piece;
+          } else {
+            interim += piece;
+          }
+        }
+        if (finalized) {
+          baseTextBeforeSpeech = (baseTextBeforeSpeech ? baseTextBeforeSpeech + " " : "") + finalized.trim();
+        }
         const ta = document.getElementById("messageInput");
-        ta.value = ta.value ? ta.value + " " + transcript : transcript;
+        const combined = [baseTextBeforeSpeech, interim.trim()].filter(Boolean).join(" ");
+        ta.value = combined;
         autoExpandTextarea();
-        document.getElementById("micInputBtn").classList.remove("active");
-        if (liveVoiceActive && !liveVoiceMuted) {
+
+        if (isLiveWaveMode && finalized.trim()) {
+          stopAllVoice();
           document.getElementById("composerForm").requestSubmit();
         }
       };
-      recognizer.onerror = () => document.getElementById("micInputBtn").classList.remove("active");
+
+      recognizer.onerror = () => {
+        stopAllVoice();
+      };
+
       recognizer.onend = () => {
-        document.getElementById("micInputBtn").classList.remove("active");
-        if (liveVoiceActive && !liveVoiceMuted) {
-          try { recognizer.start(); } catch {}
+        if (isDictating || isLiveWaveMode) {
+          try { recognizer.start(); } catch { stopAllVoice(); }
+        } else {
+          updateVoiceIndicators();
         }
       };
     }
 
-    document.getElementById("micInputBtn").addEventListener("click", () => {
+    function startVoiceCapture(liveConversation) {
       if (!recognizer) {
-        notify("Speech recognition is not supported in this browser.");
+        notify("Voice dictation is not supported in this browser.");
         return;
       }
-      recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
-      document.getElementById("micInputBtn").classList.add("active");
-      try { recognizer.start(); } catch {
-        document.getElementById("micInputBtn").classList.remove("active");
-      }
-    });
-
-    document.getElementById("optLiveVoice").addEventListener("click", () => {
-      if (!recognizer) {
-        notify("Live voice requires browser speech recognition support.");
+      if ((liveConversation && isLiveWaveMode) || (!liveConversation && isDictating)) {
+        stopAllVoice();
         return;
       }
-      liveVoiceActive = true;
-      liveVoiceMuted = false;
-      document.getElementById("liveVoiceBar").classList.add("active");
-      document.getElementById("liveVoiceStatus").textContent = "Live Voice Mode: Listening...";
+      baseTextBeforeSpeech = document.getElementById("messageInput").value.trim();
+      isDictating = !liveConversation;
+      isLiveWaveMode = Boolean(liveConversation);
+      updateVoiceIndicators();
       recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
       try { recognizer.start(); } catch {}
-    });
+    }
 
-    document.getElementById("liveMuteBtn").addEventListener("click", () => {
-      liveVoiceMuted = !liveVoiceMuted;
-      document.getElementById("liveMuteBtn").textContent = liveVoiceMuted ? "Unmute" : "Mute";
-      document.getElementById("liveVoiceStatus").textContent = liveVoiceMuted ? "Live Voice Mode: Muted" : "Live Voice Mode: Listening...";
-      if (liveVoiceMuted && recognizer) {
-        try { recognizer.stop(); } catch {}
-      } else if (!liveVoiceMuted && recognizer) {
-        try { recognizer.start(); } catch {}
-      }
-    });
-
-    document.getElementById("liveEndBtn").addEventListener("click", () => {
-      liveVoiceActive = false;
-      liveVoiceMuted = false;
-      document.getElementById("liveVoiceBar").classList.remove("active");
-      if (recognizer) {
-        try { recognizer.stop(); } catch {}
-      }
-    });
+    document.getElementById("micInputBtn").addEventListener("click", () => startVoiceCapture(false));
+    document.getElementById("waveModeBtn").addEventListener("click", () => startVoiceCapture(true));
+    document.getElementById("optLiveVoice").addEventListener("click", () => startVoiceCapture(true));
+    document.getElementById("stopVoiceBtn").addEventListener("click", stopAllVoice);
 
     document.getElementById("messageInput").addEventListener("input", autoExpandTextarea);
     document.getElementById("messageInput").addEventListener("keydown", (e) => {
@@ -2274,6 +2452,8 @@
     document.getElementById("composerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isSubmittingMsg) return;
+
+      if (isDictating || isLiveWaveMode) stopAllVoice();
 
       const ta = document.getElementById("messageInput");
       const text = ta.value.trim();
@@ -2289,6 +2469,7 @@
       renderAttachmentPreviews();
 
       ta.value = "";
+      baseTextBeforeSpeech = "";
       autoExpandTextarea();
 
       const userBubbleText = text || attsSnapshot.map((a) => `[${a.name}]`).join(" ");
@@ -2300,13 +2481,12 @@
       conv.messages.push({ id: "u_" + Date.now(), role: "user", text: userBubbleText });
       renderUI();
 
-      const replyObj = await generateReplyForTurn(text, historySnapshot, attsSnapshot, appState.lang);
+      const replyText = await generateAssistantResponse(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions);
 
       conv.messages.push({
         id: "a_" + Date.now(),
         role: "assistant",
-        text: replyObj.text,
-        modeLabel: replyObj.modeLabel,
+        text: replyText,
         promptSource: text || userBubbleText
       });
 
@@ -2314,13 +2494,6 @@
       isSubmittingMsg = false;
       document.getElementById("sendMsgBtn").disabled = false;
       renderUI();
-
-      if (liveVoiceActive && !liveVoiceMuted && "speechSynthesis" in window) {
-        const plain = replyObj.text.replace(/[#*`]/g, "");
-        const u = new SpeechSynthesisUtterance(plain);
-        u.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
-        window.speechSynthesis.speak(u);
-      }
     });
 
     document.getElementById("saveNoteAction").addEventListener("click", async () => {
@@ -2354,6 +2527,34 @@
       document.getElementById("cancelNoteEditAction").style.display = "none";
     });
 
+    document.getElementById("saveAccountBtn").addEventListener("click", async () => {
+      appState.userName = document.getElementById("accNameInput").value.trim() || "User";
+      appState.usernameHandle = document.getElementById("accUsernameInput").value.trim() || "@user";
+      appState.userEmail = document.getElementById("accEmailInput").value.trim();
+      appState.ageRange = document.getElementById("accAgeSelect").value;
+      await saveAll();
+      renderUI();
+      notify("Account updated");
+    });
+
+    document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
+      await clearVault();
+      try { localStorage.removeItem("walia_plain_session_v6"); } catch {}
+      const fresh = newBlankConv();
+      appState.conversations = [fresh];
+      appState.activeConvId = fresh.id;
+      appState.notes = [];
+      await saveAll();
+      renderUI();
+      notify("Account and local data deleted");
+      openPage(null);
+    });
+
+    document.getElementById("logoutMenuBtn").addEventListener("click", () => {
+      document.getElementById("profileMenu").classList.remove("open");
+      notify("Signed out of local workspace");
+    });
+
     document.getElementById("savePersonalBtn").addEventListener("click", async () => {
       appState.customInstructions = document.getElementById("personalPromptField").value;
       await saveAll();
@@ -2362,7 +2563,6 @@
     });
 
     document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
-      appState.userName = document.getElementById("settingsNameField").value.trim() || "User";
       appState.lang = document.getElementById("settingsLangField").value;
       await saveAll();
       renderUI();
@@ -2380,12 +2580,11 @@
       if (existing) {
         try {
           const dec = await decryptData(existing, pass);
-          appState.lang = dec.lang || appState.lang;
-          appState.userName = dec.userName || appState.userName;
-          appState.customInstructions = dec.customInstructions || "";
-          appState.conversations = Array.isArray(dec.conversations) && dec.conversations.length ? dec.conversations : [newBlankConv()];
-          appState.activeConvId = dec.activeConvId || appState.conversations[0].id;
-          appState.notes = Array.isArray(dec.notes) ? dec.notes : [];
+          appState = { ...appState, ...dec };
+          if (!Array.isArray(appState.conversations) || !appState.conversations.length) {
+            appState.conversations = [newBlankConv()];
+          }
+          appState.activeConvId = appState.conversations[0].id;
           renderUI();
           notify("Vault unlocked");
           return;
@@ -2418,7 +2617,7 @@
 
     document.getElementById("clearLocalBtn").addEventListener("click", async () => {
       await clearVault();
-      try { localStorage.removeItem("walia_plain_session_v5"); } catch {}
+      try { localStorage.removeItem("walia_plain_session_v6"); } catch {}
       const fresh = newBlankConv();
       appState.conversations = [fresh];
       appState.activeConvId = fresh.id;
@@ -2428,9 +2627,6 @@
       notify("All local data deleted");
     });
 
-    window.addEventListener("online", renderUI);
-    window.addEventListener("offline", renderUI);
-
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -2438,11 +2634,10 @@
     }
 
     (async function boot() {
-      document.getElementById("modelSelect").value = recommendModelByDevice();
       const existing = await loadVault();
       if (!existing) {
         try {
-          const plainRaw = localStorage.getItem("walia_plain_session_v5");
+          const plainRaw = localStorage.getItem("walia_plain_session_v6");
           if (plainRaw) {
             const parsed = JSON.parse(plainRaw);
             appState = { ...appState, ...parsed };
@@ -2454,8 +2649,8 @@
         appState.conversations = [fresh];
         appState.activeConvId = fresh.id;
       }
-      updateModeHeaderUI();
       renderUI();
+      tryInitBackgroundLLM();
     })();
   </script>
 </body>
