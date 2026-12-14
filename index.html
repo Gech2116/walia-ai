@@ -446,7 +446,7 @@
     }
 
     .bubble {
-      padding: 14px 18px;
+      padding: 13px 17px;
       border-radius: 16px;
       font-size: 0.94rem;
       word-break: break-word;
@@ -467,35 +467,43 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      max-width: 94%;
+      max-width: 92%;
       border-bottom-left-radius: 4px;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: dotBounce 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
     }
 
     .bubble.assistant h3, .bubble.assistant h4 {
       color: var(--navy);
-      margin: 14px 0 6px;
-      font-size: 1.02rem;
+      margin: 12px 0 5px;
+      font-size: 1rem;
     }
 
     .bubble.assistant h3:first-child { margin-top: 0; }
-    .bubble.assistant p { margin: 7px 0; }
-    .bubble.assistant ul { margin: 7px 0 10px 22px; }
-    .bubble.assistant li { margin: 4px 0; }
-
-    .bubble.assistant table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0;
-      font-size: 0.85rem;
-    }
-
-    .bubble.assistant th, .bubble.assistant td {
-      border: 1px solid var(--border);
-      padding: 7px 9px;
-      text-align: left;
-    }
-
-    .bubble.assistant th { background: var(--bg-subtle); color: var(--navy); }
+    .bubble.assistant p { margin: 6px 0; }
+    .bubble.assistant ul { margin: 6px 0 8px 20px; }
+    .bubble.assistant li { margin: 3px 0; }
 
     .msg-toolbar {
       display: flex;
@@ -526,36 +534,11 @@
       color: var(--navy);
     }
 
-    /* Live Dictation / Zigzag Waveform Strip */
-    .voice-wave-strip {
-      display: none;
-      max-width: 780px;
-      width: 100%;
-      margin: 0 auto 10px;
-      padding: 9px 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--cyan);
-      border-radius: 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .voice-wave-strip.active { display: flex; }
-
-    .wave-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
     .wave-bars {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      height: 22px;
+      height: 20px;
     }
 
     .wave-bars span {
@@ -567,25 +550,15 @@
       animation: wavePulse 0.9s ease-in-out infinite;
     }
 
-    .wave-bars span:nth-child(2) { animation-delay: 0.12s; height: 16px; }
-    .wave-bars span:nth-child(3) { animation-delay: 0.24s; height: 22px; }
-    .wave-bars span:nth-child(4) { animation-delay: 0.36s; height: 12px; }
-    .wave-bars span:nth-child(5) { animation-delay: 0.48s; height: 20px; }
-    .wave-bars span:nth-child(6) { animation-delay: 0.6s; height: 10px; }
-    .wave-bars span:nth-child(7) { animation-delay: 0.72s; height: 18px; }
+    .wave-bars span:nth-child(2) { animation-delay: 0.12s; height: 15px; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.24s; height: 20px; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.36s; height: 11px; }
+    .wave-bars span:nth-child(5) { animation-delay: 0.48s; height: 18px; }
+    .wave-bars span:nth-child(6) { animation-delay: 0.6s; height: 9px; }
 
     @keyframes wavePulse {
       0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
       50% { transform: scaleY(1.15); opacity: 1; }
-    }
-
-    .wave-caption {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .composer-wrap {
@@ -671,12 +644,31 @@
       border-radius: 24px;
       padding: 8px 10px;
       box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
     }
 
     .composer-card:focus-within {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12), var(--shadow-md);
     }
+
+    .voice-inline-bar {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 12px;
+      margin-bottom: 4px;
+      border-radius: 14px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(8, 145, 178, 0.35);
+      font-size: 0.8rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .voice-inline-bar.active { display: flex; }
 
     .plus-btn {
       width: 36px;
@@ -697,6 +689,7 @@
 
     #messageInput {
       flex: 1;
+      min-width: 120px;
       border: none;
       background: transparent;
       color: var(--text-primary);
@@ -1008,7 +1001,6 @@
     </aside>
 
     <div class="main-col">
-      <!-- Clean Header: Brand + Language Switcher Only -->
       <header class="top-header">
         <div class="header-left">
           <button id="mobileSidebarBtn" class="icon-btn mobile-only" type="button">☰</button>
@@ -1034,20 +1026,6 @@
 
         <div class="composer-wrap">
           <div class="composer-container">
-            <!-- Zigzag Voice Waveform Indicator while recording / live voice -->
-            <div id="voiceWaveStrip" class="voice-wave-strip">
-              <div class="wave-left">
-                <div class="wave-bars" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <span id="voiceWaveLabel" class="wave-caption">Listening... speak now</span>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button id="stopVoiceBtn" class="btn btn-danger" type="button" style="padding:4px 10px; font-size:0.76rem;">Stop</button>
-              </div>
-            </div>
-
-            <!-- Plus Menu (Kept intact as requested) -->
             <div id="attachmentPopover" class="attachment-popover">
               <button id="optUploadFiles" class="attach-menu-item" type="button">📄 Upload Files</button>
               <button id="optUploadImages" class="attach-menu-item" type="button">🖼 Upload Images</button>
@@ -1060,12 +1038,20 @@
 
             <div id="previewStrip" class="preview-strip"></div>
 
-            <!-- Clean Composer: + | Ask Walia | Upright Mic SVG | Voice Wave SVG | Send -->
             <form id="composerForm" class="composer-card">
+              <div id="voiceInlineBar" class="voice-inline-bar">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  <div class="wave-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <span id="voiceInlineLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Listening...</span>
+                </div>
+                <button id="stopVoiceBtn" class="btn btn-danger" type="button" style="padding:3px 9px; font-size:0.74rem;">Stop</button>
+              </div>
+
               <button id="plusMenuBtn" class="plus-btn" type="button" title="More options">+</button>
               <textarea id="messageInput" rows="1" placeholder="Ask Walia"></textarea>
 
-              <!-- Upright Microphone Icon -->
               <button id="micInputBtn" class="circle-tool-btn" type="button" title="Voice dictation" aria-label="Voice dictation">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="2" width="6" height="12" rx="3"></rect>
@@ -1075,7 +1061,6 @@
                 </svg>
               </button>
 
-              <!-- Voice Wave / Live Audio Icon -->
               <button id="waveModeBtn" class="wave-action-btn" type="button" title="Live voice conversation" aria-label="Live voice conversation">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <line x1="4" y1="10" x2="4" y2="14"></line>
@@ -1097,7 +1082,6 @@
         </div>
       </section>
 
-      <!-- Library -->
       <section id="page-library" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1111,7 +1095,6 @@
         </div>
       </section>
 
-      <!-- Notes -->
       <section id="page-notes" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1134,7 +1117,6 @@
         </div>
       </section>
 
-      <!-- More -->
       <section id="page-more" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1163,7 +1145,6 @@
         </div>
       </section>
 
-      <!-- Account & Profile (Clean ChatGPT-style Account Section) -->
       <section id="page-profile" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1176,9 +1157,7 @@
               <div class="account-row-title">Name</div>
               <div class="account-row-sub">Name of associated account</div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <input id="accNameInput" class="input" style="width:210px;" type="text" />
-            </div>
+            <div><input id="accNameInput" class="input" style="width:210px;" type="text" /></div>
           </div>
 
           <div class="account-row">
@@ -1186,9 +1165,7 @@
               <div class="account-row-title">Username</div>
               <div class="account-row-sub">Public handle for your workspace</div>
             </div>
-            <div>
-              <input id="accUsernameInput" class="input" style="width:210px;" type="text" />
-            </div>
+            <div><input id="accUsernameInput" class="input" style="width:210px;" type="text" /></div>
           </div>
 
           <div class="account-row">
@@ -1196,9 +1173,7 @@
               <div class="account-row-title">Email address</div>
               <div class="account-row-sub">Primary contact email</div>
             </div>
-            <div>
-              <input id="accEmailInput" class="input" style="width:210px;" type="email" />
-            </div>
+            <div><input id="accEmailInput" class="input" style="width:210px;" type="email" /></div>
           </div>
 
           <div class="account-row">
@@ -1238,7 +1213,6 @@
         </div>
       </section>
 
-      <!-- Personalization -->
       <section id="page-personalization" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1253,7 +1227,6 @@
         </div>
       </section>
 
-      <!-- Settings -->
       <section id="page-settings" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1277,7 +1250,6 @@
         </div>
       </section>
 
-      <!-- Privacy & Data Controls -->
       <section id="page-privacy" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1301,7 +1273,6 @@
         </div>
       </section>
 
-      <!-- About WALIA AI -->
       <section id="page-about" class="sub-page">
         <div class="card-box">
           <div class="card-header">
@@ -1309,20 +1280,19 @@
             <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
           <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:10px;">
-            <strong>Mission & Vision:</strong> WALIA AI is an open-source, privacy-first African Sovereign AI assistant built to empower communities in their own languages—starting in Ethiopia and scaling across Africa.
+            <strong>Mission & Vision:</strong> WALIA AI is a sovereign, privacy-first AI assistant built to serve Ethiopia and Africa with local language support and local data control.
           </p>
           <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:10px;">
-            <strong>Data Sovereignty:</strong> Conversations, notes, and personal context remain under the user's control on their own device rather than being harvested on centralized servers.
+            <strong>Data Sovereignty:</strong> Conversations, notes, and personal context remain under the user's control on their own device.
           </p>
           <p style="font-size:0.88rem; color:var(--text-secondary);">
-            <strong>Open-Source Direction:</strong> Built transparently so developers, researchers, and linguistic communities can inspect, verify, and expand local language capabilities.
+            <strong>Resilience & Access:</strong> Designed to reduce language barriers, internet cost friction, and dependency on heavy external infrastructure.
           </p>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- Camera Modal -->
   <div id="cameraModal" class="modal-overlay">
     <div class="modal-panel">
       <div class="card-header" style="margin-bottom:10px; padding-bottom:8px;">
@@ -1337,7 +1307,6 @@
     </div>
   </div>
 
-  <!-- Delete Conversation Modal -->
   <div id="deleteConfirmModal" class="modal-overlay">
     <div class="modal-panel" style="max-width:390px;">
       <h3 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">Delete Conversation?</h3>
@@ -1357,21 +1326,117 @@
     import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
     // =========================================================================
-    // 1. LOCALIZATION (Clean, No Clutter)
+    // 1. LOCALIZATION (Dynamic Welcome Screen Across All Supported Languages)
     // =========================================================================
     const LOCALES = {
-      am: { speech: "am-ET", label: "አማርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      om: { speech: "om-ET", label: "Afaan Oromo", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      ti: { speech: "ti-ET", label: "ትግርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      en: { speech: "en-US", label: "English", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      sw: { speech: "sw-KE", label: "Kiswahili", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      zu: { speech: "zu-ZA", label: "isiZulu", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      ha: { speech: "ha-NG", label: "Hausa", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
-      yo: { speech: "yo-NG", label: "Yorùbá", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" }
+      am: {
+        speech: "am-ET",
+        label: "አማርኛ",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "ዛሬ እንዴት ልረዳህ እችላለሁ?"
+      },
+      om: {
+        speech: "om-ET",
+        label: "Afaan Oromo",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "Har'a akkamittan si gargaaruu danda'a?"
+      },
+      ti: {
+        speech: "ti-ET",
+        label: "ትግርኛ",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "ሎሚ ብኸመይ ክሕግዘካ ይኽእል?"
+      },
+      en: {
+        speech: "en-US",
+        label: "English",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "How can I help you today?"
+      },
+      sw: {
+        speech: "sw-KE",
+        label: "Kiswahili",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "Ninawezaje kukusaidia leo?"
+      },
+      zu: {
+        speech: "zu-ZA",
+        label: "isiZulu",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "Ngingakusiza kanjani namuhla?"
+      },
+      ha: {
+        speech: "ha-NG",
+        label: "Hausa",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "Ta yaya zan iya taimaka maka yau?"
+      },
+      yo: {
+        speech: "yo-NG",
+        label: "Yorùbá",
+        newChat: "New Chat",
+        search: "Search Conversations",
+        library: "Library",
+        notes: "Notes",
+        more: "More",
+        recent: "Recent Conversations",
+        placeholder: "Ask Walia",
+        send: "Send",
+        welcome: "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́ lónìí?"
+      }
     };
 
     // =========================================================================
-    // 2. SILENT BACKGROUND WEBLLM + COMPREHENSIVE MULTILINGUAL KNOWLEDGE ENGINE
+    // 2. SHORT & PRECISE LOCAL KNOWLEDGE BASE (OFFLINE / FALLBACK)
     // =========================================================================
     let mlcEngine = null;
     let mlcAttempted = false;
@@ -1386,296 +1451,131 @@
       }
     }
 
-    function buildComprehensiveKnowledgeReply(userText, attachments, lang) {
-      const q = (userText || "").trim();
-      const lower = q.toLowerCase();
-      const isEn = lang === "en";
-
-      // 1. Identity ("Who are you?", "ማን ነህ?", "ስለ ዋልያ")
-      if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን ነው)/.test(q)) {
-        if (isEn) {
-          return `I am **WALIA AI**, an African Sovereign AI assistant built around privacy, local data control, and multilingual accessibility across Ethiopia and Africa.
-
-### How I Can Help You
-- **History & Culture:** Detailed exploration of Ethiopian and African history, civilizations, languages, and heritage.
-- **Banking, Microfinance & Entrepreneurship:** Practical guidance on SME financing, microfinance models, digital payments, cash-flow tracking, and business planning.
-- **Agriculture & Rural Development:** Crop planning, soil conservation, irrigation, livestock management, and agricultural value chains.
-- **Health & Community Well-being:** Clear, structured health education, preventive care, nutrition, and maternal/child wellness information.
-- **Writing, Analysis & Problem Solving:** Drafting proposals, summarizing documents, translating, and breaking down complex decisions step by step.
-
-Ask me any question in detail, and I will give you a thorough, structured answer.`;
-        }
-        return `እኔ **WALIA AI** ነኝ — በአፍሪካ ቋንቋዎች፣ በግላዊነት ጥበቃ (Data Sovereignty) እና በአካባቢያዊ እውቀት ላይ የተገነባ የ AI ረዳት ነኝ።
-
-### ልረዳህ የምችልባቸው ዋና ዋና ዘርፎች
-- **የኢትዮጵያና የአፍሪካ ታሪክ፦** ከጥንታዊ ሥልጣኔዎች (አክሱም፣ ላሊበላ፣ ጎንደር፣ ሐረር) እስከ ዘመናዊ ታሪክ ድረስ ሰፊና ዝርዝር ትንታኔ።
-- **ባንክ፣ ማይክሮ ፋይናንስና ንግድ፦** የአነስተኛና መካከለኛ ኢንተርፕራይዞች (SME) ብድር፣ የማይክሮ ፋይናንስ አሰራር፣ የገንዘብ ፍሰት (Cash-flow) ክትትልና የንግድ እቅድ።
-- **ግብርናና ገጠር ልማት፦** የሰብል አመራረት፣ የአፈርና ውሃ ጥበቃ፣ መስኖ፣ የእንስሳት እርባታና የግብርና እሴት ሰንሰለት።
-- **ጤናና ማህበረሰባዊ ደህንነት፦** ስለ በሽታ መከላከል፣ ሥነ-ምግብ፣ የእናቶችና ህጻናት ጤና ግልጽና የተደራጀ መረጃ።
-- **ጽሑፍ፣ ሰነድ ትንታኔና ችግር አፈታት፦** ፕሮፖዛል መጻፍ፣ ሰነዶችን ማጠቃለል እና ውስብስብ ጉዳዮችን በቅደም ተከተል መፍታት።
-
-የምትፈልገውን ጥያቄ በዝርዝር ጠይቀኝ — ሰፊና የተሟላ መልስ እሰጥሃለሁ።`;
-      }
-
-      // 2. Ethiopian History (Deep, multi-section essay when asked about Ethiopia / history)
-      if (/\b(ethiopia|history of ethiopia|aksum|axum|lalibela|adwa|menelik|abyssinia)\b/i.test(lower) || /(ኢትዮጵያ|ታሪክ|አክሱም|ላሊበላ|አድዋ|ጎንደር|ሐረር)/.test(q)) {
-        if (isEn) {
-          return `### Comprehensive Overview of Ethiopian History
-
-Ethiopia holds one of the longest continuous recorded histories in the world, shaped by ancient statecraft, indigenous writing systems, highland agriculture, and resilient independence.
-
-### 1. Pre-Aksumite Era and the Kingdom of D'mt (c. 1000 BCE – 100 CE)
-Long before the rise of Aksum, complex agricultural and trading societies flourished on the northern plateau. Centered around **Yeha**, the Kingdom of **D'mt** developed monumental stone architecture, ironworking, irrigation systems, and early **Ge'ez** inscriptions, linking the Horn of Africa with the Red Sea trade network.
-
-### 2. The Aksumite Empire (c. 100 – 940 CE)
-Emerging as one of the four great powers of the ancient world alongside Rome, Persia, and China, **Aksum** controlled Red Sea commerce through the port of **Adulis**.
-- **Script & Coinage:** Aksum minted its own gold, silver, and bronze coins and standardized the **Ethiopic (Fidel)** syllabary still used today.
-- **Religious Heritage:** In the 4th century CE, King Ezana adopted Christianity, making Ethiopia one of the earliest Christian states; in 615 CE, Aksum also granted sanctuary to the first followers of Prophet Muhammad (the First Hijra), establishing an enduring tradition of coexistence.
-
-### 3. The Zagwe Dynasty and Rock-Hewn Architecture (c. 900 – 1270 CE)
-Centered in Lasta, the **Zagwe Dynasty** produced an extraordinary architectural legacy under King **Lalibela**, carving eleven monolithic churches directly out of solid volcanic rock—engineered with drainage trenches, tunnels, and symbolic sacred geography.
-
-### 4. The Solomonic Era, Gondar, and the Emirate of Harar (1270 – 1855)
-Following the restoration of the Solomonic line in 1270, royal courts moved across the highlands while scholarship, monastic literature, and illuminated manuscripts thrived.
-- **Harar Jugol:** In eastern Ethiopia, Harar emerged as a premier center of Islamic scholarship, walled urban planning, and regional trade.
-- **Gondar:** Founded by Emperor Fasilides in 1636, Gondar became a permanent capital renowned for its stone castles, churches, and artistic renaissance.
-
-### 5. Modernization, Sovereignty, and the Victory of Adwa (1855 – 1935)
-Emperors Tewodros II, Yohannes IV, and **Menelik II** worked to unify and modernize the state. When colonial Italy attempted to impose a protectorate, Ethiopian forces from every region mobilized and achieved a decisive victory at the **Battle of Adwa on March 1, 1896**—preserving Ethiopia's sovereignty and inspiring anti-colonial movements across Africa and the diaspora.
-
-### 6. Twentieth Century to the Contemporary Era
-After resisting fascist occupation (1936–1941), Ethiopia became a founding member of the **United Nations** and hosted the founding of the **Organization of African Unity (OAU)**—now the **African Union (AU)**—in Addis Ababa in 1963. Today, Ethiopia stands as Africa's second most populous nation, balancing rapid infrastructure growth, digital transformation, and rich cultural diversity.
-
-Would you like me to expand further on any specific era—such as Aksumite trade, the Battle of Adwa, Harar's history, or modern economic development?`;
-        }
-        return `### የኢትዮጵያ ታሪክ — ሰፊና ዝርዝር ዳሰሳ
-
-ኢትዮጵያ በዓለም ላይ ካሉ ጥንታዊና ያልተቋረጠ የመንግሥትነት ታሪክ ካላቸው ሀገራት አንዷ ስትሆን፣ የራሷ ፊደል፣ የቀን አቆጣጠር፣ የሥነ-ሕንፃ ጥበብ እና ያልተደፈረ ነፃነት ባለቤት ናት።
-
-### 1. ቅድመ-አክሱም ዘመን እና የዳዕማት መንግሥት (ከ1000 ዓ.ዓ. – 100 ዓ.ም.)
-ከአክሱም ሥልጣኔ መነሳት በፊት በሰሜን ኢትዮጵያ ደጋማ አካባቢዎች የዳበረ እርሻና ንግድ የነበረው የ**ዳዕማት (D'mt)** መንግሥት ተመሥርቶ ነበር። ማዕከሉን **የሐ (Yeha)** ላይ ያደረገው ይህ ሥልጣኔ ታላላቅ የድንጋይ ሕንፃዎችን፣ የብረት ማቅለጥ ጥበብን፣ የመስኖ እርሻን እና የጥንታዊ ግዕዝ ጽሑፎችን አበርክቷል።
-
-### 2. የአክሱም ሥልጣኔ (ከ100 – 940 ዓ.ም.)
-አክሱም በጥንቱ ዓለም ከሮም፣ ከፋርስና ከቻይና ጋር ከነበሩት አራት ታላላቅ ኃያላን መንግሥታት አንዱ ነበር። በ**አዱሊስ** ወደብ አማካኝነት የቀይ ባሕርን ንግድ ይቆጣጠር ነበር።
-- **ፊደልና ገንዘብ፦** አክሱም የራሱን የወርቅ፣ የብርና የነሐስ ሳንቲሞች ያትም ነበር፤ ዛሬ የምንጠቀምበትን የ**ግዕዝ/አማርኛ ፊደል** ሥርዓትም አደራጅቷል።
-- **የሃይማኖትና የሰላም ቅርስ፦** በ4ኛው ክፍለ ዘመን ንጉሥ ኢዛና ክርስትናን የመንግሥት ሃይማኖት አደረገ። በ615 ዓ.ም. ደግሞ ከመካ ተሰደው የመጡ የነቢዩ መሐመድ ተከታዮችን (የመጀመሪያው ሂጅራ) በክብር ተቀብሎ በማስተናገድ የመቻቻልና የእንግዳ ተቀባይነት ታሪክ አስመዝግቧል።
-
-### 3. የዛግዌ ሥርወ-መንግሥት እና የላሊበላ ውቅር አብያተ ክርስቲያናት (ከ900 – 1270 ዓ.ም.)
-ማዕከሉን በላስታ ያደረገው የዛግዌ ሥርወ-መንግሥት በንጉሥ **ላሊበላ** ዘመን ከአንድ ወጥ ዓለት ተፈልፍለው የታነጹ አሥራ አንድ ውቅር አብያተ ክርስቲያናትን ለዓለም አበርክቷል። እነዚህ ሕንፃዎች የውሃ ማፋሰሻ ቦዮች፣ የመሬት ውስጥ መተላለፊያዎች እና እጅግ የረቀቀ የምህንድስና ጥበብ ያላቸው ናቸው።
-
-### 4. የሰለሞናዊ ዘመን፣ የሐረር ጁጎል እና የጎንደር ሥልጣኔ (1270 – 1855)
-በዚህ ዘመን ሥነ-ጽሑፍ፣ የብራና መጻሕፍት ዝግጅትና የፍልስፍና ትምህርት (እንደ ዘርዓ ያዕቆብ ፍልስፍና) በስፋት አድጓል።
-- **ሐረር ጁጎል፦** በምሥራቅ ኢትዮጵያ የእስልምና ሊቃውንት መናኸሪያ፣ በግንብ የታጠረች ከተማ እና የንግድ ማዕከል ሆና አበበች።
-- **ጎንደር፦** በ1636 በዐፄ ፋሲለደስ የተመሠረተችው ጎንደር በቤተ-መንግሥቶቿ፣ በሥነ-ጥበቧና በትምህርት ማዕከላቷ የሀገሪቱ ቋሚ ዋና ከተማ ሆና አገልግላለች።
-
-### 5. የዘመናዊት ኢትዮጵያ ምሥረታ እና የአድዋ ድል (1855 – 1935)
-ዐፄ ቴዎድሮስ ዳግማዊ፣ ዐፄ ዮሐንስ አራተኛ እና **ዳግማዊ ዐፄ ምኒልክ** ሀገሪቱን አንድ ለማድረግና ለማዘመን ሰርተዋል። የጣሊያን ወራሪ ኃይል ኢትዮጵያን በቅኝ ግዛት ለመያዝ ሲመጣ፣ ከመላው ኢትዮጵያ የተውጣጣው ሠራዊት **የካቲት 23 ቀን 1888 ዓ.ም. (March 1, 1896) በአድዋ** ታላቅ ድል ተቀዳጀ። ይህ ድል የኢትዮጵያን ነፃነት ከማስከበሩም በላይ ለመላው አፍሪካውያን የነፃነት ተስፋ ሆኗል።
-
-### 6. ከ20ኛው ክፍለ ዘመን እስከ ዘመናችን
-ኢትዮጵያ የፋሺስት ወረራን (1928–1933 ዓ.ም.) በአርበኞች ተጋድሎ ከመከተች በኋላ የተባበሩት መንግሥታት ድርጅት መሥራች አባል ሆነች፤ በ1955 ዓ.ም. (1963) ደግሞ የ**አፍሪካ አንድነት ድርጅት (የአሁኑ የአፍሪካ ኅብረት)** መቀመጫ ሆና አዲስ አበባ ተመረጠች። ዛሬ ኢትዮጵያ በግብርና፣ በታዳሽ ኃይል፣ በመሠረተ ልማትና በዲጂታል ኢኮኖሚ ፈጣን ለውጥ ላይ ትገኛለች።
-
-ከእነዚህ ዘመናት ውስጥ በተለይ በጥልቀት እንድዘረዝርልህ የምትፈልገው ክፍል አለ?`;
-      }
-
-      // 3. Banking, Microfinance & SME Finance
-      if (/\b(bank|banking|microfinance|loan|credit|finance|sme|fintech)\b/i.test(lower) || /(ባንክ|ማይክሮ|ብድር|ፋይናንስ|ቁጠባ|ኢንተርፕራይዝ)/.test(q)) {
-        if (isEn) {
-          return `### Banking, Microfinance, and SME Financing Overview
-
-Access to reliable financial services is the backbone of small business growth, household resilience, and national economic development.
-
-### 1. Commercial Banking vs. Microfinance Institutions (MFIs)
-- **Commercial Banks:** Serve established businesses, salaried employees, and large enterprises with current/savings accounts, trade finance, letters of credit, and collateral-backed loans.
-- **Microfinance Institutions (MFIs):** Designed specifically for low-income households, smallholder farmers, and micro-entrepreneurs who lack traditional fixed collateral (such as title deeds). They use group guarantees, cash-flow assessments, and graduated loan sizes.
-
-### 2. Core Challenges in SME Lending
-- **Collateral Gap:** Many innovative startups and small merchants have strong daily sales but lack real estate or machinery to pledge as collateral.
-- **Informal Bookkeeping:** Without verifiable digital transaction records, banks struggle to assess true repayment capacity.
-- **High Operational Cost:** Processing many small loans manually increases administrative overhead.
-
-### 3. Modern Solutions: Digital Transaction Tracking & Alternative Credit Scoring
-- **Cash-Flow-Based Lending:** Using verified POS, mobile money, and bank transfer histories to evaluate business health in real time.
-- **Automated Repayment & Escrow:** Linking loan repayments directly to incoming merchant settlements reduces default risk for lenders while lowering collateral barriers for borrowers.
-- **Financial Literacy & Advisory:** Pairing credit with basic bookkeeping, working-capital budgeting, and inventory management improves business survival rates.
-
-Would you like a breakdown of loan evaluation criteria, a sample SME cash-flow model, or microfinance risk-management practices?`;
-        }
-        return `### ስለ ባንክ፣ ማይክሮ ፋይናንስ እና የአነስተኛ ንግድ ብድር (SME Finance) ዝርዝር ማብራሪያ
-
-የባንክና የማይክሮ ፋይናንስ አገልግሎቶች ለአነስተኛ ነጋዴዎች፣ ለአርሶ አደሮችና ለአዳዲስ ሥራ ፈጣሪዎች ዋና የእድገት ምሰሶ ናቸው።
-
-### 1. በንግድ ባንኮች እና በማይክሮ ፋይናንስ ተቋማት መካከል ያለው ልዩነት
-- **ንግድ ባንኮች (Commercial Banks):** የቁጠባና የተንቀሳቃሽ ሂሳብ፣ የውጭ ምንዛሪ፣ የንግድ ፋይናንስ እና በቋሚ ንብረት ዋስትና (Collateral) የተደገፉ ብድሮችን ለመካከለኛና ትላልቅ ድርጅቶች ያቀርባሉ።
-- **ማይክሮ ፋይናንስ ተቋማት (MFIs):** ቤት ወይም ቋሚ ንብረት በዋስትና ማቅረብ ለማይችሉ አነስተኛ ነጋዴዎች፣ ሴቶች፣ ወጣቶችና አርሶ አደሮች በቡድን ዋስትና፣ በቁጠባ ታሪክ እና በዕለታዊ ገቢ ላይ ተመሥርተው አነስተኛ ብድርና ቁጠባ ያቀርባሉ።
-
-### 2. አነስተኛ ንግዶች (SMEs) ብድር ለማግኘት የሚገጥሟቸው ዋና ችግሮች
-- **የዋስትና (Collateral) እጥረት፦** ብዙ አዳዲስ ንግዶች ጥሩ የዕለት ገቢ ቢኖራቸውም የቤት ካርታ ወይም ማሽን ስለሌላቸው ከባንክ ብድር ማግኘት ይቸገራሉ።
-- **የሂሳብ መዝገብ አለመኖር፦** ገቢና ወጪያቸውን በሥርዓት ባለመመዝገባቸው ባንኮች የመክፈል አቅማቸውን ለመገምገም ይቸገራሉ።
-- **የአሰራር ወጪ፦** አነስተኛ ብድሮችን በወረቀትና በሰው ኃይል ብቻ መከታተል ለፋይናንስ ተቋማት ወጪው ከፍተኛ ነው።
-
-### 3. ዘመናዊ መፍትሔዎች (Digital Cash-Flow & Alternative Credit Scoring)
-- **በገቢ ፍሰት ላይ የተመሠረተ ብድር፦** የነጋዴውን ዕለታዊ የሞባይል ገንዘብ፣ POS እና የባንክ ዝውውር ታሪክ በመተንተን ያለ ቋሚ ንብረት ዋስትና ብድር መስጠት።
-- **የሥራ ማስኬጃ ካፒታል አስተዳደር፦** ብድሩን ለታለመለት ዓላማ (ለዕቃ ግዢ ወይም ለምርት ማሳደጊያ) ብቻ ማዋልና የትርፍ ህዳግን በየሳምንቱ መከታተል።
-
-በዚህ ርዕስ ላይ የብድር ግምገማ መስፈርቶችን ወይም የንግድ እቅድ አዘገጃጀትን በዝርዝር ላሳይህ?`;
-      }
-
-      // 4. Agriculture
-      if (/\b(agriculture|farming|crop|soil|irrigation|livestock|teff|coffee)\b/i.test(lower) || /(ግብርና|እርሻ|ሰብል|አፈር|መስኖ|ቡና|ጤፍ|እንስሳት)/.test(q)) {
-        if (isEn) {
-          return `### Agriculture & Sustainable Farming Guide
-
-Agriculture underpins food security, rural employment, and export earnings. Improving productivity relies on combining local ecological knowledge with modern agronomic practices.
-
-### 1. Soil Health and Land Preparation
-- **Soil Testing & Organic Matter:** Incorporating compost, crop residues, and animal manure restores soil structure and water retention.
-- **Crop Rotation & Intercropping:** Rotating cereals (such as teff, wheat, or maize) with legumes (such as faba beans, chickpeas, or lentils) naturally fixes nitrogen and breaks pest cycles.
-
-### 2. Water Management and Irrigation
-- **Rainwater Harvesting:** Small farm ponds, contour bunds, and check dams capture seasonal rainfall for dry-spell supplemental irrigation.
-- **Efficient Delivery:** Drip and furrow irrigation reduce water loss compared to uncontrolled flooding.
-
-### 3. Post-Harvest Handling and Value Addition
-- **Hermetic Storage:** Using airtight bags or improved silos prevents weevil damage and fungal contamination, preserving both grain quality and market price.
-- **Grading & Processing:** Cleaning, sorting, and primary processing (such as washed coffee preparation or oilseed pressing) significantly increase farmer margins.
-
-Let me know which specific crop, livestock area, or irrigation method you want to explore in detail.`;
-        }
-        return `### ስለ ግብርና እና ዘመናዊ የእርሻ አሰራር ዝርዝር መረጃ
-
-ግብርና ለምግብ ዋስትና፣ ለሥራ ዕድል ፈጠራና ለሀገር ኢኮኖሚ መሠረት ነው። ምርታማነትን ለማሳደግ ባህላዊ እውቀትን ከዘመናዊ የግብርና ቴክኖሎጂ ጋር ማቀናጀት ወሳኝ ነው።
-
-### 1. የአፈር ለምነትና የመሬት ዝግጅት
-- **የተፈጥሮ ማዳበሪያ (Compost)፦** የሰብል ተረፈ-ምርትንና የእንስሳት ፍግን በማብላላት መጠቀም የአፈርን የውሃ የመያዝ አቅምና ለምነት ይጨምራል።
-- **ሰብልን ማፈራረቅ (Crop Rotation)፦** የብርዕ ሰብሎችን (እንደ ጤፍ፣ ስንዴ፣ በቆሎ) ከጥራጥሬ ሰብሎች (እንደ ባቄላ፣ ሽምብራ፣ ምስር) ጋር እያፈራረቁ መዝራት አፈሩ በተፈጥሮ ናይትሮጅን እንዲያገኝና ተባይ እንዲቀንስ ያደርጋል።
-
-### 2. የውሃ አጠቃቀምና መስኖ
-- **የዝናብ ውሃ ማቆር፦** እርከን መሥራትና አነስተኛ የውሃ ማቆሪያ ኩሬዎችን ማዘጋጀት ዝናብ ሲቋረጥ ሰብልን ለማጠጣት ይረዳል።
-- **ቆጣቢ መስኖ፦** የጠብታ (Drip) እና የቦይ መስኖ ውሃን ሳያባክኑ በቀጥታ ለተክሉ ሥር እንዲደርስ ያደርጋሉ።
-
-### 3. ከምርት ስብሰባ በኋላ የሚደረግ ጥንቃቄ (Post-Harvest)
-- **ዘመናዊ የእህል ማከማቻ፦** አየር የማያስገቡ ጆንያዎችን (Hermetic bags) ወይም የተሻሻሉ ጎተራዎችን መጠቀም እህል በነቀዝና በሻጋታ እንዳይበላሽ ይከላከላል።
-- **እሴት መጨመር፦** ምርትን ማጽዳት፣ ደረጃ ማውጣትና ማቀነባበር (ለምሳሌ የቡና ዝግጅት ወይም የቅባት እህሎችን መጭመቅ) የአርሶ አደሩን ገቢ በከፍተኛ ደረጃ ያሳድጋል።
-
-በየትኛው የሰብል ዓይነት ወይም የእንስሳት እርባታ ዘርፍ ላይ ዝርዝር መረጃ ትፈልጋለህ?`;
-      }
-
-      // 5. Health
-      if (/\b(health|medical|disease|prevention|nutrition|maternal|clinic|symptom)\b/i.test(lower) || /(ጤና|ህክምና|በሽታ|ምግብ|እናቶች|ህጻናት|ክትባት)/.test(q)) {
-        if (isEn) {
-          return `### Health & Preventive Care Overview
-
-Strong community health begins with prevention, early detection, balanced nutrition, and timely access to qualified healthcare professionals.
-
-### 1. Core Pillars of Preventive Health
-- **Clean Water, Sanitation & Hygiene (WASH):** Safe drinking water, handwashing with soap, and proper sanitation prevent the majority of waterborne and diarrheal illnesses.
-- **Routine Immunization:** Timely childhood and maternal vaccinations protect against preventable infectious diseases.
-- **Balanced Nutrition:** Combining staple grains with legumes, vegetables, fruits, and clean protein sources supports immunity and healthy child growth.
-
-### 2. Chronic Condition Awareness
-- **Early Screening:** Regular blood pressure, blood glucose, and general health checkups enable early management of hypertension, diabetes, and cardiovascular risks before complications arise.
-- **Physical Activity & Rest:** Consistent daily movement, adequate sleep, and avoiding tobacco or excessive alcohol reduce long-term health risks.
-
-### 3. When to Seek Immediate Medical Attention
-Persistent high fever, difficulty breathing, severe chest or abdominal pain, sudden weakness, or warning signs during pregnancy require prompt evaluation at a clinic or hospital.
-
-*(Note: This information is for general health education and does not replace a licensed doctor's diagnosis.)*`;
-        }
-        return `### ስለ ጤና አጠባበቅ እና በሽታ መከላከል ዝርዝር መረጃ
-
-የማህበረሰብ ጤና መሠረቱ በሽታን አስቀድሞ መከላከል፣ የተመጣጠነ ምግብ መመገብ እና ወቅታዊ የህክምና ክትትል ማድረግ ነው።
-
-### 1. ዋና ዋና የበሽታ መከላከያ መንገዶች
-- **ንጹሕ ውሃና የግል ንጽህና፦** ንጹሕ የመጠጥ ውሃ መጠቀምና እጅን በሳሙና በመደበኛነት መታጠብ በውሃ ወለድ በሽታዎች የመያዝ እድልን በእጅጉ ይቀንሳል።
-- **ወቅታዊ ክትባት፦** የህጻናትና የእናቶች ክትባቶችን በወቅቱ መውሰድ ከከባድ ተላላፊ በሽታዎች ይጠብቃል።
-- **የተመጣጠነ ሥነ-ምግብ፦** እህልን፣ ጥራጥሬን፣ አትክልትን፣ ፍራፍሬንና የፕሮቲን ምንጮችን አመጣጥኖ መመገብ የሰውነትን በሽታ የመከላከል አቅም ያጠናክራል።
-
-### 2. ተላላፊ ያልሆኑ በሽታዎችን አስቀድሞ መቆጣጠር
-- **መደበኛ ምርመራ፦** የደም ግፊት እና የስኳር መጠንን አስቀድሞ መመርመር ችግሮች ሳይባባሱ ለመቆጣጠር ይረዳል።
-- **የአካል እንቅስቃሴና እረፍት፦** በየቀኑ መጠነኛ የአካል እንቅስቃሴ ማድረግና በቂ እንቅልፍ ማግኘት ለልብና ለአእምሮ ጤና ወሳኝ ነው።
-
-### 3. አስቸኳይ የህክምና እርዳታ የሚያስፈልግባቸው ምልክቶች
-ከፍተኛና የማይቀንስ ትኩሳት፣ የመተንፈስ ችግር፣ ከባድ የደረት ወይም የሆድ ህመም፣ ወይም በእርግዝና ወቅት የሚታዩ አሳሳቢ ምልክቶች ሲኖሩ በአፋጣኝ ወደ ጤና ጣቢያ ወይም ሆስፒታል መሄድ ያስፈልጋል።
-
-*(ማሳሰቢያ፦ ይህ መረጃ ለአጠቃላይ የጤና ግንዛቤ የተዘጋጀ ሲሆን የባለሙያ ምርመራን አይተካም።)*`;
-      }
-
-      // 6. General Structured Analytical Response for Any Other Prompt
-      const attSummary = attachments && attachments.length
-        ? (isEn
-          ? `\n\n### Attached Materials\nYou attached: **${attachments.map((a) => a.name).join(", ")}**.`
-          : `\n\n### የተያያዙ ፋይሎች\nያያዝካቸው ፋይሎች፦ **${attachments.map((a) => a.name).join(", ")}**።`)
-        : "";
-
-      if (isEn) {
-        return `### Analysis & Response: ${q || "Your Request"}
-
-Here is a structured breakdown addressing **${q || "your topic"}**:
-
-### 1. Core Context & Definition
-Understanding **${q || "this subject"}** starts with identifying its primary goal, the stakeholders involved, and the practical problem it solves in real-world settings.
-
-### 2. Key Pillars & Considerations
-- **Foundational Structure:** Clarify the main components, resources, and prerequisites needed before taking action.
-- **Execution & Workflow:** Break the work into clear, measurable phases—starting with a small, verifiable pilot before scaling.
-- **Risk & Quality Control:** Identify common bottlenecks early (such as resource constraints, data accuracy, or operational delays) and establish clear checkpoints.
-
-### 3. Practical Next Steps
-1. Define the specific outcome or question you want to prioritize first.
-2. Gather the relevant local facts, numbers, or constraints.
-3. Review and refine each step based on real feedback.${attSummary}
-
-Tell me which part of **${q || "this topic"}** you would like me to expand into deeper detail, examples, or a full written plan.`;
-      }
-
-      return `### ዝርዝር ትንታኔና ማብራሪያ፦ ${q || "ጥያቄህ"}
-
-ስለ **${q || "ያነሳኸው ጉዳይ"}** የተደራጀና ግልጽ ማብራሪያ ከታች ቀርቧል፦
-
-### 1. ዋና ጽንሰ-ሐሳብ እና ዓላማ
-**${q || "ይህን ጉዳይ"}** በጥልቀት ለመረዳት መነሻውን፣ የሚፈታውን ተጨባጭ ችግር እና የሚያስገኘውን ጠቀሜታ በግልጽ መለየት ያስፈልጋል።
-
-### 2. ቁልፍ መሠረቶች እና ትኩረት የሚሹ ነጥቦች
-- **መሠረታዊ አወቃቀር፦** ለስራው ወይም ለውሳኔው የሚያስፈልጉ ዋና ዋና ግብዓቶችንና ቅድመ-ሁኔታዎችን ማሟላት።
-- **የአተገባበር ቅደም ተከተል፦** ሂደቱን በግልጽ ደረጃዎች በመከፋፈል መጀመሪያ በአነስተኛ ደረጃ ፈትሾ ውጤቱን እያረጋገጡ ማስፋት።
-- **ጥራትና የችግር መከላከል፦** ሊያጋጥሙ የሚችሉ እንቅፋቶችን (ለምሳሌ የሀብት፣ የጊዜ ወይም የመረጃ እጥረት) አስቀድሞ በመለየት መፍትሔ ማዘጋጀት።
-
-### 3. ተግባራዊ ቀጣይ እርምጃዎች
-1. ቅድሚያ የሚሰጠውን ዋና ግብ ወይም ጥያቄ መለየት።
-2. ተጨባጭ መረጃዎችንና ዝርዝር ሁኔታዎችን ማደራጀት።
-3. እያንዳንዱን እርምጃ በተግባር እየገመገሙ ማሻሻል።${attSummary}
-
-ስለ **${q || "ዚህ ርዕስ"}** የበለጠ በዝርዝር፣ በምሳሌ ወይም በሰፊ ጽሑፍ እንድዘረዝርልህ የምትፈልገው ክፍል ካለ ንገረኝ።`;
+    function detectAmharicScript(text) {
+      return /[\u1200-\u137F]/.test(text || "");
     }
 
-    async function generateAssistantResponse(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
+    function buildShortPreciseFallback(userText, lang) {
+      const q = (userText || "").trim();
+      const lower = q.toLowerCase();
+      const useAm = detectAmharicScript(q) || lang === "am" || lang === "ti";
+
+      // 1. Greetings
+      if (/^(hi|hello|hey|selam|salam|good morning|good afternoon|good evening)$/i.test(lower) || /^(ሰላም|ሃይ|ታዲያስ|ሰላምታ)/.test(q)) {
+        return useAm
+          ? "ሰላም! እኔ WALIA AI ነኝ። ዛሬ በምን ልረዳህ እችላለሁ?"
+          : "Hello! I am WALIA AI. How can I help you today?";
+      }
+
+      // 2. Identity ("Who are you?")
+      if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን)/.test(q)) {
+        return useAm
+          ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት (Sovereign Data) ረዳት ነኝ። በጥያቄዎች፣ በፋይናንስና በንግድ ሃሳቦች፣ በታሪክና በጽሑፍ እረዳለሁ።"
+          : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I provide clear answers across topics while keeping user data control and supporting local languages.";
+      }
+
+      // 3. Problems Solved ("What problem do you solve?")
+      if (/\b(what problem|problem do you solve|why walia|sovereign|language barrier)\b/i.test(lower) || /(ምን ችግር|ችግር ትፈታለህ|ለምን ዋልያ|ቋንቋ)/.test(q)) {
+        return useAm
+          ? "WALIA AI በአፍሪካ የሚታዩ ዋና ዋና ችግሮችን ለመቅረፍ የተሰራ ነው፦ የዳታ ሉዓላዊነት (Sovereign Data — መረጃ በተጠቃሚው እጅ መቆየት)፣ የአነስተኛ ኔትወርክ/ኦፍላይን ፍላጎት፣ ከፍተኛ የኢንተርኔት ወጪ እና የቋንቋ እንቅፋት (Language Barrier)።"
+          : "WALIA AI addresses four core challenges across Africa: Sovereign Data (keeping user data under local control), offline and low-connectivity resilience, high internet cost friction, and local language barriers.";
+      }
+
+      // 4. Common Knowledge: History of Ethiopia
+      if (/\b(ethiopia|history of ethiopia|aksum|axum|lalibela|adwa|gondar|harar)\b/i.test(lower) || /(ኢትዮጵያ|ታሪክ|አክሱም|ላሊበላ|አድዋ|ጎንደር|ሐረር)/.test(q)) {
+        return useAm
+          ? "ኢትዮጵያ ጥንታዊ የመንግሥትነት ታሪክ፣ የራሷ ፊደልና ቀን አቆጣጠር ያላት ሀገር ናት። ከቅድመ-አክሱምና ከአክሱም ሥልጣኔ፣ ከላሊበላ ውቅር አብያተ ክርስቲያናትና ከጎንደር/ሐረር ታሪክ እስከ የካቲት 23 1888 የአድዋ ድል ድረስ የነፃነትና የባህል ቅርስ አላት።"
+          : "Ethiopia has a long continuous history shaped by ancient statecraft, its own script and calendar, Aksumite trade, Lalibela's rock-hewn churches, Gondar and Harar heritage, and the 1896 Battle of Adwa preserving sovereignty.";
+      }
+
+      // 5. Common Knowledge: Africa
+      if (/\b(africa|african union|au)\b/i.test(lower) || /(አፍሪካ|አፍሪካ ኅብረት)/.test(q)) {
+        return useAm
+          ? "አፍሪካ በ54 ሀገራት፣ በበለጸገ የተፈጥሮ ሀብት፣ በወጣት ህዝብና በሺህዎች በሚቆጠሩ ቋንቋዎች የምትታወቅ ሁለተኛዋ ትልቅ አህጉር ናት፤ በዲጂታል ኢኮኖሚ፣ በንግድና በራስ አገዝ ልማት ላይ ትገኛለች።"
+          : "Africa is the world's second-largest continent with 54 countries, rich natural and human resources, vast linguistic diversity, and growing digital and economic integration.";
+      }
+
+      // 6. Common Knowledge: America (USA / Americas)
+      if (/\b(america|united states|usa|north america|south america)\b/i.test(lower) || /(አሜሪካ|ዩኤስኤ)/.test(q)) {
+        return useAm
+          ? "አሜሪካ በሰሜንና በደቡብ አሜሪካ የተከፋፈለች ሲሆን፣ ዩናይትድ ስቴትስ (USA) በቴክኖሎጂ፣ በፋይናንስና በዓለም አቀፍ ንግድ ትልቅ ሚና ያላት የፌደራል ሪፐብሊክ ሀገር ናት።"
+          : "America spans North and South America, with the United States being a federal republic playing a major role in global technology, finance, trade, and higher education.";
+      }
+
+      // 7. Common Knowledge: Europe
+      if (/\b(europe|european union|eu)\b/i.test(lower) || /(አውሮፓ|አውሮፓ ኅብረት)/.test(q)) {
+        return useAm
+          ? "አውሮፓ በምዕራብ ዩራሺያ የምትገኝ አህጉር ሲሆን በታሪካዊ ከተሞች፣ በኢንዱስትሪ፣ በሳይንስና በአውሮፓ ኅብረት (EU) የኢኮኖሚ ትብብር ትታወቃለች።"
+          : "Europe is a continent in western Eurasia known for diverse nations, industrial and scientific innovation, cultural heritage, and economic integration through the European Union.";
+      }
+
+      // 8. Common Knowledge: Finance & Economy
+      if (/\b(finance|economy|economic|bank|banking|microfinance|loan|inflation|trade)\b/i.test(lower) || /(ፋይናንስ|ኢኮኖሚ|ባንክ|ማይክሮ|ብድር|ንግድ|ዋጋ ግሽበት)/.test(q)) {
+        return useAm
+          ? "ፋይናንስና ኢኮኖሚ የሀብት አስተዳደርን፣ የቁጠባና የብድር ፍሰትን፣ የንግድ እንቅስቃሴንና የሥራ ማስኬጃ ካፒታልን ይመለከታሉ። ለአነስተኛ ንግዶች የተረጋጋ የገንዘብ ፍሰት (cash flow) እና ተመጣጣኝ የፋይናንስ ተደራሽነት እድገትን ያፋጥናሉ።"
+          : "Finance and economics focus on capital allocation, saving and credit, trade, and cash-flow management. Reliable financial access and disciplined cash flow are key drivers of small business growth.";
+      }
+
+      // 9. Unknown / Unindexed Offline Prompt (Calm, honest, non-repetitive)
+      return useAm
+        ? "ይህ ጥያቄ በአሁኑ የአካባቢ መዝገብ ውስጥ በቀጥታ አልተካተተም። WALIA AI የቋንቋ እንቅፋትን፣ የዳታ ሉዓላዊነትን እና ዝቅተኛ የኔትወርክ ጥገኝነትን ለመቅረፍ እየተገነባ ያለ ረዳት ነው።"
+        : "This query is not directly in the current local fallback entries. WALIA AI is being built around sovereign data control, local language access, and low-connectivity resilience.";
+    }
+
+    async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
+      const promptText = (userText || "").trim() || (attachments && attachments.length ? attachments.map((a) => a.name).join(", ") : "");
+
+      // 1. Live Server Endpoint (/api/chat -> Gemini API via Vercel Env)
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: promptText,
+            history: historyBeforeThisTurn.slice(-8).map((m) => ({ role: m.role, text: m.text })),
+            lang,
+            customInstructions: customInstructions || ""
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data.reply === "string" && data.reply.trim()) {
+            return data.reply.trim();
+          }
+        }
+      } catch {
+        // Offline or network error -> proceed to local / WebLLM fallback
+      }
+
+      // 2. Browser WebLLM if available
       if (mlcEngine) {
         try {
           const langName = (LOCALES[lang] && LOCALES[lang].label) || lang;
           const sys = [
-            "You are WALIA AI, an African Sovereign AI assistant.",
-            `Respond thoroughly and naturally in ${langName} (${lang}).`,
-            customInstructions ? `User instructions: ${customInstructions}` : ""
+            "You are WALIA AI, a sovereign, local-first AI assistant for Ethiopia and Africa.",
+            "Never mention Gemini or Google.",
+            "Keep answers clear, accurate, short, and precise.",
+            `Respond in ${langName} (${lang}).`,
+            customInstructions ? `Instructions: ${customInstructions}` : ""
           ].filter(Boolean).join(" ");
 
-          const msgs = [{ role: "system", content: sys }];
-          for (const m of historyBeforeThisTurn.slice(-8)) {
-            if (m.role === "user" || m.role === "assistant") {
-              msgs.push({ role: m.role, content: m.text });
-            }
-          }
-          msgs.push({ role: "user", content: userText });
-
           const out = await mlcEngine.chat.completions.create({
-            messages: msgs,
-            temperature: 0.5,
-            max_tokens: 1024
+            messages: [
+              { role: "system", content: sys },
+              ...historyBeforeThisTurn.slice(-6).map((m) => ({ role: m.role, content: m.text })),
+              { role: "user", content: promptText }
+            ],
+            temperature: 0.4,
+            max_tokens: 450
           });
           const txt = out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content;
           if (txt && txt.trim()) return txt.trim();
         } catch {}
       }
-      return buildComprehensiveKnowledgeReply(userText, attachments, lang);
+
+      // 3. Local Short & Precise Fallback
+      return buildShortPreciseFallback(promptText, lang);
     }
 
     // =========================================================================
@@ -1695,13 +1595,6 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
           return `<h3>${inlineFormat(trimBlk.slice(4))}</h3>`;
         }
         const lines = trimBlk.split("\n");
-        if (lines.length >= 2 && lines[0].includes("|") && lines[1].includes("---")) {
-          const headers = lines[0].split("|").map((s) => s.trim()).filter(Boolean);
-          const rows = lines.slice(2).map((r) => r.split("|").map((s) => s.trim()).filter(Boolean));
-          const ths = headers.map((h) => `<th>${inlineFormat(h)}</th>`).join("");
-          const trs = rows.map((r) => `<tr>${r.map((c) => `<td>${inlineFormat(c)}</td>`).join("")}</tr>`).join("");
-          return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
-        }
         if (lines.every((l) => /^-\s+/.test(l.trim()))) {
           const lis = lines.map((l) => `<li>${inlineFormat(l.trim().replace(/^-\s+/, ""))}</li>`).join("");
           return `<ul>${lis}</ul>`;
@@ -1724,12 +1617,12 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
     }
 
     // =========================================================================
-    // 4. ENCRYPTED INDEXEDDB + LOCAL STORAGE
+    // 4. ENCRYPTED STORAGE
     // =========================================================================
     const DB_NAME = "WaliaSovereignStore";
     const STORE_NAME = "vault";
     const RECORD_ID = "walia_main_record";
-    const LS_KEY = "walia_vault_backup_v6";
+    const LS_KEY = "walia_vault_backup_v7";
 
     function openDb() {
       return new Promise((resolve, reject) => {
@@ -1818,7 +1711,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
     }
 
     // =========================================================================
-    // 5. STATE, CONVERSATIONS, ACCOUNT & VOICE WAVEFORM
+    // 5. STATE & RENDERING
     // =========================================================================
     let appState = {
       lang: "am",
@@ -1837,6 +1730,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
     let deletingConvId = null;
     let activeDropdownConvId = null;
     let isSubmittingMsg = false;
+    let isThinkingNow = false;
     let cameraMediaStream = null;
 
     let isDictating = false;
@@ -1865,9 +1759,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
     async function saveAll() {
       const pass = document.getElementById("vaultKeyField").value;
       if (!pass) {
-        try {
-          localStorage.setItem("walia_plain_session_v6", JSON.stringify(appState));
-        } catch {}
+        try { localStorage.setItem("walia_plain_session_v7", JSON.stringify(appState)); } catch {}
         return;
       }
       const rec = await encryptData(appState, pass);
@@ -2043,7 +1935,6 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
         recentEl.appendChild(row);
       });
 
-      // Clean Welcome Screen (No pre-populated topic clutter)
       const scroll = document.getElementById("messagesScroll");
       scroll.innerHTML = "";
 
@@ -2091,6 +1982,16 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
           row.appendChild(toolbar);
           scroll.appendChild(row);
         });
+
+        if (isThinkingNow) {
+          const thinkRow = document.createElement("div");
+          thinkRow.className = "msg-row";
+          const thinkBubble = document.createElement("div");
+          thinkBubble.className = "bubble assistant";
+          thinkBubble.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--navy);font-size:0.84rem;">Walia</strong><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+          thinkRow.appendChild(thinkBubble);
+          scroll.appendChild(thinkRow);
+        }
       }
       scroll.scrollTop = scroll.scrollHeight;
 
@@ -2160,6 +2061,67 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       }
     }
 
+    function speakReply(text, spokenText) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = (spokenText || text || "")
+          .replace(/[#*_`>-]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!clean) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        const targetLang = detectAmharicScript(clean) ? "am-ET" : ((LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "en-US");
+        utter.lang = targetLang;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const prefix = targetLang.split("-")[0].toLowerCase();
+        const matchVoice = voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
+        if (matchVoice) utter.voice = matchVoice;
+        utter.onend = () => {
+          if (isLiveWaveMode && recognizer) {
+            try { recognizer.start(); } catch {}
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    async function runPromptFlow(text, attsSnapshot, shouldSpeak) {
+      const conv = currentConv();
+      const historySnapshot = [...conv.messages];
+      const userBubbleText = text || attsSnapshot.map((a) => `[${a.name}]`).join(" ");
+
+      if (!conv.messages.some((m) => m.role === "user")) {
+        const titleBase = text || (attsSnapshot[0] ? attsSnapshot[0].name : "New Chat");
+        conv.title = titleBase.slice(0, 36) + (titleBase.length > 36 ? "…" : "");
+      }
+
+      conv.messages.push({ id: "u_" + Date.now(), role: "user", text: userBubbleText });
+      isThinkingNow = true;
+      renderUI();
+
+      const minDelay = new Promise((r) => setTimeout(r, 1200));
+      const [replyText] = await Promise.all([
+        generateAssistantReply(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions),
+        minDelay
+      ]);
+
+      isThinkingNow = false;
+      conv.messages.push({
+        id: "a_" + Date.now(),
+        role: "assistant",
+        text: replyText,
+        promptSource: text || userBubbleText
+      });
+
+      await saveAll();
+      renderUI();
+
+      if (shouldSpeak) {
+        speakReply(replyText, replyText);
+      }
+    }
+
     async function regenerateAt(assistantIndex) {
       if (isSubmittingMsg) return;
       const conv = currentConv();
@@ -2167,12 +2129,21 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       if (!targetMsg || !targetMsg.promptSource) return;
 
       isSubmittingMsg = true;
+      isThinkingNow = true;
       document.getElementById("sendMsgBtn").disabled = true;
+      renderUI();
+
       const priorMsgs = conv.messages.slice(0, assistantIndex);
       try {
-        targetMsg.text = await generateAssistantResponse(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions);
+        const minDelay = new Promise((r) => setTimeout(r, 1000));
+        const [nextText] = await Promise.all([
+          generateAssistantReply(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions),
+          minDelay
+        ]);
+        targetMsg.text = nextText;
         await saveAll();
       } finally {
+        isThinkingNow = false;
         isSubmittingMsg = false;
         document.getElementById("sendMsgBtn").disabled = false;
         renderUI();
@@ -2180,7 +2151,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
     }
 
     // =========================================================================
-    // 6. EVENT LISTENERS, REAL-TIME VOICE DICTATION & PWA REGISTRATION
+    // 6. EVENT LISTENERS & SPEECH RECOGNITION
     // =========================================================================
     document.getElementById("collapseSidebarBtn").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("collapsed");
@@ -2273,15 +2244,9 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
           name: f.name,
           size: f.size,
           kind: forcedKind || (f.type.startsWith("image/") ? "image" : f.type.startsWith("audio/") ? "audio" : f.type.startsWith("video/") ? "video" : "doc"),
-          previewUrl: null,
-          textContent: null
+          previewUrl: null
         };
-        if (entry.kind === "image") {
-          entry.previewUrl = URL.createObjectURL(f);
-        } else if (/\.(txt|csv|json|md)$/i.test(f.name) || f.type.startsWith("text/")) {
-          entry.kind = "text";
-          try { entry.textContent = await f.text(); } catch {}
-        }
+        if (entry.kind === "image") entry.previewUrl = URL.createObjectURL(f);
         pendingAttachments.push(entry);
       }
       renderAttachmentPreviews();
@@ -2328,8 +2293,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
         name: `photo_${Date.now()}.png`,
         size: Math.round(dataUrl.length * 0.75),
         kind: "image",
-        previewUrl: dataUrl,
-        textContent: null
+        previewUrl: dataUrl
       });
       renderAttachmentPreviews();
       stopCamera();
@@ -2345,22 +2309,22 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       renderUI();
     });
 
-    // Real-time Speech Recognition with Live Typing & Zigzag Waveform
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognizer = null;
     let baseTextBeforeSpeech = "";
+    let liveTurnTimer = null;
 
-    function updateVoiceIndicators() {
-      const strip = document.getElementById("voiceWaveStrip");
+    function updateVoiceBar() {
+      const bar = document.getElementById("voiceInlineBar");
       const micBtn = document.getElementById("micInputBtn");
       const waveBtn = document.getElementById("waveModeBtn");
-      const label = document.getElementById("voiceWaveLabel");
+      const label = document.getElementById("voiceInlineLabel");
 
       if (isDictating || isLiveWaveMode) {
-        strip.classList.add("active");
-        label.textContent = isLiveWaveMode ? "Live Voice Conversation — Listening..." : "Recording voice... speaking types directly below";
+        bar.classList.add("active");
+        label.textContent = isLiveWaveMode ? "Live Voice Conversation — Listening..." : "Voice recording — speaking...";
       } else {
-        strip.classList.remove("active");
+        bar.classList.remove("active");
       }
 
       micBtn.classList.toggle("recording", isDictating);
@@ -2368,9 +2332,13 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
     }
 
     function stopAllVoice() {
+      clearTimeout(liveTurnTimer);
       isDictating = false;
       isLiveWaveMode = false;
-      updateVoiceIndicators();
+      updateVoiceBar();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
       if (recognizer) {
         try { recognizer.stop(); } catch {}
       }
@@ -2396,13 +2364,27 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
           baseTextBeforeSpeech = (baseTextBeforeSpeech ? baseTextBeforeSpeech + " " : "") + finalized.trim();
         }
         const ta = document.getElementById("messageInput");
-        const combined = [baseTextBeforeSpeech, interim.trim()].filter(Boolean).join(" ");
-        ta.value = combined;
+        ta.value = [baseTextBeforeSpeech, interim.trim()].filter(Boolean).join(" ");
         autoExpandTextarea();
 
-        if (isLiveWaveMode && finalized.trim()) {
-          stopAllVoice();
-          document.getElementById("composerForm").requestSubmit();
+        if (isLiveWaveMode && ta.value.trim()) {
+          clearTimeout(liveTurnTimer);
+          liveTurnTimer = setTimeout(async () => {
+            const spoken = ta.value.trim();
+            if (!spoken || isSubmittingMsg) return;
+            ta.value = "";
+            baseTextBeforeSpeech = "";
+            autoExpandTextarea();
+            try { recognizer.stop(); } catch {}
+            isSubmittingMsg = true;
+            document.getElementById("sendMsgBtn").disabled = true;
+            try {
+              await runPromptFlow(spoken, [], true);
+            } finally {
+              isSubmittingMsg = false;
+              document.getElementById("sendMsgBtn").disabled = false;
+            }
+          }, 950);
         }
       };
 
@@ -2411,27 +2393,30 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       };
 
       recognizer.onend = () => {
-        if (isDictating || isLiveWaveMode) {
+        if (isLiveWaveMode && !isSubmittingMsg) {
+          try { recognizer.start(); } catch {}
+        } else if (isDictating) {
           try { recognizer.start(); } catch { stopAllVoice(); }
         } else {
-          updateVoiceIndicators();
+          updateVoiceBar();
         }
       };
     }
 
     function startVoiceCapture(liveConversation) {
       if (!recognizer) {
-        notify("Voice dictation is not supported in this browser.");
+        notify("Voice recognition is not supported in this browser.");
         return;
       }
       if ((liveConversation && isLiveWaveMode) || (!liveConversation && isDictating)) {
         stopAllVoice();
         return;
       }
+      stopAllVoice();
       baseTextBeforeSpeech = document.getElementById("messageInput").value.trim();
       isDictating = !liveConversation;
       isLiveWaveMode = Boolean(liveConversation);
-      updateVoiceIndicators();
+      updateVoiceBar();
       recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
       try { recognizer.start(); } catch {}
     }
@@ -2453,7 +2438,14 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       e.preventDefault();
       if (isSubmittingMsg) return;
 
-      if (isDictating || isLiveWaveMode) stopAllVoice();
+      const speakAfter = isLiveWaveMode;
+      if (isDictating || isLiveWaveMode) {
+        clearTimeout(liveTurnTimer);
+        isDictating = false;
+        isLiveWaveMode = false;
+        updateVoiceBar();
+        if (recognizer) { try { recognizer.stop(); } catch {} }
+      }
 
       const ta = document.getElementById("messageInput");
       const text = ta.value.trim();
@@ -2462,8 +2454,6 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       isSubmittingMsg = true;
       document.getElementById("sendMsgBtn").disabled = true;
 
-      const conv = currentConv();
-      const historySnapshot = [...conv.messages];
       const attsSnapshot = [...pendingAttachments];
       pendingAttachments = [];
       renderAttachmentPreviews();
@@ -2472,28 +2462,12 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       baseTextBeforeSpeech = "";
       autoExpandTextarea();
 
-      const userBubbleText = text || attsSnapshot.map((a) => `[${a.name}]`).join(" ");
-      if (!conv.messages.some((m) => m.role === "user")) {
-        const titleBase = text || (attsSnapshot[0] ? attsSnapshot[0].name : "New Chat");
-        conv.title = titleBase.slice(0, 36) + (titleBase.length > 36 ? "…" : "");
+      try {
+        await runPromptFlow(text, attsSnapshot, speakAfter);
+      } finally {
+        isSubmittingMsg = false;
+        document.getElementById("sendMsgBtn").disabled = false;
       }
-
-      conv.messages.push({ id: "u_" + Date.now(), role: "user", text: userBubbleText });
-      renderUI();
-
-      const replyText = await generateAssistantResponse(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions);
-
-      conv.messages.push({
-        id: "a_" + Date.now(),
-        role: "assistant",
-        text: replyText,
-        promptSource: text || userBubbleText
-      });
-
-      await saveAll();
-      isSubmittingMsg = false;
-      document.getElementById("sendMsgBtn").disabled = false;
-      renderUI();
     });
 
     document.getElementById("saveNoteAction").addEventListener("click", async () => {
@@ -2539,7 +2513,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
 
     document.getElementById("deleteAccountBtn").addEventListener("click", async () => {
       await clearVault();
-      try { localStorage.removeItem("walia_plain_session_v6"); } catch {}
+      try { localStorage.removeItem("walia_plain_session_v7"); } catch {}
       const fresh = newBlankConv();
       appState.conversations = [fresh];
       appState.activeConvId = fresh.id;
@@ -2617,7 +2591,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
 
     document.getElementById("clearLocalBtn").addEventListener("click", async () => {
       await clearVault();
-      try { localStorage.removeItem("walia_plain_session_v6"); } catch {}
+      try { localStorage.removeItem("walia_plain_session_v7"); } catch {}
       const fresh = newBlankConv();
       appState.conversations = [fresh];
       appState.activeConvId = fresh.id;
@@ -2637,7 +2611,7 @@ Tell me which part of **${q || "this topic"}** you would like me to expand into 
       const existing = await loadVault();
       if (!existing) {
         try {
-          const plainRaw = localStorage.getItem("walia_plain_session_v6");
+          const plainRaw = localStorage.getItem("walia_plain_session_v7");
           if (plainRaw) {
             const parsed = JSON.parse(plainRaw);
             appState = { ...appState, ...parsed };
