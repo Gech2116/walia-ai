@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WALIA AI — African Sovereign Intelligence (MVP Demo)</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --panel: #121b24;
+      --panel-2: #182430;
+      --text: #eef4f8;
+      --muted: #9eb0c2;
+      --accent: #10b981;
+      --accent-2: #059669;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #263647;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .badge.ok { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .badge.off { border-color: rgba(245,158,11,0.5); color: #fcd34d; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 325px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    select, input, button, textarea {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #04130d;
+      border: none;
+    }
+
+    button.primary:hover { background: var(--accent-2); color: #fff; }
+
+    button.secondary:hover { background: #213243; }
+
+    button.danger {
+      background: rgba(239,68,68,0.14);
+      border-color: rgba(239,68,68,0.45);
+      color: #fca5a5;
+    }
+
+    .row-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.25);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .chat-card {
+      display: flex;
+      flex-direction: column;
+      height: 640px;
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .msg .meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip:hover { color: #fff; border-color: var(--accent); }
+
+    .composer {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: 1.05rem;
+    }
+
+    .send-btn {
+      width: auto;
+      padding: 0 18px;
+      height: 42px;
+    }
+
+    .vault-preview {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      word-break: break-all;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      max-height: 90px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>WALIA AI</h1>
+        <p>African Sovereign AI Infrastructure · Offline-First · Encrypted Local Vault · Pan-African MVP</p>
+      </div>
+      <div class="badges">
+        <span id="netBadge" class="badge">Checking Network...</span>
+        <span id="modeBadge" class="badge ok">Mode: Offline-First</span>
+        <span class="badge ok">AES-GCM Local Vault</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left Controls: Language, Mode, Encryption Vault -->
+      <aside class="card">
+        <h2>Sovereign Controls</h2>
+
+        <label for="langSelect">Language / Afaan / ቋንቋ</label>
+        <select id="langSelect">
+          <option value="am">አማርኛ (Amharic — Ethiopia)</option>
+          <option value="om">Afaan Oromo (Oromia / Ethiopia)</option>
+          <option value="ti">ትግርኛ (Tigrinya — Ethiopia/Eritrea)</option>
+          <option value="sw">Kiswahili (Kenya / East Africa)</option>
+          <option value="zu">isiZulu (South Africa)</option>
+          <option value="ha">Hausa (Nigeria / West Africa)</option>
+          <option value="yo">Yorùbá (Nigeria / West Africa)</option>
+          <option value="en">English (Pan-African)</option>
+        </select>
+
+        <label for="modeSelect">Connectivity Mode</label>
+        <select id="modeSelect">
+          <option value="offline">Offline-First (Zero Data Cost / On-Device)</option>
+          <option value="hybrid">Hybrid Mode (Local Vault + Optional Live Check)</option>
+        </select>
+
+        <label for="pinInput">Local Vault Passcode (AES-256-GCM)</label>
+        <input id="pinInput" type="password" value="walia2027" placeholder="Enter local encryption key" />
+
+        <div class="row-btns">
+          <button id="unlockBtn" class="secondary" type="button">Unlock / Save</button>
+          <button id="clearBtn" class="danger" type="button">Wipe Vault</button>
+        </div>
+
+        <button id="toggleCipherBtn" class="secondary" style="margin-top:8px;" type="button">
+          Inspect Encrypted Vault Payload
+        </button>
+        <div id="cipherBox" class="vault-preview" style="display:none;"></div>
+
+        <div class="status-box">
+          <strong>Privacy Guarantee:</strong> Chats are encrypted client-side in your browser's <code>IndexedDB</code>. No external corporate server receives your private messages.
+        </div>
+      </aside>
+
+      <!-- Right Main Workspace: Multilingual Voice + Text Assistant -->
+      <main class="card chat-card">
+        <h2 id="workspaceTitle">WALIA AI Sovereign Assistant</h2>
+
+        <div id="quickPrompts" class="quick-prompts"></div>
+
+        <div id="chatLog" class="chat-log"></div>
+
+        <form id="chatForm" class="composer">
+          <button id="micBtn" class="icon-btn secondary" type="button" title="Voice Input">🎤</button>
+          <input id="promptInput" type="text" placeholder="Ask in your language..." autocomplete="off" />
+          <button class="send-btn primary" type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXTENSIBLE PAN-AFRICAN LANGUAGE PACKS
+    // =========================================================================
+    const LANGUAGES = {
+      am: {
+        name: "አማርኛ",
+        speechCode: "am-ET",
+        placeholder: "በአማርኛ ጻፉ ወይም በድምጽ ይጠይቁ (ለምሳሌ፡ ግላዊነት፣ ኦፍላይን AI)...",
+        greeting: "ሰላም! ወደ WALIA AI እንኳን በደህና መጡ። ይህ ፕሮቶታይፕ የአፍሪካ ማህበረሰቦች መረጃቸውን ወደ ውጭ ሰርቨር ሳይልኩ በመሳሪያቸው በሚስጥር (AES-GCM) እየጠበቁ በኦፍላይን እና በሃይብሪድ ሁኔታ እንዴት እንደሚሰራ ያሳያል።",
+        prompts: [
+          "ዋሊያ AI ምንድነው?",
+          "መረጃዬ እንዴት ነው የሚጠበቀው?",
+          "ኦፍላይን እንዴት ይሰራል?",
+          "የአፍሪካ ቋንቋዎች እንዴት ይካተታሉ?"
+        ],
+        answers: {
+          default: (q, mode) => `ጥያቄዎ፡ "${q}"\n\nበ ${mode.toUpperCase()} ሁኔታ እየሰራሁ ነው። WALIA AI በኢትዮጵያ ተጀምሮ ወደ ሌሎች የአፍሪካ ሀገራት የሚሰፋ ክፍት (Open-Source)፣ ኦፍላይን (Offline-first) እና የመረጃ ሉዓላዊነትን (Data Sovereignty) የሚጠብቅ የ AI መሰረተ ልማት ነው።`,
+          privacy: "የግል ውይይቶችዎ በብራውዘርዎ ውስጥ በ AES-GCM (256-bit) ተመስጠረው በ IndexedDB ይቀመጣሉ። ወደ ውጭ ሰርቨር አይላኩም፤ የራስዎን Passcode ካላስገቡ በቀር አይነበቡም።",
+          offline: "ሞዴሉ እና የአካባቢ መረጃ ፓኬጆች በመሳሪያዎ ከተቀመጡ በኋላ ኢንተርኔት ቢቋረጥም የውይይት እና የምክር አገልግሎት ይሰጣሉ። ኢንተርኔት የሚያስፈልገው ለመጀመሪያ ማውረድ፣ ለማዘመን ወይም ተጠቃሚው ሲመርጥ ለቀጥታ (Live) መረጃ ብቻ ነው።",
+          languages: "አሁን በ MVP ላይ አማርኛ፣ አፋን ኦሮሞ፣ ትግርኛ፣ ስዋሂሊ፣ አይሲዙሉ፣ ሃውሳ፣ ዮሩባ እና እንግሊዝኛ ተካተዋል። የመጀመሪያው ትኩረት በተመረጡ ቋንቋዎች ጠንካራ መሰረት መጣል እና ቀስ በቀስ ወደ ተጨማሪ የአፍሪካ ቋንቋዎች ማስፋት ነው።"
+        }
+      },
+      om: {
+        name: "Afaan Oromo",
+        speechCode: "om-ET",
+        placeholder: "Afaan Oromootiin barreessi ykn sagaleedhaan gaafadhu...",
+        greeting: "Akkam! gara WALIA AI baga nagaan dhuftan. Odeeffannoon keessan gara sarvarii alaa utuu hin ergamin meeshaa keessan keessatti eegamaa (Encrypted) akka hojjetu agarsiisa MVP kanaati.",
+        prompts: [
+          "WALIA AI maali?",
+          "Odeeffannoon koo akkamitti eegama?",
+          "Offline akkamitti hojjeta?",
+          "Afaanota Afrikaa biroo akkamitti dabalama?"
+        ],
+        answers: {
+          default: (q, mode) => `Gaaffii keessan: "${q}"\n\nHaala ${mode.toUpperCase()} keessatti hojjetaa jira. WALIA AI bu'uuraalee AI banaa (Open-Source) kan hawaasni Afrikaa gatii interneetii qaala'aa fi dhiibbaa sarvarii alaa malee afaan ofiitiin akka fayyadamu dandeessisuudha.`,
+          privacy: "Haasawwan keessan AES-GCM encryption fayyadamuun IndexedDB meeshaa keessanii keessatti kuufamu. Gara sarvarii alaa hin ergaman.",
+          offline: "Erga meeshaa keessan irratti buufamee booda interneetiin yoo cite illee tajaajila bu'uuraa kenna. Interneetiin kan barbaachisu yeroo jalqabaa buufachuuf, update gochuuf ykn odeeffannoo kallattii (live) yoo filattan qofaadha.",
+          languages: "Afaan Amaaraa, Afaan Oromoo, Afaan Tigiree, Kiswahili, isiZulu, Hausa, Yorùbá fi English hammateera. Tartibaan afaanota Afrikaa dabalataa hammachuuf ni danda'ama."
+        }
+      },
+      ti: {
+        name: "ትግርኛ",
+        speechCode: "ti-ET",
+        placeholder: "ብትግርኛ ጽሓፍ ወይ ብድምጺ ሕተት...",
+        greeting: "ሰላም! ናብ WALIA AI ብደሓን መጻእኩም። እዚ ፕሮቶታይፕ ሓበሬታኹም ናብ ወጻኢ ሰርቨር ከይሰደደ ኣብ መሳርሒኹም ብምስጢር (AES-GCM) እናተዓቀበ ብኦፍላይንን ሃይብሪድን ከመይ ከም ዝሰርሕ የርኢ።",
+        prompts: [
+          "WALIA AI እንታይ እዩ?",
+          "ሓበሬታይ ብኸመይ ይዕቀብ?",
+          "Offline ብኸመይ ይሰርሕ?",
+          "ካልኦት ቋንቋታት ኣፍሪቃ ይውሰኹ ድዮም?"
+        ],
+        answers: {
+          default: (q, mode) => `ሕቶኹም: "${q}"\n\nኣብ ${mode.toUpperCase()} ኩነታት ይሰርሕ ኣሎ። WALIA AI ኣብ ኢትዮጵያ ጀሚሩ ናብ ካልኦት ሃገራት ኣፍሪቃ ዝዝርጋሕ ክፉት (Open-Source)፣ ኦፍላይንን ናይ ሓበሬታ ልዑላውነት ዝሕሉን ናይ AI መሰረተ ልምዓት እዩ።`,
+          privacy: "ዝርርባትኩም ኣብ ብራውዘርኩም ብ AES-GCM (256-bit) ተመስጢሩ ኣብ IndexedDB ይዕቀብ። ናብ ወጻኢ ሰርቨር ኣይለኣኽን።",
+          offline: "ሞዴልን ናይ ከባቢ ሓበሬታ ፓኬጃትን ኣብ መሳርሒኹም ምስ ተቐመጡ ኢንተርነት እንተተቋረጸ እውን ይሰርሕ እዩ።",
+          languages: "ኣብዚ MVP ኣምሓርኛ፣ ኦሮምኛ፣ ትግርኛ፣ ስዋሂሊ፣ ኣይሲዙሉ፣ ሃውሳ፣ ዮሩባን እንግሊዝኛን ተካቲቶም ኣለዉ።"
+        }
+      },
+      sw: {
+        name: "Kiswahili",
+        speechCode: "sw-KE",
+        placeholder: "Uliza kwa Kiswahili au tumia sauti (Kenya / Afrika Mashariki)...",
+        greeting: "Karibu WALIA AI MVP. Hii ni sampuli ya miundombinu ya AI iliyo huru, inayofanya kazi nje ya mtandao (offline) na kuhifadhi data kwa usimbaji wa AES-GCM kwenye kifaa chako.",
+        prompts: ["WALIA AI ni nini?", "Data yangu inalindwaje?", "Hali ya offline hufanyaje kazi?", "Lugha nyingine za Afrika zitaongezwa?"],
+        answers: {
+          default: (q, mode) => `Swali lako: "${q}" [${mode.toUpperCase()}] — WALIA AI inalenga kujenga miundombinu ya AI ya kijamii barani Afrika bila kutegemea seva za nje au gharama za intaneti zisizokatika.`,
+          privacy: "Mazungumzo yamesimbwa kwa AES-GCM na kuhifadhiwa ndani ya kifaa chako kupitia IndexedDB bila kutumwa kwenye seva za nje.",
+          offline: "Baada ya kupakua vifurushi vya ndani, huduma za msingi hufanya kazi hata bila intaneti.",
+          languages: "Inajumuisha lugha mbalimbali za Kiafrika (Amharic, Afaan Oromo, Tigrinya, Kiswahili, isiZulu, Hausa, Yorùbá) na inaweza kupanuliwa kwa awamu."
+        }
+      },
+      zu: {
+        name: "isiZulu",
+        speechCode: "zu-ZA",
+        placeholder: "Buza ngesiZulu noma sebenzisa izwi (South Africa)...",
+        greeting: "Siyakwamukela ku-WALIA AI MVP. Lokhu kukhombisa ingqalasizinda ye-AI evulekile esebenza ngaphandle kwe-inthanethi (offline) futhi egcina idatha ngokuvikeleka kwe-AES-GCM kudivayisi yakho.",
+        prompts: ["Kuyini i-WALIA AI?", "Idatha yami ivikelwa kanjani?", "Isebenza kanjani i-offline?", "Ezinye izilimi zase-Afrika zizofakwa?"],
+        answers: {
+          default: (q, mode) => `Umbuzo wakho: "${q}" [${mode.toUpperCase()}] — I-WALIA AI yakhelwe ukuxhasa imiphakathi yase-Afrika ngengqalasizinda ye-AI evulekile, engaphansi kolawulo lwendawo.`,
+          privacy: "Izingxoxo zigcinwa zibethelwe nge-AES-GCM ku-IndexedDB kudivayisi yakho futhi azithunyelwa kumaseva angaphandle.",
+          offline: "Uma izinsiza zendawo sezifakiwe kudivayisi, ukusebenza okuyinhloko kuyaqhubeka ngisho kungekho i-inthanethi.",
+          languages: "Ihlanganisa izilimi ezahlukene zase-Afrika futhi inwetshwa ngokwezigaba."
+        }
+      },
+      ha: {
+        name: "Hausa",
+        speechCode: "ha-NG",
+        placeholder: "Yi tambaya da Hausa ko ka yi amfani da murya (West Africa)...",
+        greeting: "Barka da zuwa WALIA AI MVP. Wannan gwaji yana nuna tsarin AI mai zaman kansa wanda ke aiki ba tare da intanet kullum ba kuma yana boye bayanai a na'urarka.",
+        prompts: ["Menene WALIA AI?", "Ta yaya ake kare bayanaina?", "Yaya offline yake aiki?", "Za a kara wasu yarukan Afirka?"],
+        answers: {
+          default: (q, mode) => `Tambayarka: "${q}" [${mode.toUpperCase()}] — WALIA AI na gina ababen more rayuwa na AI na al'ummomin Afirka tare da kiyaye mallakar bayanai.`,
+          privacy: "Ana rufe bayanai da AES-GCM a cikin na'urarka ta IndexedDB ba tare da aikawa zuwa uwar garken waje ba.",
+          offline: "Yana aiki ba tare da intanet na dindindin ba bayan an sauke kayan aiki na cikin gida.",
+          languages: "Ana iya kara yarukan Afirka daban-daban cikin sauki a matakai."
+        }
+      },
+      yo: {
+        name: "Yorùbá",
+        speechCode: "yo-NG",
+        placeholder: "Beere ni Yorùbá tabi lo ohun (West Africa)...",
+        greeting: "Kaabo si WALIA AI MVP. Àpẹẹrẹ yii fihan amayederun AI ti o le ṣiṣẹ laisi intanẹẹti nigbagbogbo ati pẹlu aabo data lori ẹrọ rẹ.",
+        prompts: ["Kini WALIA AI?", "Bawo ni a ṣe n daabobo data mi?", "Bawo ni offline ṣe n ṣiṣẹ?", "A le fi awọn ede Afirika miran kun?"],
+        answers: {
+          default: (q, mode) => `Ìbéèrè rẹ: "${q}" [${mode.toUpperCase()}] — WALIA AI n kọ amayederun AI ti o jẹ ti awujọ Afirika pẹlu iṣakoso data agbegbe.`,
+          privacy: "A fi AES-GCM pa data mọ sinu IndexedDB lori ẹrọ rẹ laisi fifiranṣẹ si olupin ita.",
+          offline: "Lẹhin igbasilẹ awọn faili agbegbe, o le ṣiṣẹ laisi intanẹẹti deede.",
+          languages: "A le fi awọn ede Afirika miran kun ni irọrun ni awọn ipele."
+        }
+      },
+      en: {
+        name: "English",
+        speechCode: "en-US",
+        placeholder: "Ask in English or use voice (e.g., privacy, offline mode, languages)...",
+        greeting: "Welcome to WALIA AI MVP. This interactive prototype demonstrates local-first, AES-GCM encrypted storage and offline/hybrid behavior designed for African communities across regions.",
+        prompts: [
+          "What is WALIA AI?",
+          "How is my data protected?",
+          "How does offline mode work?",
+          "How are African languages added?"
+        ],
+        answers: {
+          default: (q, mode) => `Your query: "${q}"\n\nRunning in ${mode.toUpperCase()} mode. WALIA AI is an open-source, offline-first, data-sovereign AI infrastructure starting in Ethiopia and expanding across Africa so communities can access and govern AI in local languages without surrendering data to external servers or paying recurring cloud costs.`,
+          privacy: "Messages are encrypted client-side using AES-GCM (256-bit) with your passcode and stored locally in IndexedDB—never transmitted to external servers in this demo.",
+          offline: "Once local models and knowledge packs are stored on-device, core inference works without continuous internet. Connectivity is only needed for initial downloads, updates, or optional live lookups.",
+          languages: "This MVP includes Amharic, Afaan Oromo, Tigrinya, Kiswahili, isiZulu, Hausa, Yorùbá, and English, using a phased rollout so languages are added responsibly without overpromising."
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. INDEXEDDB + AES-GCM ENCRYPTED LOCAL VAULT
+    // =========================================================================
+    const DB_NAME = "WaliaAIVaultDB";
+    const STORE_NAME = "encrypted_chats";
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deriveKey(passcode, saltBytes) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passcode || "walia2027"),
+        { name: "PBKDF2" },
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: 100000, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptMessages(messages, passcode) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(passcode, salt);
+      const encoded = new TextEncoder().encode(JSON.stringify(messages));
+      const cipherBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+      return {
+        id: "session_main",
+        salt: Array.from(salt),
+        iv: Array.from(iv),
+        ciphertext: Array.from(new Uint8Array(cipherBuffer)),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    async function decryptRecord(record, passcode) {
+      const salt = new Uint8Array(record.salt);
+      const iv = new Uint8Array(record.iv);
+      const data = new Uint8Array(record.ciphertext);
+      const key = await deriveKey(passcode, salt);
+      const plainBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+      return JSON.parse(new TextDecoder().decode(plainBuffer));
+    }
+
+    async function saveVaultRecord(record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getVaultRecord() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get("session_main");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function wipeVaultRecord() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete("session_main");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // =========================================================================
+    // 3. APP STATE & RESPONSE GENERATOR
+    // =========================================================================
+    let currentLang = "am";
+    let currentMode = "offline";
+    let messages = [];
+
+    const langSelect = document.getElementById("langSelect");
+    const modeSelect = document.getElementById("modeSelect");
+    const pinInput = document.getElementById("pinInput");
+    const promptInput = document.getElementById("promptInput");
+    const chatLog = document.getElementById("chatLog");
+    const quickPrompts = document.getElementById("quickPrompts");
+    const netBadge = document.getElementById("netBadge");
+    const modeBadge = document.getElementById("modeBadge");
+    const cipherBox = document.getElementById("cipherBox");
+
+    function updateNetBadge() {
+      if (navigator.onLine) {
+        netBadge.textContent = "Browser Network: Online";
+        netBadge.className = "badge ok";
+      } else {
+        netBadge.textContent = "Browser Network: Offline";
+        netBadge.className = "badge off";
+      }
+    }
+
+    function updateModeBadge() {
+      modeBadge.textContent = currentMode === "offline" ? "Mode: Offline-First" : "Mode: Hybrid";
+      modeBadge.className = currentMode === "offline" ? "badge ok" : "badge";
+    }
+
+    function generateReply(query, langCode, mode) {
+      const pack = LANGUAGES[langCode] || LANGUAGES.en;
+      const lower = query.toLowerCase();
+      if (lower.includes("privacy") || lower.includes("ሚስጥር") || lower.includes("ሓበሬታይ") || lower.includes("data") || lower.includes("eega") || lower.includes("encrypt") || lower.includes("idatha") || lower.includes("bayanai")) {
+        return pack.answers.privacy;
+      }
+      if (lower.includes("offline") || lower.includes("ኦፍላይን") || lower.includes("internet") || lower.includes("ኢንተርኔት") || lower.includes("inthanethi") || lower.includes("intanet")) {
+        return pack.answers.offline;
+      }
+      if (lower.includes("language") || lower.includes("ቋንቋ") || lower.includes("ቋንቋታት") || lower.includes("afaan") || lower.includes("lugha") || lower.includes("izilimi") || lower.includes("yarukan") || lower.includes("ede")) {
+        return pack.answers.languages;
+      }
+      return pack.answers.default(query, mode);
+    }
+
+    function speakText(text, langCode) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = (LANGUAGES[langCode] && LANGUAGES[langCode].speechCode) || "en-US";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderQuickPrompts() {
+      const pack = LANGUAGES[currentLang] || LANGUAGES.en;
+      promptInput.placeholder = pack.placeholder;
+      quickPrompts.innerHTML = "";
+      pack.prompts.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = p;
+        btn.onclick = () => {
+          promptInput.value = p;
+          document.getElementById("chatForm").requestSubmit();
+        };
+        quickPrompts.appendChild(btn);
+      });
+    }
+
+    function renderMessages() {
+      chatLog.innerHTML = "";
+      messages.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = `msg ${m.role}`;
+        div.textContent = m.text;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.innerHTML = `<span>${m.role === "user" ? "You" : "WALIA AI"} · ${m.lang.toUpperCase()}</span><span>${m.time}</span>`;
+
+        if (m.role === "bot") {
+          const ttsBtn = document.createElement("button");
+          ttsBtn.type = "button";
+          ttsBtn.className = "chip";
+          ttsBtn.style.padding = "2px 8px";
+          ttsBtn.textContent = "🔊 Listen";
+          ttsBtn.onclick = () => speakText(m.text, m.lang);
+          meta.appendChild(ttsBtn);
+        }
+
+        div.appendChild(meta);
+        chatLog.appendChild(div);
+      });
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function persistEncrypted() {
+      const record = await encryptMessages(messages, pinInput.value);
+      await saveVaultRecord(record);
+      if (cipherBox.style.display !== "none") {
+        cipherBox.textContent = JSON.stringify(record.ciphertext.slice(0, 80)) + "... [AES-GCM Encrypted]";
+      }
+    }
+
+    async function addTurn(userText) {
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      messages.push({ role: "user", text: userText, lang: currentLang, time });
+      const botText = generateReply(userText, currentLang, currentMode);
+      messages.push({ role: "bot", text: botText, lang: currentLang, time });
+      renderMessages();
+      await persistEncrypted();
+    }
+
+    // =========================================================================
+    // 4. EVENT LISTENERS (Form, Voice, Vault, Language, Mode)
+    // =========================================================================
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = promptInput.value.trim();
+      if (!text) return;
+      promptInput.value = "";
+      await addTurn(text);
+    });
+
+    langSelect.addEventListener("change", () => {
+      currentLang = langSelect.value;
+      renderQuickPrompts();
+    });
+
+    modeSelect.addEventListener("change", () => {
+      currentMode = modeSelect.value;
+      updateModeBadge();
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", async () => {
+      const rec = await getVaultRecord();
+      if (!rec) {
+        await persistEncrypted();
+        alert("New encrypted vault initialized.");
+        return;
+      }
+      try {
+        messages = await decryptRecord(rec, pinInput.value);
+        renderMessages();
+        alert("Vault unlocked successfully.");
+      } catch {
+        alert("Incorrect passcode for existing encrypted vault.");
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", async () => {
+      await wipeVaultRecord();
+      const pack = LANGUAGES[currentLang] || LANGUAGES.en;
+      messages = [{
+        role: "bot",
+        text: pack.greeting,
+        lang: currentLang,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      }];
+      renderMessages();
+      await persistEncrypted();
+    });
+
+    document.getElementById("toggleCipherBtn").addEventListener("click", async () => {
+      if (cipherBox.style.display === "none") {
+        const rec = await getVaultRecord();
+        cipherBox.style.display = "block";
+        cipherBox.textContent = rec
+          ? JSON.stringify(rec.ciphertext.slice(0, 90)) + "... (Encrypted AES-GCM bytes stored in IndexedDB)"
+          : "No encrypted record yet.";
+      } else {
+        cipherBox.style.display = "none";
+      }
+    });
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById("micBtn");
+    if (SpeechRec) {
+      const recog = new SpeechRec();
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+
+      micBtn.addEventListener("click", () => {
+        recog.lang = (LANGUAGES[currentLang] && LANGUAGES[currentLang].speechCode) || "en-US";
+        micBtn.textContent = "⏺️";
+        recog.start();
+      });
+
+      recog.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        promptInput.value = transcript;
+        micBtn.textContent = "🎤";
+        document.getElementById("chatForm").requestSubmit();
+      };
+
+      recog.onerror = () => { micBtn.textContent = "🎤"; };
+      recog.onend = () => { micBtn.textContent = "🎤"; };
+    } else {
+      micBtn.title = "Voice recognition not supported in this browser";
+    }
+
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+
+    (async function init() {
+      updateNetBadge();
+      updateModeBadge();
+      renderQuickPrompts();
+
+      const existing = await getVaultRecord();
+      if (existing) {
+        try {
+          messages = await decryptRecord(existing, pinInput.value);
+        } catch {
+          const pack = LANGUAGES[currentLang];
+          messages = [{
+            role: "bot",
+            text: "Encrypted vault found. Enter your passcode on the left and click 'Unlock / Save' to decrypt past chats, or continue chatting.",
+            lang: currentLang,
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          }];
+        }
+      } else {
+        const pack = LANGUAGES[currentLang];
+        messages = [{
+          role: "bot",
+          text: pack.greeting,
+          lang: currentLang,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        }];
+        await persistEncrypted();
+      }
+      renderMessages();
+    })();
+  </script>
+</body>
+</html>
