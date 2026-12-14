@@ -1,0 +1,10 @@
+{
+  "name": "WALIA AI",
+  "short_name": "WALIA AI",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f294a",
+  "description": "WALIA AI — African Sovereign AI Interface (Local AI Mode & Basic Offline Mode)"
+}
