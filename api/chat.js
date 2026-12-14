@@ -28,7 +28,7 @@ function buildSystemInstruction(lang, customInstructions) {
 function normalizeHistory(history) {
   if (!Array.isArray(history)) return [];
   return history
-    .slice(-12)
+    .slice(-10)
     .filter((item) => item && typeof item.text === "string" && item.text.trim())
     .map((item) => ({
       role: item.role === "assistant" ? "model" : "user",
@@ -36,18 +36,35 @@ function normalizeHistory(history) {
     }));
 }
 
-async function callGeminiModel(modelName, apiKey, payload, apiVersion = "v1beta") {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function requestModel(modelName, apiKey, payload, apiVersion = "v1beta") {
   const cleanModel = String(modelName || "").replace(/^models\//, "").trim();
-  const endpoint = `https://generativelanguage.googleapis.com/${apiVersion}/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/${apiVersion}/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      const isTransient = [429, 500, 502, 503, 504].includes(response.status);
 
-  const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, data };
+      if (response.ok || !isTransient || attempt === 2) {
+        return { ok: response.ok, status: response.status, data };
+      }
+      await sleep(350 * attempt);
+    } catch (err) {
+      if (attempt === 2) {
+        return { ok: false, status: 503, data: { error: { message: err?.message || "Network error" } } };
+      }
+      await sleep(350 * attempt);
+    }
+  }
+
+  return { ok: false, status: 503, data: {} };
 }
 
 export default async function handler(req, res) {
@@ -55,10 +72,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed. Use POST." });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return res.status(500).json({
-      error: "Missing GEMINI_API_KEY environment variable in Vercel."
+      error: "Missing GEMINI_API_KEY in Vercel Environment Variables."
     });
   }
 
@@ -70,71 +87,3 @@ export default async function handler(req, res) {
     const historyContents = normalizeHistory(body.history);
 
     if (!message) {
-      return res.status(400).json({ error: "Message is required." });
-    }
-
-    const payload = {
-      systemInstruction: {
-        parts: [{ text: buildSystemInstruction(lang, customInstructions) }]
-      },
-      contents: [
-        ...historyContents,
-        { role: "user", parts: [{ text: message }] }
-      ],
-      generationConfig: {
-        temperature: 0.5,
-        maxOutputTokens: 1024
-      }
-    };
-
-    const candidateModels = [
-      process.env.GEMINI_MODEL,
-      "gemini-3.8-flash",
-      "gemini-3.5-flash",
-      "gemini-3.8",
-      "gemini-3.5",
-      "gemini-3.8-pro",
-      "gemini-3.5-pro",
-      "gemini-flash-latest",
-      "gemini-pro-latest"
-    ].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
-
-    let lastStatus = 500;
-    let lastError = "Failed to get response from model.";
-
-    for (const modelName of candidateModels) {
-      let attempt = await callGeminiModel(modelName, apiKey, payload, "v1beta");
-      if (!attempt.ok && attempt.status === 404) {
-        attempt = await callGeminiModel(modelName, apiKey, payload, "v1");
-      }
-
-      if (attempt.ok) {
-        const parts = attempt.data?.candidates?.[0]?.content?.parts || [];
-        const reply = parts
-          .map((p) => (typeof p?.text === "string" ? p.text : ""))
-          .join("")
-          .trim();
-
-        if (reply) {
-          return res.status(200).json({ reply, modelUsed: modelName });
-        }
-        lastStatus = 502;
-        lastError = "Empty response received from model.";
-        continue;
-      }
-
-      lastStatus = attempt.status;
-      lastError = attempt.data?.error?.message || `Model ${modelName} failed (${attempt.status}).`;
-
-      if (attempt.status !== 404 && !/not found/i.test(lastError)) {
-        break;
-      }
-    }
-
-    return res.status(lastStatus).json({ error: lastError });
-  } catch (err) {
-    return res.status(500).json({
-      error: err?.message || "Unexpected server error in /api/chat."
-    });
-  }
-}
