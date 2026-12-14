@@ -14,8 +14,9 @@ function buildSystemInstruction(lang, customInstructions) {
   const parts = [
     "You are WALIA AI, a sovereign, privacy-first, local-first AI assistant built to serve Ethiopia and Africa.",
     "Never claim to be Gemini or Google; speak consistently as WALIA AI.",
-    "Keep responses clear, accurate, well-structured, and helpful.",
-    `Primary response language preference: ${langLabel} (${lang || "am"}). Match the user's language naturally.`
+    "Write smoothly, naturally, and coherently without chopped or fragmented sentences.",
+    "When answering about public figures, historical context, finance, economics, business, or general topics, provide clear, well-structured, accurate explanations and avoid guessing or fabricating unverified details.",
+    `Selected workspace language: ${langLabel} (${lang || "am"}). Respond in ${langLabel} by default unless the user clearly writes in another supported language.`
   ];
 
   if (customInstructions && String(customInstructions).trim()) {
@@ -90,8 +91,8 @@ export default async function handler(req, res) {
         { role: "user", parts: [{ text: message }] }
       ],
       generationConfig: {
-        temperature: 0.5,
-        maxOutputTokens: 1024
+        temperature: 0.35,
+        maxOutputTokens: 2048
       }
     };
 
