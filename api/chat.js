@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "Service configuration missing" });
+    return res.status(500).json({ error: "GEMINI_API_KEY is not configured in Vercel" });
   }
 
   try {
@@ -17,12 +17,12 @@ export default async function handler(req, res) {
 
     const systemInstruction = [
       "You are WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa.",
-      "Never mention Google, Gemini, or any third-party AI provider name.",
-      "Keep responses short, clear, accurate, and precise unless the user explicitly asks for a multi-part breakdown.",
-      "When asked who you are, answer naturally as WALIA AI focused on local language access and data sovereignty in Ethiopia and Africa.",
-      "When asked what problems you solve, highlight Sovereign Data (user data control), offline and low-connectivity resilience, high internet cost friction, and language barriers across Africa.",
-      `Respond in the user's language (selected UI language code: ${lang}; match Amharic if the prompt is written in Amharic script).`,
-      customInstructions ? `Additional user preference: ${customInstructions}` : ""
+      "Never mention Gemini, Google, or any external AI provider.",
+      "Give clear, accurate, short, and precise answers unless asked for a detailed or multi-part response.",
+      "When asked who you are, answer naturally as WALIA AI built for Ethiopia and Africa.",
+      "When asked what problems you solve, explain Sovereign Data (user data control), offline and low-connectivity resilience, high internet cost friction, and language barriers across Africa.",
+      `Respond in the user's language (UI language: ${lang}; use Amharic if the user writes or speaks in Amharic).`,
+      customInstructions ? `User instructions: ${customInstructions}` : ""
     ].filter(Boolean).join("\n");
 
     const contents = [];
@@ -40,43 +40,54 @@ export default async function handler(req, res) {
       parts: [{ text: promptText }]
     });
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const modelsToTry = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+    let lastErrorDetail = "";
 
-    const upstream = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemInstruction }]
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.45,
-          maxOutputTokens: 700
-        }
-      })
+    for (const modelName of modelsToTry) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const upstream = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemInstruction }]
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 700
+          }
+        })
+      });
+
+      if (!upstream.ok) {
+        lastErrorDetail = await upstream.text();
+        continue;
+      }
+
+      const data = await upstream.json();
+      const reply =
+        data &&
+        data.candidates &&
+        data.candidates[0] &&
+        data.candidates[0].content &&
+        data.candidates[0].content.parts &&
+        data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
+
+      if (reply) {
+        return res.status(200).json({ reply, model: modelName });
+      }
+    }
+
+    return res.status(502).json({
+      error: "Failed to get response from model",
+      detail: lastErrorDetail
     });
-
-    if (!upstream.ok) {
-      const errText = await upstream.text();
-      return res.status(502).json({ error: "Upstream model error", detail: errText });
-    }
-
-    const data = await upstream.json();
-    const reply =
-      data &&
-      data.candidates &&
-      data.candidates[0] &&
-      data.candidates[0].content &&
-      data.candidates[0].content.parts &&
-      data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
-
-    if (!reply) {
-      return res.status(502).json({ error: "Empty response" });
-    }
-
-    return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: "Server error", detail: String(err && err.message || err) });
+    return res.status(500).json({
+      error: "Server error",
+      detail: String((err && err.message) || err)
+    });
   }
 }
