@@ -36,7 +36,7 @@
       height: 100dvh;
       min-height: 100dvh;
       overflow: hidden;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     code, pre {
@@ -580,32 +580,26 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      height: 18px;
+      height: 16px;
       flex: 1;
-      max-width: 240px;
+      max-width: 220px;
     }
 
     .wave-bars span {
       display: block;
       width: 3px;
-      height: 8px;
+      height: 9px;
       background: var(--cyan);
       border-radius: 99px;
-      animation: wavePulse 0.85s ease-in-out infinite;
     }
 
-    .wave-bars span:nth-child(2) { animation-delay: 0.1s; height: 14px; }
-    .wave-bars span:nth-child(3) { animation-delay: 0.2s; height: 18px; }
-    .wave-bars span:nth-child(4) { animation-delay: 0.3s; height: 11px; }
-    .wave-bars span:nth-child(5) { animation-delay: 0.4s; height: 16px; }
-    .wave-bars span:nth-child(6) { animation-delay: 0.5s; height: 10px; }
-    .wave-bars span:nth-child(7) { animation-delay: 0.6s; height: 15px; }
-    .wave-bars span:nth-child(8) { animation-delay: 0.7s; height: 9px; }
-
-    @keyframes wavePulse {
-      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
-      50% { transform: scaleY(1.15); opacity: 1; }
-    }
+    .wave-bars span:nth-child(2) { height: 13px; }
+    .wave-bars span:nth-child(3) { height: 16px; }
+    .wave-bars span:nth-child(4) { height: 10px; }
+    .wave-bars span:nth-child(5) { height: 14px; }
+    .wave-bars span:nth-child(6) { height: 9px; }
+    .wave-bars span:nth-child(7) { height: 13px; }
+    .wave-bars span:nth-child(8) { height: 8px; }
 
     .composer-wrap {
       padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
@@ -1094,12 +1088,12 @@
                 <div class="wave-bars" aria-hidden="true">
                   <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
-                <span id="inlineWaveStatus" style="white-space:nowrap;">Listening</span>
+                <span id="inlineWaveStatus" style="white-space:nowrap;">Audio recording ready</span>
               </div>
 
               <textarea id="messageInput" rows="1" placeholder="Ask Walia"></textarea>
 
-              <button id="micInputBtn" class="circle-tool-btn" type="button" title="Voice dictation" aria-label="Voice dictation">
+              <button id="micInputBtn" class="circle-tool-btn" type="button" title="Voice recording" aria-label="Voice recording">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="2" width="6" height="12" rx="3"></rect>
                   <path d="M5 10a7 7 0 0 0 14 0"></path>
@@ -1108,7 +1102,7 @@
                 </svg>
               </button>
 
-              <button id="waveModeBtn" class="wave-action-btn" type="button" title="Voice & Live Conversation" aria-label="Voice & Live Conversation">
+              <button id="waveModeBtn" class="wave-action-btn" type="button" title="Live Conversation" aria-label="Live Conversation">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <line x1="4" y1="10" x2="4" y2="14"></line>
                   <line x1="8" y1="7" x2="8" y2="17"></line>
@@ -1370,211 +1364,46 @@
   <div id="toastNote" class="toast-note"></div>
 
   <script type="module">
-    import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
-
-    // =========================================================================
-    // 1. LOCALIZATION (Amharic, English, Afaan Oromo, Tigrigna + African UI)
-    // =========================================================================
     const LOCALES = {
-      am: {
-        speech: "am-ET",
-        label: "አማርኛ",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "ዛሬ እንዴት ልረዳህ እችላለሁ?",
-        listening: "Listening"
-      },
-      om: {
-        speech: "om-ET",
-        label: "Afaan Oromo",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "Har'a akkamittan si gargaaruu danda'a?",
-        listening: "Listening"
-      },
-      ti: {
-        speech: "ti-ET",
-        label: "ትግርኛ",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "ሎሚ ብኸመይ ክሕግዘካ ይኽእል?",
-        listening: "Listening"
-      },
-      en: {
-        speech: "en-US",
-        label: "English",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "How can I help you today?",
-        listening: "Listening"
-      },
-      sw: {
-        speech: "sw-KE",
-        label: "Kiswahili",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "Ninawezaje kukusaidia leo?",
-        listening: "Listening"
-      },
-      zu: {
-        speech: "zu-ZA",
-        label: "isiZulu",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "Ngingakusiza kanjani namuhla?",
-        listening: "Listening"
-      },
-      ha: {
-        speech: "ha-NG",
-        label: "Hausa",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "Ta yaya zan iya taimaka maka yau?",
-        listening: "Listening"
-      },
-      yo: {
-        speech: "yo-NG",
-        label: "Yorùbá",
-        newChat: "New Chat",
-        search: "Search Conversations",
-        library: "Library",
-        notes: "Notes",
-        more: "More",
-        recent: "Recent Conversations",
-        placeholder: "Ask Walia",
-        send: "Send",
-        welcome: "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́ lónìí?",
-        listening: "Listening"
-      }
+      am: { speech: "am-ET", label: "አማርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "ዛሬ እንዴት ልረዳህ እችላለሁ?" },
+      om: { speech: "om-ET", label: "Afaan Oromo", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "Har'a akkamittan si gargaaruu danda'a?" },
+      ti: { speech: "ti-ET", label: "ትግርኛ", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "ሎሚ ብኸመይ ክሕግዘካ ይኽእል?" },
+      en: { speech: "en-US", label: "English", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "How can I help you today?" },
+      sw: { speech: "sw-KE", label: "Kiswahili", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "Ninawezaje kukusaidia leo?" },
+      zu: { speech: "zu-ZA", label: "isiZulu", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "Ngingakusiza kanjani namuhla?" },
+      ha: { speech: "ha-NG", label: "Hausa", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "Ta yaya zan iya taimaka maka yau?" },
+      yo: { speech: "yo-NG", label: "Yorùbá", newChat: "New Chat", search: "Search Conversations", library: "Library", notes: "Notes", more: "More", recent: "Recent Conversations", placeholder: "Ask Walia", send: "Send", welcome: "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́ lónìí?" }
     };
-
-    // =========================================================================
-    // 2. SHORT & PRECISE LOCAL KNOWLEDGE BASE (OFFLINE / FALLBACK)
-    // =========================================================================
-    let mlcEngine = null;
-    let mlcAttempted = false;
-
-    async function tryInitBackgroundLLM() {
-      if (mlcAttempted || !("gpu" in navigator)) return;
-      mlcAttempted = true;
-      try {
-        mlcEngine = await CreateMLCEngine("Llama-3.2-1B-Instruct-q4f16_1-MLC");
-      } catch {
-        mlcEngine = null;
-      }
-    }
-
-    function detectAmharicScript(text) {
-      return /[\u1200-\u137F]/.test(text || "");
-    }
 
     function buildShortPreciseFallback(userText, lang) {
       const q = (userText || "").trim();
       const lower = q.toLowerCase();
-      const useAm = detectAmharicScript(q) || lang === "am" || lang === "ti";
+      const isEnglish = lang === "en" || (!/[\u1200-\u137F]/.test(q) && lang !== "am" && lang !== "ti");
 
       if (/^(hi|hello|hey|selam|salam|good morning|good afternoon|good evening)$/i.test(lower) || /^(ሰላም|ሃይ|ታዲያስ|ሰላምታ)/.test(q)) {
-        return useAm
-          ? "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?"
-          : "Hello! I am WALIA AI. How can I help you today?";
+        return isEnglish
+          ? "Hello! I am WALIA AI. How can I help you today?"
+          : "ሰላም! እኔ WALIA AI ነኝ። ዛሬ እንዴት ልረዳህ እችላለሁ?";
       }
 
       if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን)/.test(q)) {
-        return useAm
-          ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት ረዳት ነኝ። በጥያቄዎች፣ በፋይናንስና በንግድ ሃሳቦች፣ በታሪክና በጽሑፍ እረዳለሁ።"
-          : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I provide clear, accurate answers while keeping local data control and supporting African languages.";
+        return isEnglish
+          ? "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I help with questions, ideas, business, finance, history, and writing."
+          : "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት ረዳት ነኝ። በጥያቄዎች፣ በሃሳቦች፣ በንግድና በፋይናንስ፣ በታሪክና በጽሑፍ እረዳለሁ።";
       }
 
-      if (/\b(what problem|problem do you solve|why walia|sovereign|language barrier)\b/i.test(lower) || /(ምን ችግር|ችግር ትፈታለህ|ለምን ዋልያ|ቋንቋ)/.test(q)) {
-        return useAm
-          ? "WALIA AI የዳታ ሉዓላዊነትን፣ የኦፍላይን/ዝቅተኛ ኔትወርክ ጥንካሬን፣ የኢንተርኔት ወጪ ቅነሳን እና የቋንቋ እንቅፋትን ለመፍታት የተሰራ ነው።"
-          : "WALIA AI addresses local data control, offline and low-connectivity resilience, internet cost friction, and language barriers across Africa.";
-      }
-
-      if (/\b(ethiopia|history of ethiopia|aksum|axum|lalibela|adwa|gondar|harar)\b/i.test(lower) || /(ኢትዮጵያ|ታሪክ|አክሱም|ላሊበላ|አድዋ|ጎንደር|ሐረር)/.test(q)) {
-        return useAm
-          ? "ኢትዮጵያ ጥንታዊ የመንግሥትነት ታሪክ፣ የራሷ ፊደልና ቀን አቆጣጠር ያላት ሀገር ናት፤ ከአክሱም፣ ላሊበላ፣ ጎንደርና ሐረር ቅርሶች እስከ የአድዋ ድል ድረስ የነፃነት ታሪክ አላት።"
-          : "Ethiopia has a long history shaped by ancient statecraft, its own script and calendar, Aksum, Lalibela, Gondar, Harar, and the 1896 Battle of Adwa.";
-      }
-
-      if (/\b(africa|african union|au)\b/i.test(lower) || /(አፍሪካ|አፍሪካ ኅብረት)/.test(q)) {
-        return useAm
-          ? "አፍሪካ በ54 ሀገራት፣ በበለጸገ የተፈጥሮና የሰው ሀብት፣ በብዙ ቋንቋዎችና በዲጂታል እድገት የምትታወቅ አህጉር ናት።"
-          : "Africa spans 54 countries with rich natural and human resources, linguistic diversity, and growing digital transformation.";
-      }
-
-      if (/\b(america|united states|usa|north america|south america)\b/i.test(lower) || /(አሜሪካ|ዩኤስኤ)/.test(q)) {
-        return useAm
-          ? "አሜሪካ ሰሜንና ደቡብ አሜሪካን ያጠቃልላል፤ ዩናይትድ ስቴትስ በቴክኖሎጂ፣ በፋይናንስና በንግድ ትልቅ ሚና ያላት ሀገር ናት።"
-          : "America spans North and South America, with the United States playing a major role in global technology, finance, and trade.";
-      }
-
-      if (/\b(europe|european union|eu)\b/i.test(lower) || /(አውሮፓ|አውሮፓ ኅብረት)/.test(q)) {
-        return useAm
-          ? "አውሮፓ በምዕራብ ዩራሺያ የምትገኝ አህጉር ሲሆን በታሪካዊ ቅርሶች፣ በኢንዱስትሪ፣ በሳይንስና በአውሮፓ ኅብረት ትብብር ትታወቃለች።"
-          : "Europe is a continent in western Eurasia known for cultural heritage, industrial and scientific innovation, and European Union integration.";
-      }
-
-      if (/\b(finance|economy|economic|bank|banking|microfinance|loan|inflation|trade)\b/i.test(lower) || /(ፋይናንስ|ኢኮኖሚ|ባንክ|ማይክሮ|ብድር|ንግድ|ዋጋ ግሽበት)/.test(q)) {
-        return useAm
-          ? "ፋይናንስና ኢኮኖሚ የሀብት አስተዳደርን፣ የቁጠባና የብድር ፍሰትን፣ የንግድ እንቅስቃሴንና የገንዘብ ፍሰት ጥንካሬን ይመለከታሉ።"
-          : "Finance and economics center on capital allocation, savings and credit, trade, and healthy business cash flow.";
-      }
-
-      return useAm
-        ? "በአሁኑ ሰዓት በቀጥታ የአካባቢ መልስ እየሰጠሁ ነው። WALIA AI በአማርኛ፣ በእንግሊዝኛና በሌሎች የአፍሪካ ቋንቋዎች ሀሳቦችን ለማደራጀት፣ ለማስረዳት እና ለመርዳት ይሰራል።"
-        : "WALİA AI is responding directly from local mode. Ask a question or share a topic in Amharic, English, or another supported language and I will help.";
+      return isEnglish
+        ? "WALİA AI is ready. Ask your question in English, Amharic, or another supported language."
+        : "WALİA AI ዝግጁ ነው። ጥያቄህን በአማርኛ፣ በእንግሊዝኛ ወይም በሌላ ቋንቋ ጠይቅ።";
     }
 
     async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
       const promptText = (userText || "").trim() || (attachments && attachments.length ? attachments.map((a) => a.name).join(", ") : "");
-      const useAm = detectAmharicScript(promptText) || lang === "am" || lang === "ti";
+      const selectedLang = lang || "am";
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 9000);
+        const timeoutId = setTimeout(() => controller.abort(), 14000);
 
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -1583,7 +1412,7 @@
           body: JSON.stringify({
             message: promptText,
             history: historyBeforeThisTurn.slice(-8).map((m) => ({ role: m.role, text: m.text })),
-            lang,
+            lang: selectedLang,
             customInstructions: customInstructions || ""
           })
         });
@@ -1597,36 +1426,9 @@
         // Silent local fallback without exposing technical errors to the user
       }
 
-      if (mlcEngine) {
-        try {
-          const langName = (LOCALES[lang] && LOCALES[lang].label) || lang;
-          const sys = [
-            "You are WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa.",
-            "Keep answers clear, accurate, short, and helpful.",
-            `Respond in ${langName} (${lang}).`,
-            customInstructions ? `Instructions: ${customInstructions}` : ""
-          ].filter(Boolean).join(" ");
-
-          const out = await mlcEngine.chat.completions.create({
-            messages: [
-              { role: "system", content: sys },
-              ...historyBeforeThisTurn.slice(-6).map((m) => ({ role: m.role, content: m.text })),
-              { role: "user", content: promptText }
-            ],
-            temperature: 0.4,
-            max_tokens: 450
-          });
-          const txt = out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content;
-          if (txt && txt.trim()) return txt.trim();
-        } catch {}
-      }
-
-      return buildShortPreciseFallback(promptText, lang);
+      return buildShortPreciseFallback(promptText, selectedLang);
     }
 
-    // =========================================================================
-    // 3. MARKDOWN RENDERER
-    // =========================================================================
     function renderMarkdownHtml(raw) {
       const escaped = escapeHtml(raw);
       const blocks = escaped.split(/\n{2,}/);
@@ -1662,9 +1464,6 @@
       }[c]));
     }
 
-    // =========================================================================
-    // 4. ENCRYPTED STORAGE
-    // =========================================================================
     const DB_NAME = "WaliaSovereignStore";
     const STORE_NAME = "vault";
     const RECORD_ID = "walia_main_record";
@@ -1756,9 +1555,6 @@
       } catch {}
     }
 
-    // =========================================================================
-    // 5. STATE & RENDERING
-    // =========================================================================
     let appState = {
       lang: "am",
       userName: "Getaneh Hunegnaw",
@@ -2114,33 +1910,6 @@
       }
     }
 
-    function speakReply(text) {
-      if (!("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const clean = (text || "")
-          .replace(/[#*_`>-]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-        if (!clean) return;
-        const utter = new SpeechSynthesisUtterance(clean);
-        const targetLang = detectAmharicScript(clean)
-          ? "am-ET"
-          : ((LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "en-US");
-        utter.lang = targetLang;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const prefix = targetLang.split("-")[0].toLowerCase();
-        const matchVoice = voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
-        if (matchVoice) utter.voice = matchVoice;
-        utter.onend = () => {
-          if (isLiveWaveMode && recognizer) {
-            try { recognizer.start(); } catch {}
-          }
-        };
-        window.speechSynthesis.speak(utter);
-      } catch {}
-    }
-
     async function runPromptFlow(text, attsSnapshot, shouldSpeak) {
       const conv = currentConv();
       const historySnapshot = [...conv.messages];
@@ -2155,11 +1924,7 @@
       isThinkingNow = true;
       renderUI();
 
-      const minDelay = new Promise((r) => setTimeout(r, 900));
-      const [replyText] = await Promise.all([
-        generateAssistantReply(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions),
-        minDelay
-      ]);
+      const replyText = await generateAssistantReply(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions);
 
       isThinkingNow = false;
       conv.messages.push({
@@ -2190,11 +1955,7 @@
 
       const priorMsgs = conv.messages.slice(0, assistantIndex);
       try {
-        const minDelay = new Promise((r) => setTimeout(r, 850));
-        const [nextText] = await Promise.all([
-          generateAssistantReply(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions),
-          minDelay
-        ]);
+        const nextText = await generateAssistantReply(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions);
         targetMsg.text = nextText;
         await saveAll();
       } finally {
@@ -2205,9 +1966,6 @@
       }
     }
 
-    // =========================================================================
-    // 6. EVENT LISTENERS & SPEECH RECOGNITION
-    // =========================================================================
     document.getElementById("collapseSidebarBtn").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("collapsed");
     });
@@ -2372,10 +2130,90 @@
       renderUI();
     });
 
+    function speakReply(text) {
+      if (!("speechSynthesis" in window)) {
+        if (isLiveWaveMode && !isSubmittingMsg) {
+          setTimeout(() => safeStartRecognizer(), 350);
+        }
+        return;
+      }
+
+      try {
+        isBotSpeaking = true;
+        clearTimeout(liveTurnTimer);
+        if (recognizer) {
+          try { recognizer.abort(); } catch {}
+        }
+        syncWaveVisualState();
+
+        window.speechSynthesis.cancel();
+        const clean = (text || "")
+          .replace(/[#*_`>-]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (!clean) {
+          isBotSpeaking = false;
+          syncWaveVisualState();
+          if (isLiveWaveMode && !isSubmittingMsg) safeStartRecognizer();
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance(clean);
+        const targetLang = /[\u1200-\u137F]/.test(clean) && appState.lang === "am"
+          ? "am-ET"
+          : ((LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "en-US");
+        utter.lang = targetLang;
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        const prefix = targetLang.split("-")[0].toLowerCase();
+        const matchVoice = voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
+        if (matchVoice) utter.voice = matchVoice;
+
+        let finished = false;
+        const resumeListening = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(speakFallbackTimer);
+          isBotSpeaking = false;
+          capturedVoiceText = "";
+          syncWaveVisualState();
+          if (isLiveWaveMode && !isSubmittingMsg) {
+            setTimeout(() => safeStartRecognizer(), 550);
+          }
+        };
+
+        utter.onstart = () => {
+          isBotSpeaking = true;
+          if (recognizer) {
+            try { recognizer.abort(); } catch {}
+          }
+          syncWaveVisualState();
+        };
+
+        utter.onend = resumeListening;
+        utter.onerror = resumeListening;
+
+        const estMs = Math.min(25000, Math.max(2500, clean.length * 90));
+        const speakFallbackTimer = setTimeout(resumeListening, estMs);
+
+        window.speechSynthesis.speak(utter);
+      } catch {
+        isBotSpeaking = false;
+        syncWaveVisualState();
+        if (isLiveWaveMode && !isSubmittingMsg) {
+          setTimeout(() => safeStartRecognizer(), 400);
+        }
+      }
+    }
+
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognizer = null;
-    let baseTextBeforeSpeech = "";
+    let capturedVoiceText = "";
     let liveTurnTimer = null;
+    let isBotSpeaking = false;
+    let audioRecorder = null;
+    let audioChunks = [];
 
     function syncWaveVisualState() {
       const track = document.getElementById("inlineWaveTrack");
@@ -2386,31 +2224,78 @@
 
       const activeAny = isDictating || isLiveWaveMode;
       track.classList.toggle("active", activeAny);
-      ta.classList.toggle("hidden-for-wave", isLiveWaveMode);
-      statusEl.textContent = isLiveWaveMode ? "Listening" : "Recording";
+      ta.classList.toggle("hidden-for-wave", activeAny);
+      statusEl.textContent = isLiveWaveMode
+        ? (isBotSpeaking ? "Speaking" : "Listening")
+        : "Audio recording ready";
       micBtn.classList.toggle("recording", isDictating);
       waveBtn.classList.toggle("active", isLiveWaveMode);
+    }
+
+    async function startAudioClipRecorder() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        audioRecorder = new MediaRecorder(stream);
+        audioRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+        audioRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+        };
+        audioRecorder.start();
+      } catch {}
+    }
+
+    function stopAudioClipRecorder() {
+      if (audioRecorder && audioRecorder.state !== "inactive") {
+        try { audioRecorder.stop(); } catch {}
+      }
+      audioRecorder = null;
     }
 
     function stopAllVoice() {
       clearTimeout(liveTurnTimer);
       isDictating = false;
       isLiveWaveMode = false;
+      isBotSpeaking = false;
+      capturedVoiceText = "";
+      stopAudioClipRecorder();
       syncWaveVisualState();
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch {}
       }
       if (recognizer) {
-        try { recognizer.stop(); } catch {}
+        try { recognizer.abort(); } catch {}
       }
     }
 
+    function safeStartRecognizer() {
+      if (!recognizer || isBotSpeaking || isSubmittingMsg) return;
+      if (!isDictating && !isLiveWaveMode) return;
+      try {
+        recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
+        recognizer.start();
+      } catch {}
+    }
+
     async function flushLiveUtterance(spokenText) {
+      clearTimeout(liveTurnTimer);
       const clean = (spokenText || "").trim();
-      if (!clean || isSubmittingMsg) return;
+      capturedVoiceText = "";
       document.getElementById("messageInput").value = "";
-      baseTextBeforeSpeech = "";
       autoExpandTextarea();
+
+      if (!clean || isSubmittingMsg) {
+        if (isLiveWaveMode && !isBotSpeaking) safeStartRecognizer();
+        return;
+      }
+
+      if (recognizer) {
+        try { recognizer.abort(); } catch {}
+      }
+
       isSubmittingMsg = true;
       document.getElementById("sendMsgBtn").disabled = true;
       try {
@@ -2418,66 +2303,67 @@
       } finally {
         isSubmittingMsg = false;
         document.getElementById("sendMsgBtn").disabled = false;
+        if (isLiveWaveMode && !isBotSpeaking) {
+          setTimeout(() => safeStartRecognizer(), 450);
+        }
       }
     }
 
     if (SpeechRec) {
       recognizer = new SpeechRec();
-      recognizer.continuous = true;
+      recognizer.continuous = false;
       recognizer.interimResults = true;
 
       recognizer.onresult = (ev) => {
-        let interim = "";
-        let finalized = "";
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          const piece = ev.results[i][0].transcript;
-          if (ev.results[i].isFinal) {
-            finalized += piece;
-          } else {
-            interim += piece;
-          }
+        if (isBotSpeaking || isSubmittingMsg) return;
+        let combined = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          const t = ((ev.results[i][0] && ev.results[i][0].transcript) || "").trim();
+          if (t) combined += (combined ? " " : "") + t;
         }
-        if (finalized) {
-          baseTextBeforeSpeech = (baseTextBeforeSpeech ? baseTextBeforeSpeech + " " : "") + finalized.trim();
-        }
-        const combined = [baseTextBeforeSpeech, interim.trim()].filter(Boolean).join(" ");
-        const ta = document.getElementById("messageInput");
-        ta.value = combined;
-        autoExpandTextarea();
+        capturedVoiceText = combined.trim();
 
-        if (detectAmharicScript(combined) && recognizer.lang !== "am-ET") {
-          recognizer.lang = "am-ET";
-        }
-
-        if (isLiveWaveMode && combined.trim()) {
+        if (isLiveWaveMode && capturedVoiceText) {
           clearTimeout(liveTurnTimer);
           liveTurnTimer = setTimeout(() => {
-            flushLiveUtterance(document.getElementById("messageInput").value);
-          }, 1100);
+            flushLiveUtterance(capturedVoiceText);
+          }, 1500);
         }
       };
 
-      recognizer.onerror = () => {
-        stopAllVoice();
+      recognizer.onerror = (ev) => {
+        if (isBotSpeaking) return;
+        if (ev && (ev.error === "not-allowed" || ev.error === "service-not-allowed")) {
+          notify("Microphone permission denied.");
+          stopAllVoice();
+          return;
+        }
+        if (isLiveWaveMode && !isSubmittingMsg) {
+          setTimeout(() => safeStartRecognizer(), 450);
+        } else if (!isDictating) {
+          syncWaveVisualState();
+        }
       };
 
       recognizer.onend = () => {
-        if (isLiveWaveMode && !isSubmittingMsg) {
-          const pending = document.getElementById("messageInput").value.trim();
-          if (pending) {
-            flushLiveUtterance(pending);
-            return;
+        if (isBotSpeaking || isSubmittingMsg) return;
+        if (isLiveWaveMode) {
+          if (capturedVoiceText) {
+            flushLiveUtterance(capturedVoiceText);
+          } else {
+            setTimeout(() => safeStartRecognizer(), 350);
           }
-          try { recognizer.start(); } catch {}
-        } else if (isDictating) {
-          try { recognizer.start(); } catch { stopAllVoice(); }
-        } else {
-          syncWaveVisualState();
+          return;
+        }
+        if (isDictating) {
+          setTimeout(() => {
+            if (isDictating && !isSubmittingMsg) safeStartRecognizer();
+          }, 250);
         }
       };
     }
 
-    function startVoiceCapture(liveConversation) {
+    async function startVoiceCapture(liveConversation) {
       if (!recognizer) {
         notify("Voice recognition is not supported in this browser.");
         return;
@@ -2487,12 +2373,14 @@
         return;
       }
       stopAllVoice();
-      baseTextBeforeSpeech = document.getElementById("messageInput").value.trim();
+      capturedVoiceText = "";
       isDictating = !liveConversation;
       isLiveWaveMode = Boolean(liveConversation);
       syncWaveVisualState();
-      recognizer.lang = (LOCALES[appState.lang] && LOCALES[appState.lang].speech) || "am-ET";
-      try { recognizer.start(); } catch {}
+      if (isDictating) {
+        await startAudioClipRecorder();
+      }
+      safeStartRecognizer();
     }
 
     document.getElementById("micInputBtn").addEventListener("click", () => startVoiceCapture(false));
@@ -2512,16 +2400,28 @@
       if (isSubmittingMsg) return;
 
       const speakAfter = isLiveWaveMode;
-      if (isDictating || isLiveWaveMode) {
+      const ta = document.getElementById("messageInput");
+      let text = ta.value.trim();
+
+      if (isDictating || capturedVoiceText) {
+        text = (text || capturedVoiceText || "").trim();
         clearTimeout(liveTurnTimer);
         isDictating = false;
         isLiveWaveMode = false;
+        capturedVoiceText = "";
+        stopAudioClipRecorder();
         syncWaveVisualState();
-        if (recognizer) { try { recognizer.stop(); } catch {} }
+        if (recognizer) { try { recognizer.abort(); } catch {} }
+        if (!text) {
+          text = appState.lang === "en" ? "Voice message" : "የድምጽ መልዕክት";
+        }
+      } else if (isLiveWaveMode) {
+        clearTimeout(liveTurnTimer);
+        isLiveWaveMode = false;
+        syncWaveVisualState();
+        if (recognizer) { try { recognizer.abort(); } catch {} }
       }
 
-      const ta = document.getElementById("messageInput");
-      const text = ta.value.trim();
       if (!text && !pendingAttachments.length) return;
 
       isSubmittingMsg = true;
@@ -2532,7 +2432,6 @@
       renderAttachmentPreviews();
 
       ta.value = "";
-      baseTextBeforeSpeech = "";
       autoExpandTextarea();
 
       try {
@@ -2697,7 +2596,6 @@
         appState.activeConvId = fresh.id;
       }
       renderUI();
-      tryInitBackgroundLLM();
     })();
   </script>
 </body>
