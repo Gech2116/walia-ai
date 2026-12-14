@@ -1523,14 +1523,14 @@
 
       if (/\b(who are you|what are you|about walia|introduce yourself)\b/i.test(lower) || /(ማን ነህ|ማን ነሽ|ስለ ዋልያ|ዋልያ ማን)/.test(q)) {
         return useAm
-          ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት (Sovereign Data) ረዳት ነኝ። በጥያቄዎች፣ በፋይናንስና በንግድ ሃሳቦች፣ በታሪክና በጽሑፍ እረዳለሁ።"
+          ? "እኔ WALIA AI ነኝ — ለኢትዮጵያና ለአፍሪካ የተገነባ የአካባቢያዊ እውቀትና የዳታ ሉዓላዊነት ረዳት ነኝ። በጥያቄዎች፣ በፋይናንስና በንግድ ሃሳቦች፣ በታሪክና በጽሑፍ እረዳለሁ።"
           : "I am WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa. I provide clear, accurate answers while keeping local data control and supporting African languages.";
       }
 
       if (/\b(what problem|problem do you solve|why walia|sovereign|language barrier)\b/i.test(lower) || /(ምን ችግር|ችግር ትፈታለህ|ለምን ዋልያ|ቋንቋ)/.test(q)) {
         return useAm
-          ? "WALIA AI የዳታ ሉዓላዊነትን (Sovereign Data)፣ የኦፍላይን/ዝቅተኛ ኔትወርክ ጥንካሬን፣ የኢንተርኔት ወጪ ቅነሳን እና የቋንቋ እንቅፋትን ለመፍታት የተሰራ ነው።"
-          : "WALIA AI addresses Sovereign Data control, offline and low-connectivity resilience, internet cost friction, and language barriers across Africa.";
+          ? "WALIA AI የዳታ ሉዓላዊነትን፣ የኦፍላይን/ዝቅተኛ ኔትወርክ ጥንካሬን፣ የኢንተርኔት ወጪ ቅነሳን እና የቋንቋ እንቅፋትን ለመፍታት የተሰራ ነው።"
+          : "WALIA AI addresses local data control, offline and low-connectivity resilience, internet cost friction, and language barriers across Africa.";
       }
 
       if (/\b(ethiopia|history of ethiopia|aksum|axum|lalibela|adwa|gondar|harar)\b/i.test(lower) || /(ኢትዮጵያ|ታሪክ|አክሱም|ላሊበላ|አድዋ|ጎንደር|ሐረር)/.test(q)) {
@@ -1547,7 +1547,7 @@
 
       if (/\b(america|united states|usa|north america|south america)\b/i.test(lower) || /(አሜሪካ|ዩኤስኤ)/.test(q)) {
         return useAm
-          ? "አሜሪካ ሰሜንና ደቡብ አሜሪካን ያጠቃልላል፤ ዩናይትድ ስቴትስ (USA) በቴክኖሎጂ፣ በፋይናንስና በንግድ ትልቅ ሚና ያላት ሀገር ናት።"
+          ? "አሜሪካ ሰሜንና ደቡብ አሜሪካን ያጠቃልላል፤ ዩናይትድ ስቴትስ በቴክኖሎጂ፣ በፋይናንስና በንግድ ትልቅ ሚና ያላት ሀገር ናት።"
           : "America spans North and South America, with the United States playing a major role in global technology, finance, and trade.";
       }
 
@@ -1559,13 +1559,13 @@
 
       if (/\b(finance|economy|economic|bank|banking|microfinance|loan|inflation|trade)\b/i.test(lower) || /(ፋይናንስ|ኢኮኖሚ|ባንክ|ማይክሮ|ብድር|ንግድ|ዋጋ ግሽበት)/.test(q)) {
         return useAm
-          ? "ፋይናንስና ኢኮኖሚ የሀብት አስተዳደርን፣ የቁጠባና የብድር ፍሰትን፣ የንግድ እንቅስቃሴንና የገንዘብ ፍሰት (cash flow) ጥንካሬን ይመለከታሉ።"
+          ? "ፋይናንስና ኢኮኖሚ የሀብት አስተዳደርን፣ የቁጠባና የብድር ፍሰትን፣ የንግድ እንቅስቃሴንና የገንዘብ ፍሰት ጥንካሬን ይመለከታሉ።"
           : "Finance and economics center on capital allocation, savings and credit, trade, and healthy business cash flow.";
       }
 
       return useAm
-        ? "ይህ ጥያቄ በአሁኑ የአካባቢ መዝገብ ውስጥ በቀጥታ አልተካተተም። WALIA AI የቋንቋ እንቅፋትን፣ የዳታ ሉዓላዊነትን እና ዝቅተኛ የኔትወርክ ጥገኝነትን ለመቅረፍ እየተገነባ ያለ ረዳት ነው።"
-        : "This query is not directly in the current local fallback entries. WALIA AI focuses on sovereign data, local language access, and low-connectivity resilience.";
+        ? "በአሁኑ ሰዓት በቀጥታ የአካባቢ መልስ እየሰጠሁ ነው። WALIA AI በአማርኛ፣ በእንግሊዝኛና በሌሎች የአፍሪካ ቋንቋዎች ሀሳቦችን ለማደራጀት፣ ለማስረዳት እና ለመርዳት ይሰራል።"
+        : "WALİA AI is responding directly from local mode. Ask a question or share a topic in Amharic, English, or another supported language and I will help.";
     }
 
     async function generateAssistantReply(userText, historyBeforeThisTurn, attachments, lang, customInstructions) {
@@ -1573,9 +1573,13 @@
       const useAm = detectAmharicScript(promptText) || lang === "am" || lang === "ti";
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 9000);
+
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             message: promptText,
             history: historyBeforeThisTurn.slice(-8).map((m) => ({ role: m.role, text: m.text })),
@@ -1584,16 +1588,13 @@
           })
         });
 
+        clearTimeout(timeoutId);
         const data = await res.json().catch(() => ({}));
         if (res.ok && data && typeof data.reply === "string" && data.reply.trim()) {
           return data.reply.trim();
         }
-
-        return useAm
-          ? `የ API ምላሽ ችግር አጋጥሞታል (${res.status})። እባክህ GEMINI_API_KEY በ Vercel ላይ መግባቱን አረጋግጥ።`
-          : `API request returned status ${res.status}. Please check GEMINI_API_KEY in Vercel environment variables.`;
       } catch {
-        // Offline -> use local / WebLLM fallback
+        // Silent local fallback without exposing technical errors to the user
       }
 
       if (mlcEngine) {
@@ -1601,8 +1602,7 @@
           const langName = (LOCALES[lang] && LOCALES[lang].label) || lang;
           const sys = [
             "You are WALIA AI, a sovereign, local-first AI assistant built for Ethiopia and Africa.",
-            "Never mention Gemini or Google.",
-            "Keep answers clear, accurate, short, and precise.",
+            "Keep answers clear, accurate, short, and helpful.",
             `Respond in ${langName} (${lang}).`,
             customInstructions ? `Instructions: ${customInstructions}` : ""
           ].filter(Boolean).join(" ");
@@ -2155,7 +2155,7 @@
       isThinkingNow = true;
       renderUI();
 
-      const minDelay = new Promise((r) => setTimeout(r, 1100));
+      const minDelay = new Promise((r) => setTimeout(r, 900));
       const [replyText] = await Promise.all([
         generateAssistantReply(text, historySnapshot, attsSnapshot, appState.lang, appState.customInstructions),
         minDelay
@@ -2190,7 +2190,7 @@
 
       const priorMsgs = conv.messages.slice(0, assistantIndex);
       try {
-        const minDelay = new Promise((r) => setTimeout(r, 950));
+        const minDelay = new Promise((r) => setTimeout(r, 850));
         const [nextText] = await Promise.all([
           generateAssistantReply(targetMsg.promptSource, priorMsgs, [], appState.lang, appState.customInstructions),
           minDelay
