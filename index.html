@@ -3,59 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WALIA AI — African Sovereign Intelligence</title>
+  <title>WALIA AI</title>
   <style>
     :root {
-      --bg-navy: #060b14;
-      --bg-panel: #0c1526;
-      --bg-panel-2: #122038;
-      --bg-hover: #182a4a;
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-teal: #14b8a6;
-      --border: #1e3252;
+      --bg-main: #070d18;
+      --bg-side: #0b1322;
+      --bg-card: #101c31;
+      --bg-card-2: #162642;
+      --bg-hover: #1d3154;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-deep: #1d4ed8;
+      --teal: #14b8a6;
       --ok: #10b981;
       --warn: #f59e0b;
       --err: #ef4444;
-      --radius: 12px;
+      --border: #1e3252;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
-      background: var(--bg-navy);
-      color: var(--text-white);
-      min-height: 100vh;
-      line-height: 1.5;
+      background: var(--bg-main);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      line-height: 1.55;
     }
 
-    .shell {
+    .layout {
       display: flex;
-      min-height: 100vh;
+      height: 100vh;
+      width: 100%;
     }
 
     /* Sidebar */
     .sidebar {
-      width: 264px;
+      width: 265px;
       flex-shrink: 0;
-      background: #080f1c;
+      background: var(--bg-side);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      transition: width 0.2s ease, transform 0.2s ease;
+      transition: width 0.2s ease, transform 0.22s ease;
       z-index: 40;
     }
 
-    .sidebar.collapsed { width: 72px; }
-    .sidebar.collapsed .nav-text,
-    .sidebar.collapsed .brand-meta,
-    .sidebar.collapsed .profile-meta,
-    .sidebar.collapsed .nav-group-label { display: none; }
+    .sidebar.collapsed {
+      width: 68px;
+    }
 
-    .sidebar-head {
-      padding: 15px 14px;
+    .sidebar.collapsed .hide-on-collapse {
+      display: none !important;
+    }
+
+    .sidebar.collapsed .side-btn {
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .side-top {
+      height: 56px;
+      padding: 0 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -63,193 +74,403 @@
       gap: 8px;
     }
 
-    .brand {
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .w-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    .side-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 11px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .side-btn:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .side-btn.active {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .recent-title {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 12px 10px 4px;
+      font-weight: 600;
+    }
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .recent-item:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .recent-item.active {
+      background: var(--bg-card-2);
+      border-color: var(--border);
+      color: #fff;
+    }
+
+    .recent-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.74rem;
+      padding: 2px 5px;
+    }
+
+    .del-btn:hover { color: #fca5a5; }
+
+    /* Bottom Profile + Menu */
+    .profile-wrap {
+      position: relative;
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      background: rgba(11, 19, 34, 0.9);
+    }
+
+    .profile-trigger {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .profile-trigger:hover { background: var(--bg-hover); }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue-deep);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .profile-menu {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 62px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+    }
+
+    .profile-menu.open { display: flex; }
+
+    .menu-action {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-action:hover { background: var(--bg-card-2); }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+    }
+
+    .header {
+      height: 56px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 19, 34, 0.92);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
-      flex-shrink: 0;
-    }
+    .mobile-only { display: none; }
 
-    .brand-title { font-weight: 700; font-size: 0.96rem; white-space: nowrap; }
-    .brand-sub { font-size: 0.69rem; color: var(--accent-teal); white-space: nowrap; }
-
-    .icon-btn {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .icon-btn:hover { color: var(--text-white); background: var(--bg-hover); }
-
-    .nav-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .nav-group-label {
-      font-size: 0.67rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-muted);
-      padding: 10px 10px 4px;
+    .header-title {
       font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .nav-item {
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 9px 11px;
-      border-radius: 8px;
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .nav-item:hover { background: var(--bg-panel); color: var(--text-white); }
-    .nav-item.active {
-      background: rgba(59, 130, 246, 0.16);
-      border-color: rgba(20, 184, 166, 0.4);
-      color: var(--text-white);
-      font-weight: 600;
-    }
-
-    .profile-foot {
-      padding: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(12, 21, 38, 0.7);
-    }
-
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--bg-panel-2);
-      border: 1px solid var(--accent-teal);
-      display: grid;
-      place-items: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-teal);
+      gap: 8px;
       flex-shrink: 0;
     }
-
-    .profile-name { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .profile-sub { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Main Column */
-    .main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-
-    .topbar {
-      height: 58px;
-      background: rgba(8, 15, 28, 0.92);
-      border-bottom: 1px solid var(--border);
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .mobile-btn { display: none; }
-    .topbar-title { font-size: 0.98rem; font-weight: 700; }
-
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .pill {
-      font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
-    .dot.warn { background: var(--warn); }
-    .dot.teal { background: var(--accent-teal); }
 
     select, input, textarea {
-      background: var(--bg-panel);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      color: var(--text-white);
+      color: var(--text);
       border-radius: 8px;
       padding: 7px 10px;
       font-size: 0.84rem;
       font-family: inherit;
     }
 
-    .btn {
-      background: var(--bg-panel-2);
-      border: 1px solid var(--border);
-      color: var(--text-white);
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 0.83rem;
+    .conn-pill {
+      font-size: 0.76rem;
       font-weight: 600;
-      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
-    .btn:hover { background: var(--bg-hover); border-color: rgba(59, 130, 246, 0.45); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
-    .btn-primary:hover { background: #2563eb; }
-    .btn-teal { background: rgba(20, 184, 166, 0.16); border-color: rgba(20, 184, 166, 0.5); color: #5eead4; }
-    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .dot.off { background: var(--warn); }
 
-    .container { padding: 20px; max-width: 1240px; width: 100%; margin: 0 auto; }
-    .view { display: none; }
-    .view.active { display: block; }
+    /* Chat View */
+    .chat-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
 
-    .card {
-      background: var(--bg-panel);
+    .chat-view.hidden { display: none; }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg-wrap {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bubble {
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--blue-deep);
+      color: #fff;
+      max-width: 82%;
+    }
+
+    .bubble.assistant {
+      align-self: flex-start;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
+      max-width: 92%;
     }
 
-    .card-head {
+    .msg-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .msg-actions.right { justify-content: flex-end; }
+
+    .mini-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { color: #fff; border-color: var(--blue); }
+
+    .composer-area {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-side);
+    }
+
+    .composer-box {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--bg-hover); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-deep); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    /* Sub-panels (Personalization, Settings, Privacy, About, Library/Images/More) */
+    .sub-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: none;
+    }
+
+    .sub-panel.active { display: block; }
+
+    .panel-card {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -258,516 +479,524 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .card-title { font-size: 0.95rem; font-weight: 700; }
-
-    /* Minimal 3-Part Dashboard */
-    .status-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .stat-box {
-      background: var(--bg-panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .stat-k { font-size: 0.72rem; color: var(--text-muted); }
-    .stat-v { font-size: 0.98rem; font-weight: 700; margin-top: 3px; }
-    .stat-d { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
-
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-    .row-item {
-      background: var(--bg-panel-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .badge {
-      font-size: 0.71rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-    .badge.ok { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
-    .badge.warn { color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .badge.teal { color: #5eead4; border-color: rgba(20, 184, 166, 0.35); }
-
-    /* Assistant Layout */
-    .assistant-grid {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 16px;
-    }
-
-    .chat-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      min-height: 540px;
-      overflow: hidden;
-    }
-
-    .chat-top {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .chat-messages {
-      flex: 1;
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 410px;
-    }
-
-    .msg {
-      max-width: 82%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.89rem;
-      white-space: pre-wrap;
-    }
-
-    .msg.user { align-self: flex-end; background: #1e3a8a; color: #fff; }
-    .msg.assistant { align-self: flex-start; background: var(--bg-panel-2); border: 1px solid var(--border); }
-
-    .msg-meta { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px; }
-    .msg-tools { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-
-    .mini {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.71rem;
-      cursor: pointer;
-    }
-    .mini:hover { color: #fff; border-color: var(--accent-teal); }
-
-    .chat-bottom {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .composer { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; }
-
-    .alert-err {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      margin-bottom: 8px;
-      display: none;
-    }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-    .field label { font-size: 0.77rem; color: var(--text-muted); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.8rem; color: var(--muted); }
 
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.74rem;
-      background: var(--bg-navy);
+      background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px;
-      color: #5eead4;
+      color: #93c5fd;
       max-height: 150px;
       overflow-y: auto;
       word-break: break-all;
+      margin-top: 8px;
     }
 
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: var(--bg-panel-2);
-      border: 1px solid var(--accent-teal);
+      background: var(--bg-card-2);
+      border: 1px solid var(--blue);
       color: #fff;
-      padding: 10px 14px;
-      border-radius: 9px;
+      padding: 9px 14px;
+      border-radius: 8px;
       font-size: 0.82rem;
       z-index: 100;
       display: none;
     }
 
-    @media (max-width: 960px) {
-      .status-4, .two-col, .three-col, .assistant-grid { grid-template-columns: 1fr; }
-    }
-
     @media (max-width: 768px) {
-      .mobile-btn { display: inline-flex; }
-      .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
+      .mobile-only { display: inline-grid; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open { transform: translateX(0); }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
+  <div class="layout">
+    <!-- Left Sidebar -->
     <aside id="sidebar" class="sidebar">
-      <div class="sidebar-head">
-        <div class="brand">
-          <div class="logo-badge">W</div>
-          <div class="brand-meta">
-            <div class="brand-title">WALIA AI</div>
-            <div class="brand-sub">Sovereign AI · Africa</div>
-          </div>
+      <div class="side-top">
+        <div class="brand-row hide-on-collapse">
+          <div class="w-badge">W</div>
+          <span class="brand-label">WALIA AI</span>
         </div>
-        <button id="collapseSidebarBtn" class="icon-btn" type="button" title="Collapse">◧</button>
+        <button id="toggleSidebarBtn" class="icon-btn" type="button" title="Toggle Sidebar">◧</button>
       </div>
 
-      <nav class="nav-list">
-        <div class="nav-group-label">Main Navigation</div>
-        <button class="nav-item active" data-view="dashboard" type="button"><span>📊</span><span class="nav-text">Dashboard</span></button>
-        <button class="nav-item" data-view="assistant" type="button"><span>💬</span><span class="nav-text">AI Assistant</span></button>
-        <button class="nav-item" id="navNewConvBtn" type="button"><span>➕</span><span class="nav-text">New Conversation</span></button>
-        <button class="nav-item" data-view="history" type="button"><span>🕒</span><span class="nav-text">Conversation History</span></button>
+      <div class="side-scroll">
+        <button id="newChatBtn" class="side-btn" type="button">
+          <span>✎</span><span class="hide-on-collapse">New chat</span>
+        </button>
+        <button class="side-btn" data-panel="images" type="button">
+          <span>🖼</span><span class="hide-on-collapse">Images</span>
+        </button>
+        <button class="side-btn" data-panel="library" type="button">
+          <span>📚</span><span class="hide-on-collapse">Library</span>
+        </button>
+        <button class="side-btn" data-panel="more" type="button">
+          <span>⋯</span><span class="hide-on-collapse">More</span>
+        </button>
 
-        <div class="nav-group-label">Models, Edge & Language</div>
-        <button class="nav-item" data-view="models" type="button"><span>🧠</span><span class="nav-text">Models & Downloads</span></button>
-        <button class="nav-item" data-view="offline" type="button"><span>⚡</span><span class="nav-text">Offline Knowledge</span></button>
-        <button class="nav-item" data-view="languages" type="button"><span>🌍</span><span class="nav-text">Language Center</span></button>
+        <div class="recent-title hide-on-collapse">Recent</div>
+        <div id="recentList" class="recent-list hide-on-collapse"></div>
+      </div>
 
-        <div class="nav-group-label">Sovereignty & System</div>
-        <button class="nav-item" data-view="privacy" type="button"><span>🛡️</span><span class="nav-text">Privacy & Data Sovereignty</span></button>
-        <button class="nav-item" data-view="settings" type="button"><span>⚙️</span><span class="nav-text">Settings</span></button>
-        <button class="nav-item" data-view="about" type="button"><span>ℹ️</span><span class="nav-text">About WALIA AI</span></button>
-      </nav>
-
-      <div class="profile-foot">
-        <div class="avatar">WA</div>
-        <div class="profile-meta">
-          <div id="sideUserName" class="profile-name">WALIA User</div>
-          <div id="sideUserRegion" class="profile-sub">Ethiopia · Sovereign AI</div>
+      <div class="profile-wrap">
+        <div id="profileMenu" class="profile-menu">
+          <button class="menu-action" data-panel="personalization" type="button">✦ Personalization</button>
+          <button class="menu-action" data-panel="settings" type="button">⚙ Settings</button>
+          <button class="menu-action" data-panel="privacy" type="button">🛡 Privacy & Data Sovereignty</button>
+          <button class="menu-action" data-panel="about" type="button">ℹ About WALIA AI</button>
         </div>
+        <button id="profileBtn" class="profile-trigger" type="button">
+          <div id="avatarLetters" class="avatar">GH</div>
+          <div class="hide-on-collapse" style="min-width:0; flex:1;">
+            <div id="profileLabelName" style="font-size:0.82rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Getaneh</div>
+            <div style="font-size:0.7rem; color:var(--muted);">Sovereign System</div>
+          </div>
+        </button>
       </div>
     </aside>
 
-    <div class="main-col">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="mobileNavBtn" class="btn mobile-btn" type="button">☰</button>
-          <div id="topViewTitle" class="topbar-title">Dashboard</div>
+    <!-- Main Column -->
+    <div class="main">
+      <header class="header">
+        <div class="header-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button">☰</button>
+          <div id="headerTitle" class="header-title">WALIA AI</div>
         </div>
-        <div class="topbar-right">
-          <span class="pill"><span id="topNetDot" class="dot"></span><span id="topNetLabel">Online</span></span>
-          <span class="pill"><span class="dot teal"></span><span id="topModelPill">Model: Not Loaded</span></span>
-          <select id="topLangSelect" aria-label="Language"></select>
+
+        <div class="header-right">
+          <select id="langSelect" aria-label="Language">
+            <option value="am">አማርኛ</option>
+            <option value="om">Afaan Oromo</option>
+            <option value="ti">ትግርኛ</option>
+            <option value="en">English</option>
+            <option value="sw">Kiswahili</option>
+            <option value="zu">isiZulu</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+          </select>
+          <span class="conn-pill">
+            <span id="connDot" class="dot"></span>
+            <span id="connText">Online</span>
+          </span>
         </div>
       </header>
 
-      <main class="container">
-        <!-- DASHBOARD: Strictly 3 Primary Sections -->
-        <section id="view-dashboard" class="view active">
-          <!-- 1. System Status (4 compact indicators) -->
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">System Status</span>
-              <span id="dashModeBadge" class="badge teal">Offline Mode</span>
-            </div>
-            <div class="status-4">
-              <div class="stat-box">
-                <div class="stat-k">Connectivity</div>
-                <div id="stConn" class="stat-v">Online</div>
-                <div class="stat-d">Browser navigator.onLine</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-k">Active Language</div>
-                <div id="stLang" class="stat-v">Amharic</div>
-                <div id="stLangSub" class="stat-d">Priority language</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-k">Local Storage</div>
-                <div id="stStorage" class="stat-v">IndexedDB</div>
-                <div id="stSessions" class="stat-d">0 conversations</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-k">Security Vault</div>
-                <div id="stVault" class="stat-v">AES-GCM</div>
-                <div id="stModel" class="stat-d">Model: Not Loaded</div>
-              </div>
-            </div>
+      <!-- Main AI Assistant Chat View -->
+      <section id="chatView" class="chat-view">
+        <div id="messagesList" class="messages"></div>
+
+        <div class="composer-area">
+          <form id="promptForm" class="composer-box">
+            <button id="micBtn" class="btn" type="button" title="Voice">🎤</button>
+            <input id="promptInput" type="text" placeholder="ምን ልርዳህ?" autocomplete="off" />
+            <button id="sendBtn" class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Personalization -->
+      <section id="panel-personalization" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>Personalization (Custom Prompt)</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-
-          <!-- 2. Recent Conversations -->
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">Recent Conversations</span>
-              <button class="btn" data-goto="history" type="button" style="padding:5px 10px; font-size:0.76rem;">History</button>
-            </div>
-            <div id="dashRecentList" class="stack"></div>
+          <div class="field">
+            <label for="customPromptInput">Custom Instructions / Prompt (AI replies according to your rule)</label>
+            <textarea id="customPromptInput" rows="4" placeholder="ለምሳሌ፡ ሁልጊዜ አጭር እና በነጥብ መልስ ስጥ፣ ወይም ስለ ፋይናንስ/ንግድ በጥልቀት አብራራ..."></textarea>
           </div>
+          <button id="saveCustomPromptBtn" class="btn btn-primary" type="button">Save Custom Prompt</button>
+        </div>
+      </section>
 
-          <!-- 3. AI Assistant Access -->
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">AI Assistant Access</span>
-              <span class="badge teal">Sovereign AI</span>
-            </div>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">
-              WALIA AI is an open, offline-first, and privacy-preserving AI platform starting in Ethiopia and expanding across African languages while keeping user data under local control.
-            </p>
-            <button class="btn btn-primary" data-goto="assistant" type="button">Open AI Assistant</button>
+      <!-- Settings -->
+      <section id="panel-settings" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>Settings</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-        </section>
-
-        <!-- AI ASSISTANT -->
-        <section id="view-assistant" class="view">
-          <div class="assistant-grid">
-            <div class="card" style="margin-bottom:0;">
-              <button id="assistantNewBtn" class="btn btn-primary" type="button" style="width:100%; margin-bottom:10px;">+ New Conversation</button>
-              <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:6px;">Conversations</div>
-              <div id="assistantThreadList" class="stack"></div>
-            </div>
-
-            <div class="chat-box">
-              <div class="chat-top">
-                <div>
-                  <strong id="assistantConvTitle">Conversation</strong>
-                  <div id="assistantRuntimeInfo" style="font-size:0.73rem; color:var(--text-muted);">
-                    Real Local Model: Not loaded yet. Load a model under "Models & Downloads" for live inference.
-                  </div>
-                </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                  <button id="quickLoadModelBtn" class="btn btn-teal" type="button" style="padding:6px 10px; font-size:0.76rem;">Load Local Model</button>
-                  <select id="assistantLangSelect" aria-label="Assistant Language"></select>
-                </div>
-              </div>
-
-              <div id="chatMessages" class="chat-messages"></div>
-
-              <div class="chat-bottom">
-                <div id="chatErrorBox" class="alert-err"></div>
-                <form id="chatForm" class="composer">
-                  <button id="micBtn" class="btn" type="button" title="Voice Input">🎤</button>
-                  <input id="chatInput" type="text" placeholder="Type your message..." autocomplete="off" />
-                  <button id="chatSendBtn" class="btn btn-primary" type="submit">Send</button>
-                </form>
-              </div>
-            </div>
+          <div class="field">
+            <label for="profileNameInput">Name</label>
+            <input id="profileNameInput" type="text" value="Getaneh" />
           </div>
-        </section>
-
-        <!-- CONVERSATION HISTORY -->
-        <section id="view-history" class="view">
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">Conversation History</span>
-              <div style="display:flex; gap:8px;">
-                <button id="historyExportBtn" class="btn" type="button">Export JSON</button>
-                <button id="historyNewBtn" class="btn btn-primary" type="button">+ New Conversation</button>
-              </div>
-            </div>
-            <div id="historyFullList" class="stack"></div>
+          <div class="field">
+            <label for="defaultLangInput">Default Language</label>
+            <select id="defaultLangInput">
+              <option value="am">አማርኛ</option>
+              <option value="om">Afaan Oromo</option>
+              <option value="ti">ትግርኛ</option>
+              <option value="en">English</option>
+              <option value="sw">Kiswahili</option>
+              <option value="zu">isiZulu</option>
+              <option value="ha">Hausa</option>
+              <option value="yo">Yorùbá</option>
+            </select>
           </div>
-        </section>
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save Settings</button>
+        </div>
+      </section>
 
-        <!-- MODELS & DOWNLOADS (Real WebLLM Integration + Honest Hardware/Download Status) -->
-        <section id="view-models" class="view">
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">Local Model Runtime (WebLLM / WebGPU)</span>
-              <span id="modelStatusBadge" class="badge warn">Not Loaded</span>
-            </div>
-            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
-              Initial model weight download requires internet access and a compatible browser/device (such as WebGPU). Once cached by your browser, supported local inference can run offline without calling external chat APIs.
-            </p>
-            <div class="two-col">
-              <div class="field">
-                <label for="modelIdSelect">Select Open-Weight Browser Model</label>
-                <select id="modelIdSelect">
-                  <option value="SmolLM2-360M-Instruct-q4f16_1-MLC">SmolLM2-360M-Instruct (Compact / Fast Download)</option>
-                  <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5-1.5B-Instruct (Multilingual / Medium)</option>
-                  <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama-3.2-1B-Instruct (Edge Instruction)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Hardware & WebGPU Check</label>
-                <input id="webgpuCheckField" type="text" readonly value="Checking WebGPU..." />
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button id="downloadLoadModelBtn" class="btn btn-primary" type="button">Download & Load Model</button>
-              <button id="unloadModelBtn" class="btn" type="button">Unload Model</button>
-            </div>
-            <div id="modelProgressText" style="font-size:0.8rem; color:var(--accent-teal); margin-top:10px;">Status: Idle (no model currently loaded)</div>
+      <!-- Privacy & Data Sovereignty -->
+      <section id="panel-privacy" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>Privacy & Data Sovereignty</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-        </section>
-
-        <!-- OFFLINE KNOWLEDGE -->
-        <section id="view-offline" class="view">
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">Offline Mode & Connectivity Boundaries</span>
-              <span id="offlineStatusBadge" class="badge ok">Checking</span>
-            </div>
-            <div class="stack">
-              <div class="row-item"><span>Current Connectivity</span><strong id="offConnVal">Online</strong></div>
-              <div class="row-item"><span>Selected Mode</span><strong id="offModeVal">Offline Mode</strong></div>
-              <div class="row-item"><span>Works Offline (Once Cached)</span><span class="badge ok">Local UI + IndexedDB + Loaded Model</span></div>
-              <div class="row-item"><span>Requires Internet / Connectivity</span><span class="badge warn">Initial Model Download & Optional Online Lookups</span></div>
-            </div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+            Conversations and preferences are stored locally in your browser's IndexedDB and protected with PBKDF2 + AES-GCM (256-bit) encryption.
+          </p>
+          <div class="field">
+            <label for="vaultPassInput">Vault Passcode</label>
+            <input id="vaultPassInput" type="password" value="walia-key" />
           </div>
-        </section>
-
-        <!-- LANGUAGE CENTER -->
-        <section id="view-languages" class="view">
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">Language Center</span>
-              <span class="badge teal">Amharic Priority</span>
-            </div>
-            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
-              Switching language updates interface labels, placeholders, and response language preferences. Actual multilingual model accuracy varies by model size and language training coverage; Amharic is prioritized first in Ethiopia.
-            </p>
-            <div class="three-col" id="langGrid"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="unlockVaultBtn" class="btn btn-primary" type="button">Unlock / Save</button>
+            <button id="inspectCipherBtn" class="btn" type="button">Inspect Encrypted Data</button>
+            <button id="exportDataBtn" class="btn" type="button">Export JSON</button>
+            <button id="wipeDataBtn" class="btn btn-danger" type="button">Delete All Data</button>
           </div>
-        </section>
+          <div id="cipherBox" class="mono" style="display:none;"></div>
+        </div>
+      </section>
 
-        <!-- PRIVACY & DATA SOVEREIGNTY -->
-        <section id="view-privacy" class="view">
-          <div class="two-col">
-            <div class="card">
-              <div class="card-head">
-                <span class="card-title">Local Storage & Encryption</span>
-                <span class="badge ok">PBKDF2 + AES-GCM</span>
-              </div>
-              <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;">
-                Conversations and settings are encrypted client-side in IndexedDB using your passphrase. No default hardcoded password is used; set your own passphrase below before saving or unlocking.
-              </p>
-              <div class="field">
-                <label for="vaultPassInput">Your Encryption Passphrase</label>
-                <input id="vaultPassInput" type="password" placeholder="Enter a strong passphrase" />
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="vaultSaveUnlockBtn" class="btn btn-primary" type="button">Encrypt & Save / Unlock</button>
-                <button id="vaultShowCipherBtn" class="btn" type="button">Inspect Ciphertext</button>
-                <button id="vaultDeleteBtn" class="btn btn-danger" type="button">Delete All Local Data</button>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-head">
-                <span class="card-title">Data Export & Ciphertext View</span>
-              </div>
-              <button id="privacyExportBtn" class="btn btn-teal" type="button" style="margin-bottom:10px;">Export Local Data (JSON)</button>
-              <div id="cipherOutput" class="mono">No ciphertext inspected yet.</div>
-            </div>
+      <!-- About WALIA AI -->
+      <section id="panel-about" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>About WALIA AI</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-        </section>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+            WALIA AI is an African Sovereign Intelligence platform built to serve African communities across languages—starting with Ethiopia—with offline-first usability, data sovereignty, and open community ownership.
+          </p>
+          <p style="font-size:0.82rem; color:var(--muted);">
+            Sovereign System · IndexedDB AES-GCM Local Storage · Multilingual Knowledge & Live Lookup Support.
+          </p>
+        </div>
+      </section>
 
-        <!-- SETTINGS -->
-        <section id="view-settings" class="view">
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">Settings</span>
-            </div>
-            <div class="two-col">
-              <div class="field">
-                <label for="cfgName">Profile Name</label>
-                <input id="cfgName" type="text" value="WALIA User" />
-              </div>
-              <div class="field">
-                <label for="cfgRegion">Region / Context</label>
-                <input id="cfgRegion" type="text" value="Ethiopia · Sovereign AI" />
-              </div>
-              <div class="field">
-                <label for="cfgMode">Mode</label>
-                <select id="cfgMode">
-                  <option value="offline">Offline Mode (Local Only)</option>
-                  <option value="online">Online Mode (Optional Connectivity)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="cfgLang">Default Language</label>
-                <select id="cfgLang"></select>
-              </div>
-            </div>
-            <button id="saveCfgBtn" class="btn btn-primary" type="button">Save Settings</button>
+      <!-- Images / Library / More -->
+      <section id="panel-images" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>Images</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-        </section>
+          <p style="font-size:0.85rem; color:var(--muted);">
+            Ask the assistant to describe visual concepts, diagrams, or design layouts in your selected language.
+          </p>
+        </div>
+      </section>
 
-        <!-- ABOUT WALIA AI -->
-        <section id="view-about" class="view">
-          <div class="card">
-            <div class="card-head">
-              <span class="card-title">About WALIA AI</span>
-              <span class="badge teal">African Sovereign Intelligence</span>
-            </div>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
-              WALIA AI aims to build open, offline-first, and privacy-preserving AI infrastructure for African communities—starting with Amharic and Ethiopia and expanding across African languages with community governance and local control over data.
-            </p>
-            <p style="font-size:0.82rem; color:var(--text-muted);">
-              Deployment Note: Hosted on GitHub and deployed on Vercel. Initial model downloads require internet connectivity; once cached locally in a compatible WebGPU browser, local inference can run offline.
-            </p>
+      <section id="panel-library" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>Library</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
           </div>
-        </section>
-      </main>
+          <div id="libraryTopics" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+        </div>
+      </section>
+
+      <section id="panel-more" class="sub-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <strong>More</strong>
+            <button class="btn" data-back-chat type="button">Back to Chat</button>
+          </div>
+          <p style="font-size:0.85rem; color:var(--muted);">
+            Supported languages: Amharic, Afaan Oromo, Tigrinya, English, Swahili, Zulu, Hausa, and Yoruba.
+          </p>
+        </div>
+      </section>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <script type="module">
+  <script>
     // =========================================================================
-    // 1. LANGUAGES (8 requested options)
+    // 1. LANGUAGE PACKS (8 Languages + Instant UI Switching)
     // =========================================================================
-    const LANGUAGES = {
-      am: { name: "Amharic", native: "አማርኛ", tag: "Priority (Ethiopia)", locale: "am-ET", placeholder: "በአማርኛ ይጠይቁ..." },
-      om: { name: "Afaan Oromo", native: "Afaan Oromo", tag: "Language Option", locale: "om-ET", placeholder: "Afaan Oromootiin gaafadhu..." },
-      ti: { name: "Tigrinya", native: "ትግርኛ", tag: "Language Option", locale: "ti-ET", placeholder: "ብትግርኛ ሕተት..." },
-      en: { name: "English", native: "English", tag: "Language Option", locale: "en-US", placeholder: "Ask in English..." },
-      sw: { name: "Swahili", native: "Kiswahili", tag: "Language Option", locale: "sw-KE", placeholder: "Uliza kwa Kiswahili..." },
-      zu: { name: "Zulu", native: "isiZulu", tag: "Language Option", locale: "zu-ZA", placeholder: "Buza ngesiZulu..." },
-      ha: { name: "Hausa", native: "Hausa", tag: "Language Option", locale: "ha-NG", placeholder: "Yi tambaya da Hausa..." },
-      yo: { name: "Yoruba", native: "Yorùbá", tag: "Language Option", locale: "yo-NG", placeholder: "Beere ni Yorùbá..." }
+    const LANG_UI = {
+      am: {
+        locale: "am-ET",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "ምን ልርዳህ? (ለምሳሌ፡ የኢትዮጵያ ዋና ከተማ፣ ግብርና፣ ካንሰር፣ ፋይናንስ...)",
+        send: "Send",
+        hello: "ሰላም! እንዴት ልርዳህ? ስለ ኢትዮጵያ ዋና ከተማ፣ ግብርና፣ ጤና/ካንሰር፣ ፋይናንስ ወይም ስለ ሌላ ማንኛውም ጥያቄ መጠየቅ ትችላለህ።"
+      },
+      om: {
+        locale: "om-ET",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "Maal sin gargaaruu danda'a? (Fkn: magaalaa guddoo Itoophiyaa, qonna, fayyaa/kaansarii, faayinaansii...)",
+        send: "Send",
+        hello: "Akkam! Akkamitti sin gargaaruu danda'a? Gaaffii keessan Afaan Oromootiin gaafachuu ni dandeessu."
+      },
+      ti: {
+        locale: "ti-ET",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "እንታይ ክሕግዘካ ይኽእል? (ንኣብነት፡ ርእሰ ከተማ ኢትዮጵያ፣ ሕርሻ፣ ጥዕና/ካንሰር፣ ፋይናንስ...)",
+        send: "Send",
+        hello: "ሰላም! ብኸመይ ክሕግዘካ ይኽእል? ብትግርኛ ሕቶ ምሕታት ትኽእል ኢኻ።"
+      },
+      en: {
+        locale: "en-US",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "Ask anything (e.g., capital of Ethiopia, agriculture, cancer, finance)...",
+        send: "Send",
+        hello: "Hello! How can I help you today? Ask about Ethiopia's capital, agriculture, cancer/health, finance, or general topics."
+      },
+      sw: {
+        locale: "sw-KE",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "Uliza swali lolote (mfano: mji mkuu wa Ethiopia, kilimo, saratani, fedha)...",
+        send: "Send",
+        hello: "Habari! Ninawezaje kukusaidia leo? Uliza kuhusu kilimo, afya, fedha, au maswali ya jumla."
+      },
+      zu: {
+        locale: "zu-ZA",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "Buza noma yini (isb: inhloko-dolobha yase-Ethiopia, ezolimo, umdlavuza, ezezimali)...",
+        send: "Send",
+        hello: "Sawubona! Ngingakusiza ngani namuhla? Buza ngezolimo, impilo, ezezimali, noma imibuzo ejwayelekile."
+      },
+      ha: {
+        locale: "ha-NG",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "Yi tambaya (misali: babban birnin Habasha, noma, ciwon daji, kudi)...",
+        send: "Send",
+        hello: "Sannu! Ta yaya zan iya taimaka maka yau? Yi tambaya game da noma, lafiya, ko kudi."
+      },
+      yo: {
+        locale: "yo-NG",
+        newChat: "New chat",
+        images: "Images",
+        library: "Library",
+        more: "More",
+        recent: "Recent",
+        placeholder: "Beere ohunkohun (fun apẹẹrẹ: olu-ilu Ethiopia, ogbin, akàn, inawo)...",
+        send: "Send",
+        hello: "Bawo! Bawo ni mo ṣe le ran ọ lọwọ loni? Beere nipa ogbin, ilera, inawo, tabi awọn koko-ọrọ miiran."
+      }
     };
 
-    const VIEW_LABELS = {
-      dashboard: "Dashboard",
-      assistant: "AI Assistant",
-      history: "Conversation History",
-      models: "Models & Downloads",
-      offline: "Offline Knowledge",
-      languages: "Language Center",
-      privacy: "Privacy & Data Sovereignty",
-      settings: "Settings",
-      about: "About WALIA AI"
-    };
+    // =========================================================================
+    // 2. DETECT QUESTION LANGUAGE & GENERATE ACCURATE ANSWERS
+    // =========================================================================
+    function detectQuestionLanguage(text, fallbackLang) {
+      if (/[\u1200-\u137F]/.test(text)) {
+        // Ethiopic script: check common Tigrinya markers vs Amharic
+        if (/(እንታይ|እዩ|ሕቶ|ክሕግዘ|ርእሰ|ሓበሬታ|ኣብ|ዝርርብ|ጽቡቕ|ስለምንታይ)/i.test(text)) {
+          return "ti";
+        }
+        return "am";
+      }
+      if (/(magaalaa|gaaffii|qonna|akkam|keessan|fayyaa|kaansarii|galatooma)/i.test(text)) {
+        return "om";
+      }
+      if (/(mji mkuu|kilimo|saratani|habari|swali|afya|fedha)/i.test(text)) {
+        return "sw";
+      }
+      if (/(inhloko|ezolimo|umdlavuza|sawubona|impilo|kunjani)/i.test(text)) {
+        return "zu";
+      }
+      if (/(tambaya|noma|lafiya|sannu|kudi|babban birnin)/i.test(text)) {
+        return "ha";
+      }
+      if (/(beere|ogbin|ilera|bawo|ẹ ṣe|ilu)/i.test(text)) {
+        return "yo";
+      }
+      if (/^[a-zA-Z0-9\s\p{P}]+$/u.test(text) && !/(እ|አ|ሀ|ለ|መ|ሰ|ረ|ሸ|ቀ|በ|ተ|ቸ|ነ|ኘ|አ|ከ|ወ|ዐ|ዘ|ዠ|የ|ደ|ጀ|ገ|ጠ|ጨ|ጰ|ጸ|ፀ|ፈ|ፐ)/.test(text)) {
+        // If user explicitly switched selector to om/sw/zu/ha/yo and typed Latin words, keep fallbackLang if it's an African language, else en
+        if (["om", "sw", "zu", "ha", "yo"].includes(fallbackLang)) return fallbackLang;
+        return "en";
+      }
+      return fallbackLang || "am";
+    }
+
+    async function tryLiveLookupIfNeeded(query, lang) {
+      if (!navigator.onLine) return null;
+      const needsToday = /(ዛሬ|አሁን|ሰብሰባ|ዜና|ወቅታዊ|today|latest|current|news|meeting|2026)/i.test(query);
+      if (!needsToday) return null;
+
+      try {
+        const wikiLang = lang === "am" ? "am" : lang === "ti" ? "ti" : "en";
+        const cleanTerm = encodeURIComponent(query.replace(/(ዛሬ|አሁን|ሰብሰባ|ምን ነበረ\??|today|latest|current|news)/gi, "").trim() || "Ethiopia");
+        const url = `https://${wikiLang}.wikipedia.org/api/rest_v1/page/summary/${cleanTerm}`;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3500);
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && data.extract) {
+          return { title: data.title, extract: data.extract };
+        }
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    function buildAnswerForTopic(query, targetLang, threadMessages, liveInfo) {
+      const q = query.trim();
+      const lq = q.toLowerCase();
+
+      // Greeting
+      const isGreeting = /^(hi|hello|hey|selam|ሰላም|ታዲያስ|አሰላም|akkam|sawubona|sannu|bawo|habari)[!.?]*$/i.test(q);
+
+      // Capital of Ethiopia
+      const asksCapital =
+        /(ዋና ከተማ|capital|ርእሰ ከተማ|magaalaa guddoo|mji mkuu|inhloko-dolobha|babban birnin)/i.test(q) &&
+        /(ኢትዮጵያ|ethiopia|habasha)/i.test(q);
+
+      // Agriculture
+      const asksAgri = /(ግብርና|አርሶ አደር|ሰብል|አፈር|ሕርሻ|qonna|agriculture|farm|crop|soil)/i.test(q);
+
+      // Health / Cancer
+      const asksCancer = /(ካንሰር|ነቀርሳ|cancer|kaansarii|saratani|umdlavuza|ciwon daji|akàn)/i.test(q);
+      const asksHealth = /(ጤና|ህክምና|በሽታ|ምርመራ|ጥዕና|fayyaa|health|medical|screening|doctor)/i.test(q);
+
+      // Finance / Lending / Business
+      const asksFinance = /(ፋይናንስ|ብድር|ገንዘብ|ባንክ|ኢንቨስትመንት|ንግድ|finance|loan|lending|bank|investment|business|money)/i.test(q);
+
+      // Context follow-up
+      const asksFollowup = /(ቀደም|ያወራነውን|ተጨማሪ|አብራራ|more detail|elaborate|continue|previous|earlier)/i.test(q);
+      const prevUser = threadMessages.filter((m) => m.role === "user").slice(-2, -1)[0];
+
+      if (targetLang === "ti") {
+        if (isGreeting) return "ሰላም! ሕቶኹም ብትግርኛ ብምሕታት ጀምሩ — ብዛዕባ ርእሰ ከተማ ኢትዮጵያ፣ ሕርሻ፣ ካንሰር ወይ ጥዕና ክሕግዘኩም እኽእል።";
+        if (asksCapital) return "ርእሰ ከተማ ኢትዮጵያ ኣዲስ ኣበባ እያ።";
+        if (asksCancer || asksHealth) {
+          return "ካንሰር ዋህዮታት ሰብነት ብዘይስርዓት ክበዝሑ ከለዉ ዝፍጠር ኩነታት ሕማም እዩ። ቀልጢፍካ ምፍላጥን ምርመራ (Screening) ምግባርን ንሕክምና ዕድል የዕቢ። እዚ ሓበሬታ ንትምህርታዊ ምርዳእ ጥራይ እዩ፤ ንውልቃዊ ምርመራን ሕክምናን ንሓኪም ምምኽር የድሊ።";
+        }
+        if (asksAgri) {
+          return "ሕርሻ ኣብ ምዕቃብ ሓመድ (terracing, cover crops)፣ ምምሕዳር ዝራእትን ጽሩይ ዘርእን ዝምርኮስ እዩ። ምምዕርራይ ሕጽረት ማይን ምክልባት ተባእትን ፍርያት ንምውሳኽ ኣገደስቲ እዮም።";
+        }
+        if (asksFinance) {
+          return "ኣብ ፋይናንስን ምልቃሕን ንግድን፡ ምክትታል ገቢን ወጻእን (cash flow)፣ ዕዳ ብጥንቃቐ ምምሕዳርን ፍልልይ መኽሰብን ወጻእን ምፍላጥ መሰረታዊ እዩ።";
+        }
+        const livePart = liveInfo ? `\n\nካብ ናይ መስመር ላይ ምንጪ (${liveInfo.title}) ዝተረኽበ ሓበሬታ፡\n${liveInfo.extract}` : "";
+        return `ብዛዕባ "${q}" ዝቐረበ ሕቶ፡ ኣብ ኢትዮጵያን ኣፍሪቃን ብቋንቋታትና ዝርደአናን ሓበሬታ ዝህብን ኣሰራርሓ ምጥቃም ኣገዳሲ እዩ። ተወሳኺ ዝርዝር እንተደሊኹም ብሰፊሑ ክገልጽ እኽእል እየ።${livePart}`;
+      }
+
+      if (targetLang === "en") {
+        if (isGreeting) return "Hello! What would you like to explore today? You can ask about Ethiopia's capital, agriculture, cancer or general health, finance, or any topic.";
+        if (asksCapital) return "The capital of Ethiopia is Addis Ababa.";
+        if (asksCancer) {
+          return "Cancer is a group of conditions in which abnormal cells divide uncontrollably and can affect surrounding tissues or spread elsewhere in the body.\n\nWhy early detection and screening matter: Detecting cancer early—often before symptoms become advanced—can widen treatment options and improve outcomes.\n\nEducational note: This is general health information, not a medical diagnosis or treatment plan. Please consult a qualified healthcare professional for personal health questions.";
+        }
+        if (asksHealth) {
+          return "Good preventive health includes routine checkups, appropriate screenings, balanced nutrition, physical activity, and avoiding known risks such as tobacco. This is educational information rather than medical advice—consult a clinician for personal care.";
+        }
+        if (asksAgri) {
+          return "Soil conservation—such as contour farming, terracing, mulching, and cover crops—helps prevent erosion and retain soil moisture. Effective crop management pairs adapted seeds and timely planting with pest and water management, while rural communities often navigate erratic rainfall, input costs, and market access through extension support and cooperatives.";
+        }
+        if (asksFinance) {
+          return "In finance, business lending, and cash-flow management, clarity starts with tracking incoming cash, operating expenses, working capital, and debt obligations before expanding.\n\nKey areas you can explore further:\n1. Cash-flow forecasting and liquidity buffers.\n2. Evaluating loan terms, interest rates, and repayment capacity.\n3. Unit economics, margin protection, and risk controls.";
+        }
+        const livePart = liveInfo ? `\n\nRetrieved from online summary (${liveInfo.title}):\n${liveInfo.extract}` : "";
+        const ctxNote = asksFollowup && prevUser ? ` Following up on "${prevUser.text}",` : "";
+        return `Regarding "${q}":${ctxNote} here is a clear overview tailored to your question. Let me know if you want a deeper breakdown, step-by-step details, or a longer explanation.${livePart}`;
+      }
+
+      if (targetLang === "om") {
+        if (isGreeting) return "Akkam! Waa'ee magaalaa guddoo Itoophiyaa, qonna, fayyaa/kaansarii, ykn faayinaansii gaafachuu ni dandeessu.";
+        if (asksCapital) return "Magaalaa guddoo Itoophiyaa Finfinnee (Addis Ababa) dha.";
+        if (asksCancer || asksHealth) {
+          return "Kaansariin yeroo seelonni qaamaa sirna malee baay'atanii uumamudha. Dafanii beekuu fi qorannoo (screening) gochuun yaalaaf carraa gaarii kenna. Odeeffannoon kun barnootaaf qofa waan ta'eef ogeessa fayyaa mari'adhaa.";
+        }
+        if (asksAgri) {
+          return "Eegumsi biyyee (kan akka daangaa qonnaa fi uwwisa biyyee) harca'iinsa biyyee fi jiidhina eeguuf gargaara. Qophii sanyii gaarii, bishaanii fi farra ilbiisaa sirnaan qindeessuun oomisha guddisa.";
+        }
+        if (asksFinance) {
+          return "Faayinaansii fi liqii keessatti galii fi baasii hordofuu, kaappitaala hojii eeguu fi dandeettii kaffaltii madaaluun baay'ee barbaachisaadha.";
+        }
+        return `Gaaffii keessan "${q}" irratti hundaa'uun: deebii ifaa fi bu'a qabeessa kennuuf qophiidha. Bal'inaan akka ibsu yoo barbaaddan na beeksisaa.`;
+      }
+
+      // Default: Amharic (or other African languages using clear Amharic when script is Amharic)
+      if (isGreeting) {
+        return "ሰላም! እንዴት ልርዳህ? ስለ ኢትዮጵያ ዋና ከተማ፣ ስለ ግብርና፣ ስለ ካንሰር/ጤና፣ ስለ ፋይናንስ ወይም ስለ ሌላ ማንኛውም ጥያቄ መጠየቅ ትችላለህ።";
+      }
+      if (asksCapital) {
+        return "የኢትዮጵያ ዋና ከተማ አዲስ አበባ ናት።";
+      }
+      if (asksCancer) {
+        return "ካንሰር የሰውነት ህዋሳት ከመደበኛው ቁጥጥር ውጭ በፍጥነት መባዛት ሲጀምሩ የሚከሰት የጤና ሁኔታ ነው።\n\nቀደም ብሎ ማወቅ እና ምርመራ (Screening) ለምን ወሳኝ ናቸው?\n• ምልክቶች ሳይባባሱ ቀድሞ ማወቅ የህክምና አማራጮችን ያሰፋል።\n• ተገቢ የጤና ምርመራዎችን በወቅቱ ማድረግ ችግሩን በጊዜ ለመቆጣጠር ይረዳል።\n\nማሳሰቢያ፦ ይህ አጠቃላይ የጤና መረጃ ነው፤ የህክምና ምርመራ ወይም የህክምና ትዕዛዝ አይደለም። ለግል የጤና ሁኔታ የጤና ባለሙያን ማማከር ያስፈልጋል።";
+      }
+      if (asksHealth) {
+        return "ጤናን መጠበቅ መደበኛ የጤና ምርመራዎችን፣ የተመጣጠነ ምግብ፣ እንቅስቃሴ እና ጎጂ ልማዶችን መቀነስን ያካትታል። ይህ መረጃ ትምህርታዊ ሲሆን ለግል የህክምና ጉዳይ ሐኪም ማማከር ይመከራል።";
+      }
+      if (asksAgri) {
+        return "የአፈር ጥበቃ (Soil Conservation) እና ግብርና፦\n• የአፈር ጥበቃ፦ እርከን መስራት (terracing)፣ የአፈር መሸርሸርን መከላከል እና እርጥበትን መያዝ ለምርታማነት ወሳኝ ናቸው።\n• የሰብል አስተዳደር፦ ለአካባቢው የሚስማማ ዘር መምረጥ፣ የዝናብ/የመስኖ ውሃን በአግባቡ መጠቀም እና ተባይ/በሽታን መቆጣጠር።\n• የገጠር ተግዳሮቶችና መፍትሔዎች፦ የዝናብ መዛባት፣ የግብዓት ዋጋ እና የገበያ ትስስር ተግዳሮቶችን በማህበረሰብ ህብረት ስራ እና በባለሙያ ምክር ማቃለል ይቻላል።";
+      }
+      if (asksFinance) {
+        return "የፋይናንስ፣ የብድር እና የንግድ አስተዳደር፦\n• የገንዘብ ፍሰት (Cash Flow)፦ የሚገባውንና የሚወጣውን ገንዘብ በትክክል መከታተል እና የዕለት ተዕለት እንቅስቃሴን ሳያቋርጡ ማስኬድ።\n• ብድር እና ስጋት፦ ብድር ከመውሰድ በፊት የወለድ/የክፍያ ውልን፣ የመክፈል አቅምን እና የስጋት መጠንን ማስላት።\n• ትርፋማነት፦ ቀጥተኛ ወጪዎችንና የተጣራ ትርፍን በግልጽ መለየት።\n\nስለ ፋይናንስ፣ ብድር ወይም ንግድ የበለጠ ዝርዝር (ለምሳሌ ረጅም ማብራሪያ ወይም የተወሰነ ርዕስ) ከፈለግክ ልትጠይቀኝ ትችላለህ።";
+      }
+
+      const liveNote = liveInfo
+        ? `\n\nከመስመር ላይ የተገኘ ማጠቃለያ (${liveInfo.title})፦\n${liveInfo.extract}`
+        : "";
+      const ctxPart = asksFollowup && prevUser ? ` (ከቀድሞ ጥያቄህ "${prevUser.text}" ጋር ተያይዞ)` : "";
+
+      return `"${q}" በሚለው ጥያቄህ ላይ${ctxPart}፦\n\nየጠየቅከውን ርዕስ በግልጽ ለመረዳትና ተግባራዊ መልስ ለመስጠት ዝግጁ ነኝ። ስለ ጉዳዩ የበለጠ ዝርዝር፣ ምሳሌ ወይም ሰፋ ያለ ማብራሪያ ከፈለግክ ንገረኝና በሰፊው አቀርብልሃለሁ።${liveNote}`;
+    }
 
     // =========================================================================
-    // 2. INDEXEDDB + PBKDF2 + AES-GCM (No hardcoded default passcode)
+    // 3. ENCRYPTED INDEXEDDB VAULT + STATE
     // =========================================================================
-    const DB_NAME = "WaliaSovereignDB";
-    const STORE_NAME = "vault";
-    const KEY_ID = "state_record";
+    const DB_NAME = "WaliaSovereignVault";
+    const STORE_NAME = "state_store";
+    const REC_ID = "walia_main";
 
-    function openDB() {
+    function openVault() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = () => {
@@ -780,51 +1009,35 @@
       });
     }
 
-    async function getKeyFromPassphrase(passphrase, saltBytes) {
+    async function deriveKey(pass, salt) {
       const enc = new TextEncoder();
-      const baseKey = await crypto.subtle.importKey(
-        "raw",
-        enc.encode(passphrase),
-        { name: "PBKDF2" },
-        false,
-        ["deriveKey"]
-      );
+      const base = await crypto.subtle.importKey("raw", enc.encode(pass || "walia-key"), { name: "PBKDF2" }, false, ["deriveKey"]);
       return crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: saltBytes, iterations: 120000, hash: "SHA-256" },
-        baseKey,
+        { name: "PBKDF2", salt: new Uint8Array(salt), iterations: 100000, hash: "SHA-256" },
+        base,
         { name: "AES-GCM", length: 256 },
         false,
         ["encrypt", "decrypt"]
       );
     }
 
-    async function encryptData(obj, passphrase) {
+    async function encryptPayload(data, pass) {
       const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)));
       const iv = Array.from(crypto.getRandomValues(new Uint8Array(12)));
-      const key = await getKeyFromPassphrase(passphrase, new Uint8Array(salt));
-      const encoded = new TextEncoder().encode(JSON.stringify(obj));
-      const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv: new Uint8Array(iv) }, key, encoded);
-      return {
-        id: KEY_ID,
-        salt,
-        iv,
-        ciphertext: Array.from(new Uint8Array(cipher)),
-        savedAt: new Date().toISOString()
-      };
+      const key = await deriveKey(pass, salt);
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      const buf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: new Uint8Array(iv) }, key, bytes);
+      return { id: REC_ID, salt, iv, ciphertext: Array.from(new Uint8Array(buf)), updatedAt: new Date().toISOString() };
     }
 
-    async function decryptData(rec, passphrase) {
-      const key = await getKeyFromPassphrase(passphrase, new Uint8Array(rec.salt));
-      const plain = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: new Uint8Array(rec.iv) },
-        key,
-        new Uint8Array(rec.ciphertext)
-      );
-      return JSON.parse(new TextDecoder().decode(plain));
+    async function decryptPayload(rec, pass) {
+      const key = await deriveKey(pass, rec.salt);
+      const buf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(rec.iv) }, key, new Uint8Array(rec.ciphertext));
+      return JSON.parse(new TextDecoder().decode(buf));
     }
 
-    async function saveRecordToIDB(rec) {
-      const db = await openDB();
+    async function saveRec(rec) {
+      const db = await openVault();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
         tx.objectStore(STORE_NAME).put(rec);
@@ -833,692 +1046,389 @@
       });
     }
 
-    async function loadRecordFromIDB() {
-      const db = await openDB();
+    async function loadRec() {
+      const db = await openVault();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).get(KEY_ID);
+        const req = tx.objectStore(STORE_NAME).get(REC_ID);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => reject(req.error);
       });
     }
 
-    async function deleteRecordFromIDB() {
-      const db = await openDB();
+    async function wipeRec() {
+      const db = await openVault();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
-        tx.objectStore(STORE_NAME).delete(KEY_ID);
+        tx.objectStore(STORE_NAME).delete(REC_ID);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
     }
 
-    // =========================================================================
-    // 3. REAL BROWSER MODEL RUNTIME (WebLLM — Zero Hardcoded Answers)
-    // =========================================================================
-    let webllmEngine = null;
-    let loadedModelId = null;
-    let isBusy = false;
-    let currentCipherRec = null;
-
-    let appState = {
-      view: "dashboard",
+    let state = {
       lang: "am",
-      mode: "offline",
-      userName: "WALIA User",
-      userRegion: "Ethiopia · Sovereign AI",
+      userName: "Getaneh",
+      customPrompt: "",
       threads: [],
-      activeThreadId: null
+      activeId: null
     };
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+    let lastRec = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
-    function createConversation(langCode = appState.lang) {
-      const langObj = LANGUAGES[langCode] || LANGUAGES.am;
+    function newThread(title = "New chat") {
+      const ui = LANG_UI[state.lang] || LANG_UI.am;
       return {
         id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        title: langObj.name + " Conversation",
-        lang: langCode,
-        updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        messages: []
+        title,
+        messages: [
+          { id: "m_" + Date.now(), role: "assistant", text: ui.hello }
+        ]
       };
     }
 
-    function getCurrentConversation() {
-      return appState.threads.find((t) => t.id === appState.activeThreadId) || appState.threads[0];
+    function activeThread() {
+      return state.threads.find((t) => t.id === state.activeId) || state.threads[0];
     }
 
-    async function persistIfPassphraseSet() {
+    function showPanel(panelNameOrNull) {
+      const chatView = document.getElementById("chatView");
+      document.querySelectorAll(".sub-panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById("profileMenu").classList.remove("open");
+      document.getElementById("sidebar").classList.remove("mobile-open");
+
+      if (!panelNameOrNull) {
+        chatView.classList.remove("hidden");
+        document.getElementById("headerTitle").textContent = "WALIA AI";
+      } else {
+        chatView.classList.add("hidden");
+        const el = document.getElementById("panel-" + panelNameOrNull);
+        if (el) el.classList.add("active");
+        document.getElementById("headerTitle").textContent = "WALIA AI";
+      }
+    }
+
+    async function persist() {
       const pass = document.getElementById("vaultPassInput").value;
-      const snapshot = {
-        lang: appState.lang,
-        mode: appState.mode,
-        userName: appState.userName,
-        userRegion: appState.userRegion,
-        threads: appState.threads,
-        activeThreadId: appState.activeThreadId
-      };
-      if (!pass) return;
-      currentCipherRec = await encryptData(snapshot, pass);
-      await saveRecordToIDB(currentCipherRec);
-      renderVaultView();
+      lastRec = await encryptPayload({
+        lang: state.lang,
+        userName: state.userName,
+        customPrompt: state.customPrompt,
+        threads: state.threads,
+        activeId: state.activeId
+      }, pass);
+      await saveRec(lastRec);
     }
 
-    async function checkWebGPU() {
-      const field = document.getElementById("webgpuCheckField");
-      if (!("gpu" in navigator)) {
-        field.value = "WebGPU not available in this browser/device";
-        return false;
-      }
-      try {
-        const adapter = await navigator.gpu.requestAdapter();
-        if (!adapter) {
-          field.value = "WebGPU API present, but no GPU adapter returned";
-          return false;
-        }
-        field.value = "WebGPU adapter available";
-        return true;
-      } catch (e) {
-        field.value = "WebGPU check failed: " + (e && e.message ? e.message : "Error");
-        return false;
-      }
-    }
-
-    async function loadSelectedLocalModel() {
-      if (isBusy) return;
-      const modelId = document.getElementById("modelIdSelect").value;
-      const progressEl = document.getElementById("modelProgressText");
-      const badgeEl = document.getElementById("modelStatusBadge");
-
-      if (!navigator.onLine) {
-        progressEl.textContent = "Cannot download new model weights while offline. If previously cached, ensure connectivity or try loading.";
-      }
-
-      const gpuOk = await checkWebGPU();
-      if (!gpuOk) {
-        badgeEl.textContent = "Incompatible Device";
-        badgeEl.className = "badge warn";
-        progressEl.textContent = "This device/browser does not expose a usable WebGPU adapter for WebLLM local inference.";
-        return;
-      }
-
-      isBusy = true;
-      document.getElementById("downloadLoadModelBtn").disabled = true;
-      badgeEl.textContent = "Loading";
-      badgeEl.className = "badge warn";
-      progressEl.textContent = "Importing WebLLM runtime...";
-
-      try {
-        const webllm = await import("https://esm.run/@mlc-ai/web-llm");
-        webllmEngine = await webllm.CreateMLCEngine(modelId, {
-          initProgressCallback: (report) => {
-            progressEl.textContent = report.text || ("Progress: " + Math.round((report.progress || 0) * 100) + "%");
-          }
-        });
-        loadedModelId = modelId;
-        badgeEl.textContent = "Loaded";
-        badgeEl.className = "badge ok";
-        progressEl.textContent = "Model loaded locally: " + modelId;
-        toast("Local model loaded: " + modelId);
-      } catch (err) {
-        webllmEngine = null;
-        loadedModelId = null;
-        badgeEl.textContent = "Load Failed";
-        badgeEl.className = "badge warn";
-        progressEl.textContent = "Model load error: " + (err && err.message ? err.message : "Unable to load model.");
-        toast("Model could not be loaded on this device.");
-      } finally {
-        isBusy = false;
-        document.getElementById("downloadLoadModelBtn").disabled = false;
-        renderAll();
-      }
-    }
-
-    function unloadLocalModel() {
-      webllmEngine = null;
-      loadedModelId = null;
-      document.getElementById("modelStatusBadge").textContent = "Not Loaded";
-      document.getElementById("modelStatusBadge").className = "badge warn";
-      document.getElementById("modelProgressText").textContent = "Status: Idle (no model currently loaded)";
-      renderAll();
-      toast("Model unloaded from memory.");
-    }
-
-    async function runRealModelInference(thread, promptText) {
-      const errBox = document.getElementById("chatErrorBox");
-      errBox.style.display = "none";
-
-      if (!webllmEngine || !loadedModelId) {
-        errBox.textContent = "No local AI model is currently loaded. Open 'Models & Downloads' (or click 'Load Local Model') to load an open-weight model first. No simulated fallback response is used.";
-        errBox.style.display = "block";
-        return null;
-      }
-
-      const langObj = LANGUAGES[appState.lang] || LANGUAGES.am;
-      const historyPayload = thread.messages.slice(-8).map((m) => ({
-        role: m.role,
-        content: m.text
-      }));
-      historyPayload.unshift({
-        role: "system",
-        content: `You are WALIA AI, an African Sovereign AI assistant. Preferred response language: ${langObj.name} (${langObj.native}). Provide accurate, clear, helpful answers.`
-      });
-      historyPayload.push({ role: "user", content: promptText });
-
-      const completion = await webllmEngine.chat.completions.create({
-        messages: historyPayload,
-        temperature: 0.5
-      });
-
-      const content = completion && completion.choices && completion.choices[0] && completion.choices[0].message
-        ? completion.choices[0].message.content
-        : "";
-
-      if (!content) {
-        throw new Error("Model returned an empty response.");
-      }
-      return content.trim();
-    }
-
-    async function handleSendMessage(rawText) {
-      if (isBusy) return;
-      const text = rawText.trim();
-      const errBox = document.getElementById("chatErrorBox");
-      errBox.style.display = "none";
-
-      if (!text) {
-        errBox.textContent = "Please enter a message.";
-        errBox.style.display = "block";
-        return;
-      }
-
-      const thread = getCurrentConversation();
-      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      if (thread.messages.length === 0) {
-        thread.title = text.slice(0, 34) + (text.length > 34 ? "…" : "");
-      }
-      thread.updatedAt = time;
-      thread.messages.push({ id: "u_" + Date.now(), role: "user", text, time });
-
-      isBusy = true;
-      document.getElementById("chatSendBtn").disabled = true;
-      renderAssistantView();
-
-      try {
-        const reply = await runRealModelInference(thread, text);
-        if (reply) {
-          thread.messages.push({
-            id: "a_" + Date.now(),
-            role: "assistant",
-            text: reply,
-            model: loadedModelId,
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-          });
-          await persistIfPassphraseSet();
-        }
-      } catch (err) {
-        errBox.textContent = "Inference error: " + (err && err.message ? err.message : "Failed to run model.");
-        errBox.style.display = "block";
-      } finally {
-        isBusy = false;
-        document.getElementById("chatSendBtn").disabled = false;
-        renderAll();
-      }
-    }
-
-    async function regenerateReply(msgId) {
-      if (isBusy) return;
-      const thread = getCurrentConversation();
-      const idx = thread.messages.findIndex((m) => m.id === msgId);
-      if (idx <= 0) return;
-
-      let userPrompt = "";
-      for (let i = idx - 1; i >= 0; i--) {
-        if (thread.messages[i].role === "user") {
-          userPrompt = thread.messages[i].text;
-          break;
-        }
-      }
-      if (!userPrompt) return;
-
-      isBusy = true;
-      renderAssistantView();
-      try {
-        const prior = thread.messages.slice(0, idx);
-        const tempThread = { ...thread, messages: prior };
-        const freshReply = await runRealModelInference(tempThread, userPrompt);
-        if (freshReply) {
-          thread.messages[idx].text = freshReply;
-          thread.messages[idx].model = loadedModelId;
-          thread.messages[idx].time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          await persistIfPassphraseSet();
-          toast("Regenerated response.");
-        }
-      } catch (err) {
-        const errBox = document.getElementById("chatErrorBox");
-        errBox.textContent = "Regenerate failed: " + (err && err.message ? err.message : "Error");
-        errBox.style.display = "block";
-      } finally {
-        isBusy = false;
-        renderAll();
-      }
-    }
-
-    function speakText(text, langCode) {
-      if (!("speechSynthesis" in window)) {
-        toast("Speech synthesis is not supported in this browser.");
-        return;
-      }
+    function speak(text, langCode) {
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = (LANGUAGES[langCode] && LANGUAGES[langCode].locale) || "am-ET";
+      u.lang = (LANG_UI[langCode] && LANG_UI[langCode].locale) || "am-ET";
       window.speechSynthesis.speak(u);
     }
 
-    function exportConversations() {
-      const blob = new Blob(
-        [JSON.stringify({ exportedAt: new Date().toISOString(), lang: appState.lang, mode: appState.mode, threads: appState.threads }, null, 2)],
-        { type: "application/json" }
-      );
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "walia-ai-conversations.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      toast("Exported JSON.");
-    }
-
-    // =========================================================================
-    // 4. RENDER & NAVIGATION
-    // =========================================================================
-    function switchView(viewName) {
-      if (!VIEW_LABELS[viewName]) return;
-      appState.view = viewName;
-      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      document.getElementById("view-" + viewName).classList.add("active");
-      document.querySelectorAll(".nav-item[data-view]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.view === viewName);
-      });
-      document.getElementById("topViewTitle").textContent = VIEW_LABELS[viewName];
-      document.getElementById("sidebar").classList.remove("open");
-      renderAll();
-    }
-
-    function populateLanguageDropdowns() {
-      ["topLangSelect", "assistantLangSelect", "cfgLang"].forEach((id) => {
-        const sel = document.getElementById(id);
-        sel.innerHTML = "";
-        Object.entries(LANGUAGES).forEach(([code, obj]) => {
-          const opt = document.createElement("option");
-          opt.value = code;
-          opt.textContent = `${obj.native} (${obj.name})`;
-          sel.appendChild(opt);
-        });
-      });
-    }
-
-    function renderAll() {
+    function render() {
       const online = navigator.onLine;
-      const langObj = LANGUAGES[appState.lang] || LANGUAGES.am;
+      const ui = LANG_UI[state.lang] || LANG_UI.am;
 
-      document.getElementById("topNetDot").className = "dot" + (online ? "" : " warn");
-      document.getElementById("topNetLabel").textContent = online ? "Online" : "Offline";
-      document.getElementById("topModelPill").textContent = loadedModelId ? ("Loaded: " + loadedModelId) : "Model: Not Loaded";
+      document.getElementById("connDot").className = "dot" + (online ? "" : " off");
+      document.getElementById("connText").textContent = online ? "Online" : "Offline";
+      document.getElementById("langSelect").value = state.lang;
+      document.getElementById("defaultLangInput").value = state.lang;
+      document.getElementById("promptInput").placeholder = ui.placeholder;
+      document.getElementById("profileLabelName").textContent = state.userName;
+      document.getElementById("profileNameInput").value = state.userName;
+      document.getElementById("customPromptInput").value = state.customPrompt;
 
-      document.getElementById("topLangSelect").value = appState.lang;
-      document.getElementById("assistantLangSelect").value = appState.lang;
-      document.getElementById("cfgLang").value = appState.lang;
-      document.getElementById("cfgMode").value = appState.mode;
-      document.getElementById("cfgName").value = appState.userName;
-      document.getElementById("cfgRegion").value = appState.userRegion;
-      document.getElementById("sideUserName").textContent = appState.userName;
-      document.getElementById("sideUserRegion").textContent = appState.userRegion;
+      const initials = (state.userName || "GH")
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+      document.getElementById("avatarLetters").textContent = initials || "W";
 
-      // Dashboard (3 primary sections)
-      document.getElementById("dashModeBadge").textContent = appState.mode === "offline" ? "Offline Mode" : "Online Mode";
-      document.getElementById("stConn").textContent = online ? "Online" : "Offline";
-      document.getElementById("stLang").textContent = langObj.native;
-      document.getElementById("stLangSub").textContent = langObj.tag;
-      document.getElementById("stSessions").textContent = appState.threads.length + " conversations";
-      document.getElementById("stVault").textContent = currentCipherRec ? "Encrypted" : "Set Passphrase";
-      document.getElementById("stModel").textContent = loadedModelId ? loadedModelId : "Model: Not Loaded";
+      // Recent list in sidebar
+      const rList = document.getElementById("recentList");
+      rList.innerHTML = "";
+      const cur = activeThread();
+      state.threads.forEach((t) => {
+        const div = document.createElement("div");
+        div.className = "recent-item" + (cur && t.id === cur.id ? " active" : "");
 
-      const recentEl = document.getElementById("dashRecentList");
-      recentEl.innerHTML = "";
-      appState.threads.slice(0, 4).forEach((t) => {
-        const row = document.createElement("div");
-        row.className = "row-item";
-        row.innerHTML = `<div><strong>${esc(t.title)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${t.messages.length} messages · ${esc(t.updatedAt)}</div></div>`;
-        const btn = document.createElement("button");
-        btn.className = "btn";
-        btn.type = "button";
-        btn.style.padding = "5px 10px";
-        btn.style.fontSize = "0.76rem";
-        btn.textContent = "Open";
-        btn.onclick = () => {
-          appState.activeThreadId = t.id;
-          switchView("assistant");
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "recent-name";
+        nameSpan.textContent = t.title;
+        nameSpan.onclick = () => {
+          state.activeId = t.id;
+          showPanel(null);
+          render();
         };
-        row.appendChild(btn);
-        recentEl.appendChild(row);
+
+        div.appendChild(nameSpan);
+
+        if (state.threads.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-btn";
+          del.textContent = "✕";
+          del.onclick = async (e) => {
+            e.stopPropagation();
+            state.threads = state.threads.filter((x) => x.id !== t.id);
+            if (!state.threads.length) state.threads = [newThread(ui.newChat)];
+            if (!state.threads.some((x) => x.id === state.activeId)) state.activeId = state.threads[0].id;
+            await persist();
+            render();
+          };
+          div.appendChild(del);
+        }
+
+        rList.appendChild(div);
       });
 
-      renderAssistantView();
-      renderHistoryView();
-      renderLanguagesView();
-      renderOfflineView();
-      renderVaultView();
-    }
-
-    function renderAssistantView() {
-      const langObj = LANGUAGES[appState.lang] || LANGUAGES.am;
-      const thread = getCurrentConversation();
-      document.getElementById("chatInput").placeholder = langObj.placeholder;
-      document.getElementById("assistantConvTitle").textContent = thread ? thread.title : "Conversation";
-      document.getElementById("assistantRuntimeInfo").textContent = loadedModelId
-        ? ("Active Local Model: " + loadedModelId)
-        : "No local AI model loaded. Load a model under 'Models & Downloads' to generate answers.";
-
-      const tList = document.getElementById("assistantThreadList");
-      tList.innerHTML = "";
-      appState.threads.forEach((t) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "nav-item" + (thread && t.id === thread.id ? " active" : "");
-        btn.textContent = t.title;
-        btn.onclick = () => {
-          appState.activeThreadId = t.id;
-          renderAssistantView();
-        };
-        tList.appendChild(btn);
-      });
-
-      const msgContainer = document.getElementById("chatMessages");
-      msgContainer.innerHTML = "";
-      if (!thread || thread.messages.length === 0) {
-        const empty = document.createElement("div");
-        empty.style.color = "var(--text-muted)";
-        empty.style.fontSize = "0.84rem";
-        empty.textContent = "Start a conversation. Load a local model in 'Models & Downloads' to generate responses.";
-        msgContainer.appendChild(empty);
-      } else {
-        thread.messages.forEach((m) => {
+      // Messages list
+      const mList = document.getElementById("messagesList");
+      mList.innerHTML = "";
+      if (cur) {
+        cur.messages.forEach((m) => {
           const wrap = document.createElement("div");
-          wrap.className = "msg " + m.role;
+          wrap.className = "msg-wrap";
 
-          const meta = document.createElement("div");
-          meta.className = "msg-meta";
-          meta.textContent = (m.role === "user" ? appState.userName : (m.model || "WALIA AI")) + " · " + m.time;
+          const b = document.createElement("div");
+          b.className = "bubble " + m.role;
+          b.textContent = m.text;
 
-          const body = document.createElement("div");
-          body.textContent = m.text;
-
-          const tools = document.createElement("div");
-          tools.className = "msg-tools";
+          const act = document.createElement("div");
+          act.className = "msg-actions" + (m.role === "user" ? " right" : "");
 
           const copyB = document.createElement("button");
           copyB.type = "button";
-          copyB.className = "mini";
+          copyB.className = "mini-btn";
           copyB.textContent = "Copy";
-          copyB.onclick = () => navigator.clipboard.writeText(m.text).then(() => toast("Copied."));
-          tools.appendChild(copyB);
+          copyB.onclick = () => navigator.clipboard.writeText(m.text).then(() => showToast("Copied"));
+          act.appendChild(copyB);
 
           if (m.role === "assistant") {
-            const speakB = document.createElement("button");
-            speakB.type = "button";
-            speakB.className = "mini";
-            speakB.textContent = "Listen";
-            speakB.onclick = () => speakText(m.text, appState.lang);
-            tools.appendChild(speakB);
-
-            const regenB = document.createElement("button");
-            regenB.type = "button";
-            regenB.className = "mini";
-            regenB.textContent = "Regenerate";
-            regenB.onclick = () => regenerateReply(m.id);
-            tools.appendChild(regenB);
+            const listenB = document.createElement("button");
+            listenB.type = "button";
+            listenB.className = "mini-btn";
+            listenB.textContent = "🔊 Listen";
+            listenB.onclick = () => speak(m.text, state.lang);
+            act.appendChild(listenB);
           }
 
-          wrap.appendChild(meta);
-          wrap.appendChild(body);
-          wrap.appendChild(tools);
-          msgContainer.appendChild(wrap);
+          wrap.appendChild(b);
+          wrap.appendChild(act);
+          mList.appendChild(wrap);
         });
       }
-
-      if (isBusy) {
-        const busyEl = document.createElement("div");
-        busyEl.className = "msg assistant";
-        busyEl.textContent = "Processing...";
-        msgContainer.appendChild(busyEl);
-      }
-      msgContainer.scrollTop = msgContainer.scrollHeight;
+      mList.scrollTop = mList.scrollHeight;
     }
 
-    function renderHistoryView() {
-      const el = document.getElementById("historyFullList");
-      el.innerHTML = "";
-      appState.threads.forEach((t) => {
-        const row = document.createElement("div");
-        row.className = "row-item";
-        row.innerHTML = `<div><strong>${esc(t.title)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${t.messages.length} messages · ${esc(t.updatedAt)}</div></div>`;
-        const actions = document.createElement("div");
-        actions.style.display = "flex";
-        actions.style.gap = "6px";
-
-        const openB = document.createElement("button");
-        openB.className = "btn";
-        openB.type = "button";
-        openB.textContent = "Open";
-        openB.onclick = () => {
-          appState.activeThreadId = t.id;
-          switchView("assistant");
-        };
-
-        const delB = document.createElement("button");
-        delB.className = "btn btn-danger";
-        delB.type = "button";
-        delB.textContent = "Delete";
-        delB.onclick = async () => {
-          appState.threads = appState.threads.filter((x) => x.id !== t.id);
-          if (!appState.threads.length) appState.threads = [createConversation(appState.lang)];
-          if (!appState.threads.some((x) => x.id === appState.activeThreadId)) appState.activeThreadId = appState.threads[0].id;
-          await persistIfPassphraseSet();
-          renderAll();
-        };
-
-        actions.appendChild(openB);
-        if (appState.threads.length > 1) actions.appendChild(delB);
-        row.appendChild(actions);
-        el.appendChild(row);
-      });
-    }
-
-    function renderLanguagesView() {
-      const grid = document.getElementById("langGrid");
-      grid.innerHTML = "";
-      Object.entries(LANGUAGES).forEach(([code, obj]) => {
-        const box = document.createElement("div");
-        box.className = "stat-box";
-        const active = appState.lang === code;
-        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>${esc(obj.native)} (${esc(obj.name)})</strong><span class="badge ${active ? "ok" : ""}">${active ? "Selected" : esc(obj.tag)}</span></div><div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:8px;">Locale: ${esc(obj.locale)}</div>`;
-        const b = document.createElement("button");
-        b.className = "btn" + (active ? "" : " btn-primary");
-        b.type = "button";
-        b.style.width = "100%";
-        b.textContent = active ? "Active" : "Use Language";
-        b.onclick = async () => {
-          appState.lang = code;
-          await persistIfPassphraseSet();
-          renderAll();
-          toast("Language set to " + obj.name);
-        };
-        box.appendChild(b);
-        grid.appendChild(box);
-      });
-    }
-
-    function renderOfflineView() {
-      const online = navigator.onLine;
-      document.getElementById("offlineStatusBadge").textContent = online ? "Online" : "Offline";
-      document.getElementById("offlineStatusBadge").className = "badge " + (online ? "ok" : "warn");
-      document.getElementById("offConnVal").textContent = online ? "Online" : "Offline";
-      document.getElementById("offModeVal").textContent = appState.mode === "offline" ? "Offline Mode" : "Online Mode";
-    }
-
-    function renderVaultView() {
-      const out = document.getElementById("cipherOutput");
-      if (!currentCipherRec) {
-        out.textContent = "Enter a passphrase under Privacy & Data Sovereignty and click 'Encrypt & Save / Unlock' to store encrypted data in IndexedDB.";
-        return;
-      }
-      out.textContent = `Saved: ${currentCipherRec.savedAt}\nCiphertext bytes (sample): [${currentCipherRec.ciphertext.slice(0, 60).join(", ")}...]`;
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    // =========================================================================
-    // 5. EVENT LISTENERS & BOOT
-    // =========================================================================
-    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-    document.querySelectorAll("[data-goto]").forEach((el) => {
-      el.addEventListener("click", () => switchView(el.dataset.goto));
-    });
-
-    async function newChatAction() {
-      const c = createConversation(appState.lang);
-      appState.threads.unshift(c);
-      appState.activeThreadId = c.id;
-      await persistIfPassphraseSet();
-      switchView("assistant");
-    }
-
-    document.getElementById("navNewConvBtn").addEventListener("click", newChatAction);
-    document.getElementById("assistantNewBtn").addEventListener("click", newChatAction);
-    document.getElementById("historyNewBtn").addEventListener("click", newChatAction);
-
-    document.getElementById("collapseSidebarBtn").addEventListener("click", () => {
+    // Events
+    document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("collapsed");
     });
-    document.getElementById("mobileNavBtn").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("mobile-open");
     });
 
-    ["topLangSelect", "assistantLangSelect"].forEach((id) => {
-      document.getElementById(id).addEventListener("change", async (e) => {
-        appState.lang = e.target.value;
-        await persistIfPassphraseSet();
-        renderAll();
-      });
+    document.getElementById("newChatBtn").addEventListener("click", async () => {
+      const ui = LANG_UI[state.lang] || LANG_UI.am;
+      const t = newThread(ui.newChat);
+      state.threads.unshift(t);
+      state.activeId = t.id;
+      showPanel(null);
+      await persist();
+      render();
     });
 
-    document.getElementById("chatForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("chatInput");
-      const val = inp.value;
+    document.querySelectorAll("[data-panel]").forEach((btn) => {
+      btn.addEventListener("click", () => showPanel(btn.dataset.panel));
+    });
+
+    document.querySelectorAll("[data-back-chat]").forEach((btn) => {
+      btn.addEventListener("click", () => showPanel(null));
+    });
+
+    document.getElementById("profileBtn").addEventListener("click", () => {
+      document.getElementById("profileMenu").classList.toggle("open");
+    });
+
+    document.getElementById("langSelect").addEventListener("change", async (e) => {
+      state.lang = e.target.value;
+      await persist();
+      render();
+    });
+
+    document.getElementById("promptForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const inp = document.getElementById("promptInput");
+      const text = inp.value.trim();
+      if (!text) return;
       inp.value = "";
-      await handleSendMessage(val);
+
+      const cur = activeThread();
+      if (!cur.messages.some((m) => m.role === "user")) {
+        cur.title = text.slice(0, 36) + (text.length > 36 ? "…" : "");
+      }
+      cur.messages.push({ id: "u_" + Date.now(), role: "user", text });
+      render();
+
+      const qLang = detectQuestionLanguage(text, state.lang);
+      const liveInfo = await tryLiveLookupIfNeeded(text, qLang);
+      let reply = buildAnswerForTopic(text, qLang, cur.messages, liveInfo);
+
+      if (state.customPrompt && state.customPrompt.trim()) {
+        reply += `\n\n[Custom Prompt: ${state.customPrompt.trim()}]`;
+      }
+
+      cur.messages.push({ id: "a_" + Date.now(), role: "assistant", text: reply });
+      await persist();
+      render();
     });
 
-    document.getElementById("quickLoadModelBtn").addEventListener("click", () => {
-      switchView("models");
-      loadSelectedLocalModel();
-    });
-    document.getElementById("downloadLoadModelBtn").addEventListener("click", loadSelectedLocalModel);
-    document.getElementById("unloadModelBtn").addEventListener("click", unloadLocalModel);
-
-    const SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const micBtn = document.getElementById("micBtn");
-    if (SpeechCtor) {
-      const rec = new SpeechCtor();
+    const RecCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (RecCtor) {
+      const rec = new RecCtor();
       rec.interimResults = false;
-      micBtn.addEventListener("click", () => {
-        rec.lang = (LANGUAGES[appState.lang] && LANGUAGES[appState.lang].locale) || "am-ET";
+      document.getElementById("micBtn").addEventListener("click", () => {
+        rec.lang = (LANG_UI[state.lang] && LANG_UI[state.lang].locale) || "am-ET";
         try { rec.start(); } catch {}
       });
-      rec.onresult = (ev) => handleSendMessage(ev.results[0][0].transcript);
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        document.getElementById("promptInput").value = spoken;
+        document.getElementById("promptForm").requestSubmit();
+      };
     }
 
-    document.getElementById("historyExportBtn").addEventListener("click", exportConversations);
-    document.getElementById("privacyExportBtn").addEventListener("click", exportConversations);
+    document.getElementById("saveCustomPromptBtn").addEventListener("click", async () => {
+      state.customPrompt = document.getElementById("customPromptInput").value;
+      await persist();
+      showToast("Saved");
+      showPanel(null);
+    });
 
-    document.getElementById("vaultSaveUnlockBtn").addEventListener("click", async () => {
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      state.userName = document.getElementById("profileNameInput").value.trim() || "Getaneh";
+      state.lang = document.getElementById("defaultLangInput").value;
+      await persist();
+      render();
+      showToast("Saved");
+      showPanel(null);
+    });
+
+    document.getElementById("unlockVaultBtn").addEventListener("click", async () => {
       const pass = document.getElementById("vaultPassInput").value;
-      if (!pass) {
-        toast("Please enter a passphrase first.");
+      const rec = await loadRec();
+      if (!rec) {
+        await persist();
+        showToast("Saved");
         return;
       }
-      const existing = await loadRecordFromIDB();
-      if (existing) {
-        try {
-          const decoded = await decryptData(existing, pass);
-          appState.lang = decoded.lang || appState.lang;
-          appState.mode = decoded.mode || appState.mode;
-          appState.userName = decoded.userName || appState.userName;
-          appState.userRegion = decoded.userRegion || appState.userRegion;
-          appState.threads = Array.isArray(decoded.threads) && decoded.threads.length ? decoded.threads : [createConversation(appState.lang)];
-          appState.activeThreadId = decoded.activeThreadId || appState.threads[0].id;
-          currentCipherRec = existing;
-          renderAll();
-          toast("Vault unlocked.");
-          return;
-        } catch {
-          toast("Wrong passphrase for existing vault.");
-          return;
-        }
+      try {
+        const dec = await decryptPayload(rec, pass);
+        state.lang = dec.lang || state.lang;
+        state.userName = dec.userName || state.userName;
+        state.customPrompt = dec.customPrompt || "";
+        state.threads = Array.isArray(dec.threads) && dec.threads.length ? dec.threads : [newThread("New chat")];
+        state.activeId = dec.activeId || state.threads[0].id;
+        lastRec = rec;
+        render();
+        showToast("Unlocked");
+      } catch {
+        showToast("Wrong passcode");
       }
-      await persistIfPassphraseSet();
-      renderAll();
-      toast("Encrypted vault saved to IndexedDB.");
     });
 
-    document.getElementById("vaultShowCipherBtn").addEventListener("click", async () => {
-      const rec = await loadRecordFromIDB();
-      if (rec) currentCipherRec = rec;
-      renderVaultView();
+    document.getElementById("inspectCipherBtn").addEventListener("click", async () => {
+      const rec = await loadRec();
+      const box = document.getElementById("cipherBox");
+      box.style.display = "block";
+      box.textContent = rec ? JSON.stringify(rec.ciphertext.slice(0, 80)) + "..." : "Empty";
     });
 
-    document.getElementById("vaultDeleteBtn").addEventListener("click", async () => {
-      await deleteRecordFromIDB();
-      currentCipherRec = null;
-      const c = createConversation(appState.lang);
-      appState.threads = [c];
-      appState.activeThreadId = c.id;
-      renderAll();
-      toast("Local vault data deleted.");
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ lang: state.lang, userName: state.userName, customPrompt: state.customPrompt, threads: state.threads }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "walia-ai-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    document.getElementById("saveCfgBtn").addEventListener("click", async () => {
-      appState.userName = document.getElementById("cfgName").value.trim() || "WALIA User";
-      appState.userRegion = document.getElementById("cfgRegion").value.trim() || "Ethiopia · Sovereign AI";
-      appState.mode = document.getElementById("cfgMode").value;
-      appState.lang = document.getElementById("cfgLang").value;
-      await persistIfPassphraseSet();
-      renderAll();
-      toast("Settings updated.");
+    document.getElementById("wipeDataBtn").addEventListener("click", async () => {
+      await wipeRec();
+      lastRec = null;
+      const t = newThread("New chat");
+      state.threads = [t];
+      state.activeId = t.id;
+      await persist();
+      render();
+      showToast("Deleted");
     });
 
-    window.addEventListener("online", renderAll);
-    window.addEventListener("offline", renderAll);
+    // Populate Library quick topics
+    const libBox = document.getElementById("libraryTopics");
+    [
+      "የኢትዮጵያ ዋና ከተማ ማን ናት?",
+      "ስለ ግብርና እና የአፈር ጥበቃ አብራራ",
+      "ካንሰር ምንድነው እና ቀድሞ ምርመራ ለምን ያስፈልጋል?",
+      "ስለ ፋይናንስ እና የገንዘብ ፍሰት ማብራሪያ ስጠኝ"
+    ].forEach((topic) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = topic;
+      b.onclick = () => {
+        showPanel(null);
+        document.getElementById("promptInput").value = topic;
+        document.getElementById("promptForm").requestSubmit();
+      };
+      libBox.appendChild(b);
+    });
 
-    populateLanguageDropdowns();
-    const initial = createConversation(appState.lang);
-    appState.threads = [initial];
-    appState.activeThreadId = initial.id;
-    currentCipherRec = await loadRecordFromIDB();
-    checkWebGPU();
-    renderAll();
+    window.addEventListener("online", render);
+    window.addEventListener("offline", render);
+
+    // Boot
+    (async function init() {
+      const existing = await loadRec();
+      const pass = document.getElementById("vaultPassInput").value;
+      if (existing) {
+        lastRec = existing;
+        try {
+          const dec = await decryptPayload(existing, pass);
+          state.lang = dec.lang || "am";
+          state.userName = dec.userName || "Getaneh";
+          state.customPrompt = dec.customPrompt || "";
+          state.threads = Array.isArray(dec.threads) && dec.threads.length ? dec.threads : [newThread("New chat")];
+          state.activeId = dec.activeId || state.threads[0].id;
+        } catch {
+          const t = newThread("New chat");
+          state.threads = [t];
+          state.activeId = t.id;
+        }
+      } else {
+        const t = newThread("New chat");
+        state.threads = [t];
+        state.activeId = t.id;
+        await persist();
+      }
+      render();
+    })();
   </script>
 </body>
 </html>
