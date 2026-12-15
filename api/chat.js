@@ -65,7 +65,7 @@ export default async function handler(req, res) {
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return res.status(500).json({
-      error: "Try again ot connection timed out."
+      error: "Try again or connection timed out."
     });
   }
 
@@ -130,7 +130,7 @@ export default async function handler(req, res) {
 
     if (!result.ok) {
       return res.status(result.status || 502).json({
-        error: result.error || "Unable to reach Gemini right now."
+        error: result.error || "Unable to reach right now."
       });
     }
 
