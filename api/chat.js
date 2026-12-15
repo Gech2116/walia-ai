@@ -65,7 +65,7 @@ export default async function handler(req, res) {
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return res.status(500).json({
-      error: "GEMINI_API_KEY is not configured in Vercel Environment Variables."
+      error: "Try again ot connection timed out."
     });
   }
 
